@@ -1,66 +1,136 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>washington</title>
-  </head>
+<html lang="es">
 
-  <body>
-    <script type="module" src="/src/main.js"></script>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <title>Mr. Washington English Academy</title>
+</head>
 
-    <main>
-      <section id="hero" class="min-h-svh bg-slate-50">
+<body>
+  <script type="module" src="/src/main.js"></script>
 
-        <header class="bg-slate-50 border-b border-yellow-200">
-          <div class="max-w-7xl mx-auto px-6">
-            <div class="flex justify-between items-center p-4">
-              <div class="text-xl font-bold tracking-wide">
-                Mr. Washington English Academy
+  <section id="sticky top"
+    class="fixed top-0 z-[1000] w-full bg-amber-300 text-center p-4 font-bold text-slate-900 shadow-md">
+      <p class="banner-breath">
+      <span class="hidden lg:inline">Nivelación y asesoramiento gratis durante diciembre 📚 ¡No lo dejes para
+        2027!</span>
+      <span class="lg:hidden">¡Nivelación gratis en diciembre! 📚</span>
+    </p>
+  </section>
+
+  <main>
+    <section id="hero"
+      class="h-svh min-h-svh lg:h-auto flex flex-col bg-[url('/images/image_blurred_soft_4k.png')] bg-cover bg-center pt-14 overflow-hidden lg:overflow-visible">
+
+      <header class="shrink-0 bg-slate-50 border-b border-yellow-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-4 p-3 lg:p-4">
+            <div class="flex items-center gap-3">
+              <img src="/images/favicon.svg" alt="Logo" width="48" height="69" style="height:3rem;width:auto"
+                class="h-12 w-auto" />
+              <div class="text-base sm:text-lg md:text-xl font-bold tracking-wide text-center md:text-left">
+                <span class="hidden sm:inline">Mr. Washington English Academy</span>
+                <span class="sm:hidden">Mr. Washington</span>
               </div>
-              <nav>
-                <ul class="flex gap-6">
-                  <li><a href="#services">Servicios</a></li>
-                  <li><a href="#testimonials">Testimonios</a></li>
-                  <li><a href="#contact">Contacto</a></li>
-                </ul>
-              </nav>
+            </div>
+            <nav>
+              <ul class="flex gap-4 md:gap-6 text-sm md:text-base">
+                <li><a href="#services">Servicios</a></li>
+                <li><a href="#testimonials">Testimonios</a></li>
+                <li><a href="#contact">Contacto</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex-1 min-h-0 flex flex-col justify-center w-full max-w-7xl mx-auto px-6 py-4 lg:py-8">
+        <div class="rounded-3xl bg-white/75 backdrop-blur-md ring-1 ring-white/60 shadow-2xl p-4 md:p-6 lg:px-10 lg:pt-10 lg:pb-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-4 lg:gap-8 p-2 lg:p-4 text-center lg:text-left">
+            <h1
+              class="order-1 shrink-0 lg:col-start-1 lg:row-start-1 pb-4 lg:pb-0 text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight leading-tight text-balance text-slate-950">
+              Inglés para tu vida
+              <span id="rotating-word"
+                class="block transition-all duration-500 ease-in-out text-indigo-950 underline decoration-amber-400 decoration-4 underline-offset-8">profesional
+                y personal</span>
+            </h1>
+
+            <div
+              class="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-3 w-full aspect-video shadow-2xl rounded-lg overflow-hidden">
+              <iframe class="h-full w-full"
+                src="https://www.youtube.com/embed/FOE2OFX-4oQ?si=YmezNIKt7pCO2eFD&mute=1&autoplay=1&enablejsapi=1&origin=https://mrwashingtonenglish.com.ar"
+                title="YouTube video player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <p
+              class="order-4 hidden lg:block lg:col-start-1 lg:row-start-2 text-lg md:text-xl leading-relaxed text-slate-900 font-medium text-pretty">
+              Con más de 10 años de experiencia en la enseñanza del inglés, acompañamos, desarrollamos, y motivamos a
+              nuestros estudiantes en su camino hacia la excelencia.
+            </p>
+
+            <div
+              class="order-3 shrink-0 flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center lg:justify-start lg:col-start-1 lg:row-start-3">
+              <a href="#contact"
+                class="inline-flex items-center justify-center gap-2 w-fit rounded-full border-2 border-indigo-950 px-3 py-3 lg:px-4 lg:py-4 text-base font-bold text-indigo-950 transition hover:-translate-y-0.5 hover:bg-indigo-950 hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/40 btn-shake">
+                <svg class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path
+                    d="M4.25933 10.1466C3.98688 12.2307 3.82139 14.3483 3.76853 16.494C6.66451 17.703 9.41893 19.1835 12 20.9036C14.5811 19.1835 17.3355 17.703 20.2315 16.494C20.1786 14.3484 20.0131 12.2307 19.7407 10.1467M4.25933 10.1466C3.38362 9.8523 2.49729 9.58107 1.60107 9.3337C4.84646 7.05887 8.32741 5.0972 12 3.49255C15.6727 5.0972 19.1536 7.05888 22.399 9.33371C21.5028 9.58109 20.6164 9.85233 19.7407 10.1467M4.25933 10.1466C6.94656 11.0499 9.5338 12.1709 12.0001 13.4886C14.4663 12.1709 17.0535 11.0499 19.7407 10.1467M6.75 15C7.16421 15 7.5 14.6642 7.5 14.25C7.5 13.8358 7.16421 13.5 6.75 13.5C6.33579 13.5 6 13.8358 6 14.25C6 14.6642 6.33579 15 6.75 15ZM6.75 15V11.3245C8.44147 10.2735 10.1936 9.31094 12 8.44329M4.99264 19.9926C6.16421 18.8211 6.75 17.2855 6.75 15.75V14.25" />
+                </svg>
+                Estudiá con nosotros
+              </a>
+              <a href="#services"
+                class="inline-flex items-center justify-center gap-2 w-fit rounded-full border-2 border-indigo-950 px-3 py-3 lg:px-4 lg:py-4 text-base font-bold text-indigo-950 transition hover:-translate-y-0.5 hover:bg-indigo-950 hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/40 btn-shake-alt">
+                <svg class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path
+                    d="M3.75 6C3.75 4.75736 4.75736 3.75 6 3.75H8.25C9.49264 3.75 10.5 4.75736 10.5 6V8.25C10.5 9.49264 9.49264 10.5 8.25 10.5H6C4.75736 10.5 3.75 9.49264 3.75 8.25V6Z" />
+                  <path
+                    d="M3.75 15.75C3.75 14.5074 4.75736 13.5 6 13.5H8.25C9.49264 13.5 10.5 14.5074 10.5 15.75V18C10.5 19.2426 9.49264 20.25 8.25 20.25H6C4.75736 20.25 3.75 19.2426 3.75 18V15.75Z" />
+                  <path
+                    d="M13.5 6C13.5 4.75736 14.5074 3.75 15.75 3.75H18C19.2426 3.75 20.25 4.75736 20.25 6V8.25C20.25 9.49264 19.2426 10.5 18 10.5H15.75C14.5074 10.5 13.5 9.49264 13.5 8.25V6Z" />
+                  <path
+                    d="M13.5 15.75C13.5 14.5074 14.5074 13.5 15.75 13.5H18C19.2426 13.5 20.25 14.5074 20.25 15.75V18C20.25 19.2426 19.2426 20.25 18 20.25H15.75C14.5074 20.25 13.5 19.2426 13.5 18V15.75Z" />
+                </svg>
+                Conocé nuestros servicios
+              </a>
             </div>
           </div>
-        </header>
-
-        <div class="min-h-[calc(100vh-80px)] flex items-center max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-6 p-4">
-              <div class="flex flex-col gap-12">
-                <h1 class="text-4xl font-bold tracking-wide">
-                  Inglés para tu vida profesional y personal
-                </h1>
-                <p>
-                  Con más de 10 años de experiencia en la enseñanza del inglés, acompañamos, desarrollamos, y motivamos a nuestros estudiantes en su camino hacia la excelencia.
-                </p>
-                <p class="text-center">
-                  ✓ Creemos en la claridad, la responsabilidad y el compromiso mutuo.
-                </p>
-              </div>
-              <div class="w-full">
-                <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/FOE2OFX-4oQ?si=YmezNIKt7pCO2eFD&mute=1&autoplay=1&enablejsapi=1&origin=https://mrwashingtonenglish.com.ar" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              </div>
         </div>
-      </section>
+        <p id="p3"
+          class="flex relative top-0 sm:top-2 lg:top-12 items-center justify-center gap-2 px-4 pt-2 lg:pt-4 pb-0 text-center text-sm sm:text-base lg:text-xl text-slate-900 transition-all duration-500 ease-in-out">
+          <span class="text-amber-400" aria-hidden="true">✓</span>
+          <span id="rotating-phrase">Creemos en la claridad, la responsabilidad y el compromiso mutuo.</span>
+        </p>
+      </div>
+    </section>
 
-      <section id="services" class="min-h-svh bg-amber-200">
-        <!-- Services Content -->
-      </section>
+    <section id="services" class="min-h-svh bg-amber-200">
+      <!-- Services Content -->
+    </section>
 
-      <section id="testimonials" class="min-h-svh bg-amber-300">
-        <!-- Testimonials Content -->
-      </section>
+    <section id="testimonials" class="min-h-svh bg-amber-300">
+      <!-- Testimonials Content -->
+    </section>
 
-      <section id="contact" class="min-h-svh bg-indigo-950">
-        <!-- Contact information -->
-      </section>
-    </main>
+    <section id="contact" class="min-h-svh bg-indigo-950">
+      <!-- Contact information -->
+    </section>
+  </main>
 
-  </body>
+  <a href="https://api.whatsapp.com/send?phone=5492233026937&amp;text=Hola!%20Me%20interesa%20recibir%20más%20informacion%20sobre%20los%20cursos%20de%20inglés."
+    class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Contacto por WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="" width="32"
+      height="32" />
+  </a>
+
+</body>
+
 </html>
