@@ -26,6 +26,66 @@ section {
   background: linear-gradient(to bottom, transparent 0%, #fffdf7 100%);
 }
 
+/* Hero: subtle staggered slide-in on page load. */
+@keyframes hero-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js #hero-header {
+  animation: hero-slide-down 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
+}
+
+.js #hero-title {
+  animation: hero-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
+}
+
+.js #hero-video {
+  animation: hero-slide-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.19s backwards;
+}
+
+.js #hero-desc {
+  animation: hero-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.26s backwards;
+}
+
+.js #hero-actions {
+  animation: hero-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.33s backwards;
+}
+
+.js #p3 {
+  animation: hero-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js #hero-header,
+  .js #hero-title,
+  .js #hero-video,
+  .js #hero-desc,
+  .js #hero-actions,
+  .js #p3 {
+    animation: none;
+  }
+}
+
 @keyframes breath {
   0% {
     transform: scale(1);
@@ -199,6 +259,20 @@ section {
   animation: underline-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Services: heading slides up into place when the section is revealed. */
+.js #services-header {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js #services-header.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 /* Services: subtle indigo/violet cards with a staggered reveal. */
 .js .service-card {
   opacity: 0;
@@ -241,6 +315,12 @@ section {
     opacity: 1;
     translate: 0 0;
     scale: 1;
+    transition: none;
+  }
+
+  .js #services-header {
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 
@@ -289,8 +369,8 @@ section {
 /* Short viewports: keep the one-screen services grid breathing. */
 @media (max-height: 820px) {
   #services {
-    padding-top: 4.5rem;
-    padding-bottom: 1.5rem;
+    padding-top: 3.25rem;
+    padding-bottom: 2rem;
   }
 
   #services header {
