@@ -89,7 +89,6 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
 
   const openService = (card) => {
     const service = card.dataset.service || card.dataset.title || 'este servicio';
-    const message = `Hola! Me interesa inscribirme en ${service}.`;
 
     if (dialogImg) {
       dialogImg.src = card.dataset.img || '';
@@ -98,7 +97,10 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
     if (dialogTitle) dialogTitle.textContent = card.dataset.title || '';
     if (dialogDesc) dialogDesc.textContent = card.dataset.desc || '';
     if (dialogCta) {
-      dialogCta.href = `https://wa.me/5492233026937?text=${encodeURIComponent(message)}`;
+      serviceDialog.dataset.service = service;
+      dialogCta.href = document.getElementById('contact-form')
+        ? '#contact'
+        : `https://wa.me/5492233026937?text=${encodeURIComponent(`Hola! Me interesa inscribirme en ${service}.`)}`;
     }
 
     serviceDialog.showModal();
@@ -115,6 +117,16 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
   serviceDialog.addEventListener('click', (event) => {
     if (event.target === serviceDialog) closeService();
   });
+
+  if (dialogCta && document.getElementById('contact-form')) {
+    dialogCta.addEventListener('click', (event) => {
+      const service = serviceDialog.dataset.service;
+      if (!service) return;
+      event.preventDefault();
+      serviceDialog.close();
+      preselectService(service);
+    });
+  }
 }
 
 const testimonialsSection = document.getElementById('testimonials');
@@ -212,4 +224,269 @@ if (testimonialsMarquee && testimonialsGroup && !reduceMotion) {
 
     testimonialsMarquee.scrollTo({ left: target, behavior: 'smooth' });
   }, 5000);
+}
+
+/* Contact: preselect a course coming from the Services dialog. */
+function preselectService(service) {
+  const interest = document.getElementById('contact-interest');
+  const message = document.getElementById('contact-message');
+  const form = document.getElementById('contact-form');
+  const section = document.getElementById('contact');
+  const nameInput = document.getElementById('contact-name');
+
+  if (interest) {
+    const option = Array.from(interest.options).find((item) => item.value === service);
+    if (option) {
+      interest.value = option.value;
+      interest.classList.remove('is-preselected');
+      void interest.offsetWidth;
+      interest.classList.add('is-preselected');
+      setTimeout(() => interest.classList.remove('is-preselected'), 2000);
+    }
+  }
+
+  if (message) {
+    const isAutofilled = /^Hola, me interesa inscribirme en /.test(message.value);
+    if (!message.value.trim() || isAutofilled) {
+      message.value = `Hola, me interesa inscribirme en ${service}.`;
+    }
+  }
+
+  if (form || section) {
+    (form || section).scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }
+
+  if (nameInput) {
+    setTimeout(() => nameInput.focus({ preventScroll: true }), reduceMotion ? 0 : 450);
+  }
+}
+
+const contactForm = document.getElementById('contact-form');
+
+if (contactForm) {
+  const statusEl = document.getElementById('contact-form-status');
+  const honeypot = document.getElementById('contact-website');
+  const submitBtn = document.getElementById('contact-submit');
+
+  const fields = [
+    'contact-name',
+    'contact-email',
+    'contact-phone',
+    'contact-interest',
+    'contact-message',
+    'contact-consent',
+  ]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  const getFieldError = (field) => {
+    if (field.type === 'checkbox') {
+      return field.required && !field.checked ? 'Necesitamos tu consentimiento para contactarte.' : '';
+    }
+
+    const value = field.value.trim();
+
+    if (field.required && !value) return 'Este campo es obligatorio.';
+    if (field.id === 'contact-email' && value && field.validity.typeMismatch) {
+      return 'Ingresá un correo válido.';
+    }
+    if (field.id === 'contact-phone' && value && !/^[+()\d\s.-]{6,20}$/.test(value)) {
+      return 'Ingresá un teléfono válido.';
+    }
+
+    return '';
+  };
+
+  const applyFieldState = (field, message) => {
+    const errorEl = document.getElementById(`${field.id}-error`);
+
+    if (message) {
+      field.setAttribute('aria-invalid', 'true');
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+      }
+      return;
+    }
+
+    field.removeAttribute('aria-invalid');
+    if (errorEl) errorEl.hidden = true;
+  };
+
+  const showStatus = (text, type = 'success', link) => {
+    if (!statusEl) return;
+
+    statusEl.textContent = '';
+    statusEl.append(document.createTextNode(text));
+
+    if (link) {
+      const anchor = document.createElement('a');
+      anchor.href = link.href;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      anchor.textContent = link.label;
+      statusEl.append(document.createTextNode(' '), anchor);
+    }
+
+    statusEl.classList.remove('is-success', 'is-error');
+    statusEl.classList.add(type === 'error' ? 'is-error' : 'is-success');
+    statusEl.hidden = false;
+  };
+
+  fields.forEach((field) => {
+    const revalidate = () => {
+      if (field.getAttribute('aria-invalid') !== 'true') return;
+      applyFieldState(field, getFieldError(field));
+    };
+
+    field.addEventListener('input', revalidate);
+    field.addEventListener('change', revalidate);
+  });
+
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    // Honeypot: bots fill this hidden field, humans never see it.
+    if (honeypot && honeypot.value.trim()) return;
+
+    let firstInvalid = null;
+
+    fields.forEach((field) => {
+      const message = getFieldError(field);
+      applyFieldState(field, message);
+      if (message && !firstInvalid) firstInvalid = field;
+    });
+
+    if (firstInvalid) {
+      showStatus('Revisá los campos marcados para poder enviar tu consulta.', 'error');
+      firstInvalid.focus();
+      return;
+    }
+
+    const value = (id) => (document.getElementById(id)?.value || '').trim();
+
+    const name = value('contact-name');
+    const email = value('contact-email');
+    const phone = value('contact-phone');
+    const interest = value('contact-interest');
+    const message = value('contact-message');
+
+    const text = [
+      '¡Hola! Quiero consultar por las clases de inglés.',
+      `Nombre: ${name}`,
+      `Email: ${email}`,
+      phone ? `Teléfono: ${phone}` : '',
+      interest ? `Interés: ${interest}` : '',
+      `Mensaje: ${message}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const url = `https://wa.me/5492233026937?text=${encodeURIComponent(text)}`;
+    const opened = window.open(url, '_blank');
+
+    if (opened) opened.opener = null;
+
+    showStatus('¡Listo! Se abrió WhatsApp con tu consulta.', 'success', {
+      href: url,
+      label: 'Si no se abrió, tocá acá.',
+    });
+  });
+}
+
+/* Contact: copy-to-clipboard for the phone and email rows. */
+const copyToast = document.getElementById('copy-toast');
+let copyToastTimer;
+
+const showCopyToast = (text) => {
+  if (!copyToast) return;
+
+  copyToast.textContent = text;
+  copyToast.classList.add('is-visible');
+
+  clearTimeout(copyToastTimer);
+  copyToastTimer = setTimeout(() => copyToast.classList.remove('is-visible'), 2200);
+};
+
+const copyToClipboard = async (value) => {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      // Fall back to the legacy approach below.
+    }
+  }
+
+  const helper = document.createElement('textarea');
+  helper.value = value;
+  helper.setAttribute('readonly', '');
+  helper.style.position = 'fixed';
+  helper.style.opacity = '0';
+  document.body.append(helper);
+  helper.select();
+
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch {
+    copied = false;
+  }
+
+  helper.remove();
+  return copied;
+};
+
+document.querySelectorAll('[data-copy]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const value = button.dataset.copy;
+    if (!value) return;
+
+    const copied = await copyToClipboard(value);
+    showCopyToast(
+      copied
+        ? `${button.dataset.copyLabel || 'Dato'} copiado`
+        : 'No pudimos copiar. Copialo manualmente.'
+    );
+  });
+});
+
+/* Contact: privacy dialog. */
+const privacyDialog = document.getElementById('privacy-dialog');
+
+if (privacyDialog && typeof privacyDialog.showModal === 'function') {
+  document.querySelectorAll('[data-open-privacy]').forEach((button) => {
+    button.addEventListener('click', () => privacyDialog.showModal());
+  });
+
+  ['privacy-dialog-close', 'privacy-dialog-ok'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', () => privacyDialog.close());
+  });
+
+  privacyDialog.addEventListener('click', (event) => {
+    if (event.target === privacyDialog) privacyDialog.close();
+  });
+}
+
+/* Contact: reveal the heading when it scrolls into view. */
+const contactHeader = document.getElementById('contact-header');
+
+if (contactHeader) {
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const contactObserver = new IntersectionObserver(
+      (entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        contactHeader.classList.add('is-visible');
+        observer.disconnect();
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' }
+    );
+
+    contactObserver.observe(contactHeader);
+  } else {
+    contactHeader.classList.add('is-visible');
+  }
 }
