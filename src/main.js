@@ -490,3 +490,28 @@ if (contactHeader) {
     contactHeader.classList.add('is-visible');
   }
 }
+
+/* Contact: stagger the form, aside cards and footer as they enter. */
+const contactRevealItems = Array.from(document.querySelectorAll('.contact-reveal'));
+
+if (contactRevealItems.length) {
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const contactRevealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+    );
+
+    contactRevealItems.forEach((item, index) => {
+      item.style.setProperty('--reveal-delay', `${index * 90}ms`);
+      contactRevealObserver.observe(item);
+    });
+  } else {
+    contactRevealItems.forEach((item) => item.classList.add('is-visible'));
+  }
+}

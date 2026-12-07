@@ -907,6 +907,24 @@ section {
   scroll-margin-top: 5rem;
 }
 
+/* Contact: same slide/scale reveal used by the Services and Testimonials cards. */
+.js .contact-reveal {
+  opacity: 0;
+  translate: 0 1.5rem;
+  scale: 0.97;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .contact-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
 #contact a:focus-visible {
   outline: 2px solid #fbbf24;
   outline-offset: 3px;
@@ -1142,6 +1160,13 @@ select.contact-input {
 
 @media (prefers-reduced-motion: reduce) {
   .copy-toast {
+    transition: none;
+  }
+
+  .js .contact-reveal {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
     transition: none;
   }
 
