@@ -416,8 +416,8 @@ section {
     padding-bottom: 0;
   }
 
-  #hero-grid > p {
-    display: none;
+  #services-header h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
   }
 
   #hero-video {
@@ -431,7 +431,7 @@ section {
   }
 
   #hero {
-    padding-top: 3rem;
+    padding-top: 2.5rem;
   }
 
   #hero-header-row {
@@ -462,6 +462,10 @@ section {
   }
 
   #hero-title {
+    font-size: 1.75rem;
+  }
+
+  #services-header h2 {
     font-size: 1.75rem;
   }
 
@@ -496,7 +500,7 @@ section {
   }
 
   #hero {
-    padding-top: 2.5rem;
+    padding-top: 1.875rem;
   }
 
   #hero-header-row {
@@ -526,6 +530,10 @@ section {
   }
 
   #hero-title {
+    font-size: 1.5rem;
+  }
+
+  #services-header h2 {
     font-size: 1.5rem;
   }
 
