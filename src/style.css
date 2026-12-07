@@ -1108,11 +1108,16 @@ select.contact-input {
   transform: translate(-50%, 0);
 }
 
-/* Contact: dotted world map with pulsing pins and a travelling arc. */
+/* Contact: dotted world map watermark with pulsing pins and travelling arcs. */
+.contact-watermark {
+  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 62% 52%, #000 18%, transparent 76%);
+  mask-image: radial-gradient(ellipse 62% 68% at 62% 52%, #000 18%, transparent 76%);
+}
+
 .world-map {
   display: block;
   height: auto;
-  color: rgb(199 210 254 / 0.4);
+  color: rgb(199 210 254 / 0.08);
 }
 
 .map-pin {
@@ -1130,6 +1135,18 @@ select.contact-input {
 .map-arc {
   stroke: rgb(251 191 36 / 0.55);
   animation: map-arc 18s linear infinite;
+}
+
+.contact-watermark .map-pin {
+  fill: rgb(251 191 36 / 0.3);
+}
+
+.contact-watermark .map-ping {
+  stroke: rgb(251 191 36 / 0.32);
+}
+
+.contact-watermark .map-arc {
+  stroke: rgb(251 191 36 / 0.2);
 }
 
 /* Keep the last footer line clear of the floating WhatsApp button on phones. */
