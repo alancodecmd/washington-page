@@ -912,10 +912,6 @@ section {
   padding: clamp(1rem, 2.8svh, 2rem);
 }
 
-#contact-card ul {
-  margin-top: clamp(0.5rem, 1.6svh, 1rem);
-}
-
 #contact-card ul > li + li {
   margin-top: clamp(0.5rem, 1.6svh, 1rem);
 }
@@ -923,11 +919,6 @@ section {
 #contact-card > a {
   margin-top: clamp(0.5rem, 2svh, 1.5rem);
   padding-block: clamp(0.5rem, 1.2svh, 0.75rem);
-}
-
-.contact-socials {
-  margin-top: clamp(0.5rem, 2svh, 1.5rem);
-  padding-top: clamp(0.5rem, 1.6svh, 1.25rem);
 }
 
 #contact footer {
