@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="/src/style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>document.documentElement.classList.add("js");</script>
   <title>Mr. Washington English Academy</title>
 </head>
 
@@ -131,8 +132,229 @@
       </div>
     </section>
 
-    <section id="services" class="min-h-svh bg-amber-200">
-      <!-- Services Content -->
+    <section id="services"
+      class="relative isolate flex min-h-svh flex-col justify-start overflow-hidden bg-gradient-to-b from-white via-indigo-50/70 to-violet-50/60 px-4 pb-8 pt-20 sm:px-6 lg:justify-center">
+      <div aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/school-pattern-light.svg')] bg-repeat opacity-[0.04]">
+      </div>
+      <div aria-hidden="true"
+        class="pointer-events-none absolute -left-24 -top-24 -z-10 h-72 w-72 rounded-full bg-purple-300/20 blur-3xl">
+      </div>
+      <div aria-hidden="true"
+        class="pointer-events-none absolute -bottom-32 -right-24 -z-10 h-80 w-80 rounded-full bg-indigo-300/20 blur-3xl">
+      </div>
+
+      <div class="relative z-10 mx-auto w-full max-w-7xl">
+        <header class="mb-4 text-center sm:mb-6">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">Nuestros servicios</p>
+          <h2
+            class="mt-2 text-2xl font-extrabold tracking-tight text-balance text-indigo-950 sm:text-3xl lg:text-4xl">
+            Cursos pensados para cada objetivo</h2>
+          <p id="services-subtitle"
+            class="mx-auto mt-2 max-w-2xl text-pretty text-sm text-slate-600 sm:text-base">
+            Elegí el servicio que mejor se adapte a vos y descubrí cómo podemos acompañarte.</p>
+        </header>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+          <button type="button"
+            class="service-card group relative flex min-h-24 flex-row overflow-hidden rounded-3xl bg-white/80 text-left ring-1 ring-indigo-950/10 shadow-lg shadow-indigo-950/5 backdrop-blur hover:shadow-xl hover:shadow-indigo-900/10 hover:ring-indigo-900/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30 sm:min-h-0 sm:flex-col"
+            data-service="Inglés General" data-title="Inglés General"
+            data-desc="Un recorrido integral por la gramática, el vocabulario y la pronunciación. Trabajamos las cuatro habilidades —hablar, escuchar, leer y escribir— con material actual y objetivos claros para que avances de forma sostenida."
+            data-img="/images/ingles-general.jpg" data-alt="Curso de inglés general">
+            <span class="relative w-24 shrink-0 overflow-hidden sm:w-full">
+              <img src="/images/ingles-general.jpg" alt="Curso de inglés general" width="600" height="600"
+                loading="lazy" decoding="async"
+                class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105 sm:aspect-[16/9] sm:h-auto" />
+            </span>
+            <span class="flex flex-1 flex-col justify-center gap-1 p-3 pr-9 sm:gap-1.5 sm:p-3.5">
+              <span class="text-sm font-bold leading-snug text-indigo-950 sm:text-base">Inglés General</span>
+              <span class="hidden text-sm leading-relaxed text-slate-600 sm:line-clamp-1">Bases sólidas para
+                comunicarte con confianza.</span>
+              <span
+                class="mt-0.5 hidden items-center gap-1 text-sm font-semibold text-indigo-700 transition group-hover:text-indigo-900 sm:inline-flex">Ver
+                más
+                <svg class="h-4 w-4 transition group-hover:translate-x-0.5" xmlns="http://www.w3.org/2000/svg"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </span>
+            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-indigo-700 sm:hidden"
+              aria-hidden="true">
+              <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+
+          <button type="button"
+            class="service-card group relative flex min-h-24 flex-row overflow-hidden rounded-3xl bg-white/80 text-left ring-1 ring-indigo-950/10 shadow-lg shadow-indigo-950/5 backdrop-blur hover:shadow-xl hover:shadow-indigo-900/10 hover:ring-indigo-900/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30 sm:min-h-0 sm:flex-col"
+            data-service="Conversación" data-title="Conversación"
+            data-desc="Clases centradas en la práctica oral: debates, role plays y situaciones cotidianas. El objetivo es que pierdas el miedo a equivocarte y ganes naturalidad, pronunciación y confianza al hablar."
+            data-img="/images/ingles-conversacion.jpg" data-alt="Clases de conversación en inglés">
+            <span class="relative w-24 shrink-0 overflow-hidden sm:w-full">
+              <img src="/images/ingles-conversacion.jpg" alt="Clases de conversación en inglés" width="600"
+                height="600" loading="lazy" decoding="async"
+                class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105 sm:aspect-[16/9] sm:h-auto" />
+            </span>
+            <span class="flex flex-1 flex-col justify-center gap-1 p-3 pr-9 sm:gap-1.5 sm:p-3.5">
+              <span class="text-sm font-bold leading-snug text-indigo-950 sm:text-base">Conversación</span>
+              <span class="hidden text-sm leading-relaxed text-slate-600 sm:line-clamp-1">Ganá fluidez hablando de temas
+                reales.</span>
+              <span
+                class="mt-0.5 hidden items-center gap-1 text-sm font-semibold text-indigo-700 transition group-hover:text-indigo-900 sm:inline-flex">Ver
+                más
+                <svg class="h-4 w-4 transition group-hover:translate-x-0.5" xmlns="http://www.w3.org/2000/svg"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </span>
+            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-indigo-700 sm:hidden"
+              aria-hidden="true">
+              <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+
+          <button type="button"
+            class="service-card group relative flex min-h-24 flex-row overflow-hidden rounded-3xl bg-white/80 text-left ring-1 ring-indigo-950/10 shadow-lg shadow-indigo-950/5 backdrop-blur hover:shadow-xl hover:shadow-indigo-900/10 hover:ring-indigo-900/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30 sm:min-h-0 sm:flex-col"
+            data-service="Inglés para Negocios" data-title="Inglés para Negocios"
+            data-desc="Reuniones, correos, presentaciones y negociaciones en inglés. Desarrollamos el vocabulario y las expresiones que necesitás para desempeñarte con soltura en tu trabajo y con clientes internacionales."
+            data-img="/images/ingles-negocios.jpg" data-alt="Curso de inglés para negocios">
+            <span class="relative w-24 shrink-0 overflow-hidden sm:w-full">
+              <img src="/images/ingles-negocios.jpg" alt="Curso de inglés para negocios" width="600" height="600"
+                loading="lazy" decoding="async"
+                class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105 sm:aspect-[16/9] sm:h-auto" />
+            </span>
+            <span class="flex flex-1 flex-col justify-center gap-1 p-3 pr-9 sm:gap-1.5 sm:p-3.5">
+              <span class="text-sm font-bold leading-snug text-indigo-950 sm:text-base">Inglés para Negocios</span>
+              <span class="hidden text-sm leading-relaxed text-slate-600 sm:line-clamp-1">Comunicate con seguridad en el
+                ámbito laboral.</span>
+              <span
+                class="mt-0.5 hidden items-center gap-1 text-sm font-semibold text-indigo-700 transition group-hover:text-indigo-900 sm:inline-flex">Ver
+                más
+                <svg class="h-4 w-4 transition group-hover:translate-x-0.5" xmlns="http://www.w3.org/2000/svg"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </span>
+            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-indigo-700 sm:hidden"
+              aria-hidden="true">
+              <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+
+          <button type="button"
+            class="service-card group relative flex min-h-24 flex-row overflow-hidden rounded-3xl bg-white/80 text-left ring-1 ring-indigo-950/10 shadow-lg shadow-indigo-950/5 backdrop-blur hover:shadow-xl hover:shadow-indigo-900/10 hover:ring-indigo-900/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30 sm:min-h-0 sm:flex-col"
+            data-service="Inglés para Viajeros" data-title="Inglés para Viajeros"
+            data-desc="Aeropuertos, hoteles, restaurantes y emergencias: practicamos el inglés práctico que vas a usar en cada etapa de tu viaje, con situaciones reales y expresiones útiles para moverte con confianza."
+            data-img="/images/ingles-viajeros.jpg" data-alt="Curso de inglés para viajeros">
+            <span class="relative w-24 shrink-0 overflow-hidden sm:w-full">
+              <img src="/images/ingles-viajeros.jpg" alt="Curso de inglés para viajeros" width="600" height="600"
+                loading="lazy" decoding="async"
+                class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105 sm:aspect-[16/9] sm:h-auto" />
+            </span>
+            <span class="flex flex-1 flex-col justify-center gap-1 p-3 pr-9 sm:gap-1.5 sm:p-3.5">
+              <span class="text-sm font-bold leading-snug text-indigo-950 sm:text-base">Inglés para Viajeros</span>
+              <span class="hidden text-sm leading-relaxed text-slate-600 sm:line-clamp-1">Viajá sin barreras y disfrutá
+                cada destino.</span>
+              <span
+                class="mt-0.5 hidden items-center gap-1 text-sm font-semibold text-indigo-700 transition group-hover:text-indigo-900 sm:inline-flex">Ver
+                más
+                <svg class="h-4 w-4 transition group-hover:translate-x-0.5" xmlns="http://www.w3.org/2000/svg"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </span>
+            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-indigo-700 sm:hidden"
+              aria-hidden="true">
+              <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+
+          <button type="button"
+            class="service-card group relative flex min-h-24 flex-row overflow-hidden rounded-3xl bg-white/80 text-left ring-1 ring-indigo-950/10 shadow-lg shadow-indigo-950/5 backdrop-blur hover:shadow-xl hover:shadow-indigo-900/10 hover:ring-indigo-900/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30 sm:min-h-0 sm:flex-col"
+            data-service="Ingreso Universitario" data-title="Ingreso Universitario"
+            data-desc="Acompañamos tu preparación para las pruebas de inglés de ingreso a la universidad. Repasamos contenidos, practicamos con exámenes modelo y trabajamos estrategias para rendir con seguridad."
+            data-img="/images/ingreso-universitario.jpg" data-alt="Preparación para el ingreso universitario">
+            <span class="relative w-24 shrink-0 overflow-hidden sm:w-full">
+              <img src="/images/ingreso-universitario.jpg" alt="Preparación para el ingreso universitario" width="600"
+                height="600" loading="lazy" decoding="async"
+                class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105 sm:aspect-[16/9] sm:h-auto" />
+            </span>
+            <span class="flex flex-1 flex-col justify-center gap-1 p-3 pr-9 sm:gap-1.5 sm:p-3.5">
+              <span class="text-sm font-bold leading-snug text-indigo-950 sm:text-base">Ingreso Universitario</span>
+              <span class="hidden text-sm leading-relaxed text-slate-600 sm:line-clamp-1">Preparate para el examen de
+                ingreso.</span>
+              <span
+                class="mt-0.5 hidden items-center gap-1 text-sm font-semibold text-indigo-700 transition group-hover:text-indigo-900 sm:inline-flex">Ver
+                más
+                <svg class="h-4 w-4 transition group-hover:translate-x-0.5" xmlns="http://www.w3.org/2000/svg"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </span>
+            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-indigo-700 sm:hidden"
+              aria-hidden="true">
+              <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+
+          <button type="button"
+            class="service-card group relative flex min-h-24 flex-row overflow-hidden rounded-3xl bg-white/80 text-left ring-1 ring-indigo-950/10 shadow-lg shadow-indigo-950/5 backdrop-blur hover:shadow-xl hover:shadow-indigo-900/10 hover:ring-indigo-900/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30 sm:min-h-0 sm:flex-col"
+            data-service="Preparación de Exámenes" data-title="Preparación de Exámenes"
+            data-desc="Entrenamiento específico para exámenes internacionales y de certificación. Trabajamos cada sección del examen, gestionamos el tiempo y practicamos con simulacros para que llegues al día de la prueba con confianza."
+            data-img="/images/preparacion-examenes.jpg" data-alt="Preparación de exámenes de inglés">
+            <span class="relative w-24 shrink-0 overflow-hidden sm:w-full">
+              <img src="/images/preparacion-examenes.jpg" alt="Preparación de exámenes de inglés" width="600"
+                height="600" loading="lazy" decoding="async"
+                class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105 sm:aspect-[16/9] sm:h-auto" />
+            </span>
+            <span class="flex flex-1 flex-col justify-center gap-1 p-3 pr-9 sm:gap-1.5 sm:p-3.5">
+              <span class="text-sm font-bold leading-snug text-indigo-950 sm:text-base">Preparación de Exámenes</span>
+              <span class="hidden text-sm leading-relaxed text-slate-600 sm:line-clamp-1">Certificá tu nivel con una
+                preparación enfocada.</span>
+              <span
+                class="mt-0.5 hidden items-center gap-1 text-sm font-semibold text-indigo-700 transition group-hover:text-indigo-900 sm:inline-flex">Ver
+                más
+                <svg class="h-4 w-4 transition group-hover:translate-x-0.5" xmlns="http://www.w3.org/2000/svg"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </span>
+            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-indigo-700 sm:hidden"
+              aria-hidden="true">
+              <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <section id="testimonials" class="min-h-svh bg-amber-300">
@@ -143,6 +365,36 @@
       <!-- Contact information -->
     </section>
   </main>
+
+  <dialog id="service-dialog" aria-labelledby="service-dialog-title">
+    <div
+      class="relative max-h-[calc(100dvh-2rem)] overflow-y-auto overflow-x-hidden rounded-3xl bg-white ring-1 ring-indigo-950/10 shadow-2xl">
+      <button id="service-dialog-close" type="button" aria-label="Cerrar"
+        class="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-indigo-950 shadow ring-1 ring-indigo-950/10 transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30">
+        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <img id="service-dialog-img" src="/images/ingles-general.jpg" alt="" width="640" height="400"
+        class="h-48 w-full object-cover sm:h-56" />
+      <div class="p-5 sm:p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">Nuestro servicio</p>
+        <h3 id="service-dialog-title" class="mt-2 text-xl font-extrabold text-indigo-950 sm:text-2xl"></h3>
+        <p id="service-dialog-desc" class="mt-3 leading-relaxed text-slate-600"></p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a id="service-dialog-cta" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-indigo-950 px-5 py-3 text-base font-bold text-white transition hover:-translate-y-0.5 hover:bg-indigo-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/40">
+            Inscribirme
+          </a>
+          <button id="service-dialog-cancel" type="button"
+            class="inline-flex items-center justify-center rounded-full border-2 border-indigo-950 px-5 py-3 text-base font-bold text-indigo-950 transition hover:bg-indigo-950 hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/40">
+            Volver
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <a href="https://api.whatsapp.com/send?phone=5492233026937&amp;text=Hola!%20Me%20interesa%20recibir%20más%20informacion%20sobre%20los%20cursos%20de%20inglés."
     class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Contacto por WhatsApp">
