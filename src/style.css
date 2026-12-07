@@ -899,11 +899,6 @@ section {
   padding-bottom: clamp(2rem, 6svh, 4rem);
 }
 
-#contact .school-pattern {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
-}
-
 #contact-header {
   margin-bottom: clamp(1.75rem, 4svh, 3rem);
 }
