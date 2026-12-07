@@ -966,9 +966,9 @@ section {
   height: 2rem;
   flex-shrink: 0;
   border-radius: 9999px;
-  border: 1px solid rgb(255 255 255 / 0.15);
+  border: 1px solid rgb(30 27 75 / 0.15);
   background-color: transparent;
-  color: #c7d2fe;
+  color: #1e1b4b;
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
@@ -976,9 +976,9 @@ section {
 }
 
 .copy-btn:hover {
-  border-color: rgb(255 255 255 / 0.35);
-  background-color: rgb(255 255 255 / 0.1);
-  color: #fff;
+  border-color: rgb(30 27 75 / 0.3);
+  background-color: rgb(30 27 75 / 0.06);
+  color: #b45309;
 }
 
 .copy-btn:focus-visible {
