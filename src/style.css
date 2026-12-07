@@ -205,6 +205,12 @@ section {
   mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, #000 36%);
 }
 
+/* Testimonials: pattern solid at top, fading out toward the section end. */
+#testimonials .school-pattern {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+}
+
 /* Services + hero: amber underline bar that draws in from the left. */
 .service-underline,
 .hero-underline {
@@ -259,8 +265,9 @@ section {
   animation: underline-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Services: heading slides up into place when the section is revealed. */
-.js #services-header {
+/* Services + Testimonials: heading slides up when the section is revealed. */
+.js #services-header,
+.js #testimonials-header {
   opacity: 0;
   transform: translateY(0.75rem);
   transition:
@@ -268,7 +275,8 @@ section {
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.js #services-header.is-visible {
+.js #services-header.is-visible,
+.js #testimonials-header.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -295,6 +303,24 @@ section {
   scale: 1;
 }
 
+/* Testimonials: staggered slide/scale reveal, same motion as the Services cards. */
+.js .testimonial-card {
+  opacity: 0;
+  translate: 0 1.5rem;
+  scale: 0.97;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .testimonial-card.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
 @media (hover: hover) {
   .js .service-card.is-visible:hover {
     transform: translateY(-0.375rem);
@@ -302,23 +328,27 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-underline::after {
+  .service-underline::after,
+  .testimonial-underline::after {
     transition: none;
   }
 
-  .js .hero-underline::after {
+  .js .hero-underline::after,
+  .js .testimonial-underline::after {
     transform: scaleX(1);
     animation: none;
   }
 
-  .js .service-card {
+  .js .service-card,
+  .js .testimonial-card {
     opacity: 1;
     translate: 0 0;
     scale: 1;
     transition: none;
   }
 
-  .js #services-header {
+  .js #services-header,
+  .js #testimonials-header {
     opacity: 1;
     transform: none;
     transition: none;
@@ -370,6 +400,14 @@ section {
 #services {
   padding-top: clamp(2.5rem, 8svh, 4rem);
   padding-bottom: clamp(1.5rem, 5svh, 5rem);
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* Section headings scale continuously with the viewport width. */
+#hero-title,
+#services-header h2,
+#testimonials-header h2 {
+  font-size: clamp(1.5rem, 4vw, 3rem);
 }
 
 #services-header {
@@ -377,7 +415,13 @@ section {
 }
 
 #services .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  max-width: 75rem;
+  margin-inline: auto;
+  container-type: inline-size;
+  container-name: services-grid;
 }
 
 .service-card > span:nth-child(2) {
@@ -423,6 +467,45 @@ section {
   }
 }
 
+/* Switch card internals based on the grid's own width, so the layout stays
+   in sync with the fluid column count instead of the viewport. */
+@container services-grid (min-width: 36.5rem) {
+  .service-card {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .service-card > span:first-child {
+    width: 100%;
+  }
+
+  .service-card > span:first-child img {
+    width: 100%;
+    height: clamp(5rem, 18svh, 11rem);
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .service-card > span:nth-child(2) {
+    padding: clamp(0.625rem, 1vw, 0.875rem);
+  }
+
+  .service-card > span:nth-child(2) > span:nth-child(2) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
+
+  .service-card > span:nth-child(2) > span:nth-child(3) {
+    display: inline-flex;
+  }
+
+  .service-card > span:nth-child(3) {
+    display: none;
+  }
+}
+
 /* Taller mobile layouts: soften the mandatory page snap. */
 @media (max-width: 639px) {
   html {
@@ -455,7 +538,8 @@ section {
     padding-bottom: 0;
   }
 
-  #services-header h2 {
+  #services-header h2,
+  #testimonials-header h2 {
     font-size: clamp(1.5rem, 4vw, 2rem);
   }
 
@@ -504,7 +588,8 @@ section {
     font-size: 1.75rem;
   }
 
-  #services-header h2 {
+  #services-header h2,
+  #testimonials-header h2 {
     font-size: 1.75rem;
   }
 
@@ -572,7 +657,8 @@ section {
     font-size: 1.5rem;
   }
 
-  #services-header h2 {
+  #services-header h2,
+  #testimonials-header h2 {
     font-size: 1.5rem;
   }
 
@@ -586,6 +672,210 @@ section {
   }
 
   #p3 {
+    display: none;
+  }
+}
+
+/* Testimonials: warm section with a seamless, pausable marquee. */
+#testimonials {
+  padding-top: clamp(2.5rem, 8svh, 4rem);
+  padding-bottom: clamp(2.5rem, 8svh, 4rem);
+}
+
+#testimonials-header {
+  margin-bottom: clamp(1.25rem, 3svh, 2.5rem);
+}
+
+.testimonial-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.testimonial-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  height: 0.25rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0.15s;
+}
+
+.js .testimonial-underline::after {
+  transform: scaleX(0);
+}
+
+#testimonials-header.is-visible .testimonial-underline::after {
+  transform: scaleX(1);
+}
+
+.testimonials-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding-block: 1.5rem;
+  margin-block: -1.5rem;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.testimonials-track {
+  display: flex;
+  width: max-content;
+  animation: testimonials-marquee 90s linear infinite;
+  will-change: transform;
+}
+
+.testimonials-track:hover,
+.testimonials-track:focus-within {
+  animation-play-state: paused;
+}
+
+.testimonials-group {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  padding: 0 clamp(0.75rem, 1.5vw, 1.5rem) 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+@keyframes testimonials-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.875rem, 2vh, 1.5rem);
+  width: clamp(17rem, 24vw, 24rem);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid rgb(30 27 75 / 0.1);
+  border-radius: 1.5rem;
+  background-color: rgb(255 255 255 / 0.82);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.testimonial-quote-mark {
+  font-size: clamp(2.25rem, 3vw, 3rem);
+  font-weight: 800;
+  line-height: 0.6;
+  color: #f59e0b;
+}
+
+.testimonial-quote {
+  margin: 0;
+}
+
+.testimonial-quote p {
+  margin: 0;
+  font-size: clamp(1rem, 0.3vw + 0.9rem, 1.125rem);
+  line-height: 1.65;
+  color: #0f172a;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: clamp(0.75rem, 1.5vh, 1rem);
+  border-top: 1px solid rgb(30 27 75 / 0.1);
+}
+
+.testimonial-avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.testimonial-meta {
+  min-width: 0;
+}
+
+.testimonial-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e1b4b;
+}
+
+.testimonial-course {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #d97706;
+}
+
+/* Phones: swipeable snap carousel instead of the auto marquee. */
+@media (max-width: 639px) {
+  .testimonials-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .testimonials-marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonials-track {
+    animation: none;
+    width: max-content;
+  }
+
+  .testimonials-group {
+    gap: 0.875rem;
+    padding: 0 0 0 8vw;
+  }
+
+  .testimonials-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .testimonial-card {
+    flex: 0 0 84vw;
+    width: auto;
+    scroll-snap-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-track {
+    animation: none;
+  }
+
+  .testimonials-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .testimonials-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .testimonials-marquee::-webkit-scrollbar {
     display: none;
   }
 }

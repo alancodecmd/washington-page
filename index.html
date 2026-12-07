@@ -134,7 +134,7 @@
     </section>
 
     <section id="services"
-      class="relative isolate flex min-h-svh flex-col justify-start overflow-hidden bg-gradient-to-b from-white via-indigo-50/70 to-violet-50/60 px-4 sm:px-6 lg:justify-center">
+      class="relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-gradient-to-b from-white via-indigo-50/70 to-violet-50/60">
       <div aria-hidden="true"
         class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-amber-100/15 via-amber-100/30 to-amber-100">
       </div>
@@ -156,7 +156,7 @@
           </h2>
         </header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid">
           <button type="button"
             class="service-card group relative flex min-h-24 flex-row overflow-hidden rounded-3xl bg-white/80 text-left ring-1 ring-indigo-950/10 shadow-lg shadow-indigo-950/5 backdrop-blur hover:shadow-xl hover:shadow-indigo-900/10 hover:ring-indigo-900/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30 sm:min-h-0 sm:flex-col"
             data-service="Inglés General" data-title="Inglés General"
@@ -358,8 +358,335 @@
       </div>
     </section>
 
-    <section id="testimonials" class="min-h-svh bg-amber-100">
-      <!-- Testimonials Content -->
+    <section id="testimonials"
+      class="relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-gradient-to-b from-amber-100 via-amber-50 to-[#fffdf7] px-4 sm:px-6">
+      <div aria-hidden="true"
+        class="school-pattern pointer-events-none absolute inset-0 -z-10 bg-[url('/images/school-pattern-light.svg')] bg-repeat opacity-15 mix-blend-multiply">
+      </div>
+      <div aria-hidden="true"
+        class="pointer-events-none absolute -left-24 -top-24 -z-10 h-72 w-72 rounded-full bg-purple-300/20 blur-3xl">
+      </div>
+      <div aria-hidden="true"
+        class="pointer-events-none absolute -bottom-32 -right-24 -z-10 h-80 w-80 rounded-full bg-amber-200/30 blur-3xl">
+      </div>
+
+      <header id="testimonials-header" class="text-center">
+        <h2
+          class="text-2xl font-extrabold leading-tight tracking-tight text-balance text-indigo-950 sm:text-3xl lg:text-5xl">
+          <span class="hidden sm:inline">Qué dicen nuestros <span class="testimonial-underline">estudiantes</span></span>
+          <span class="sm:hidden"><span class="testimonial-underline">Testimonios</span></span>
+        </h2>
+      </header>
+
+      <div class="testimonials-marquee" aria-label="Testimonios de estudiantes">
+        <div class="testimonials-track">
+          <ul class="testimonials-group" role="list">
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Durante mi viaje a Europa pude comunicarme mejor en inglés y sentirme más seguro en hoteles,
+                  aeropuertos y restaurantes.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Coco</p>
+                  <p class="testimonial-course">Inglés para Viajeros</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Gracias a Mr. Washington pude mejorar mi inglés y cada día me siento más confiada al hablar. Nunca
+                  dudo en recomendarlo.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Liliana</p>
+                  <p class="testimonial-course">Conversación</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Las clases son dinámicas y adaptadas a mis necesidades. Siempre aprendo vocabulario y frases muy
+                  útiles para mi trabajo. ¡Mi profe Guada es lo más!</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Alfredo</p>
+                  <p class="testimonial-course">Inglés para Negocios</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Recomiendo Mr. Washington a todos aquellos que quieran aprender inglés: las clases son divertidas y
+                  muy efectivas.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Santiago</p>
+                  <p class="testimonial-course">Inglés General</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Gracias al curso me sentí más cómoda al afrontar los exámenes y trabajos prácticos necesarios para
+                  continuar mi carrera académica y profesional.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Fabiana</p>
+                  <p class="testimonial-course">Ingreso Universitario</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Llegué con miedo al examen y salí con mucha confianza. Los simulacros y las correcciones
+                  personalizadas fueron clave para aprobar.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Martina</p>
+                  <p class="testimonial-course">Preparación de Exámenes</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Ahora puedo dar presentaciones y responder correos en inglés sin trabarme. En el trabajo notaron el
+                  cambio.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Julián</p>
+                  <p class="testimonial-course">Inglés para Negocios</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Las clases de conversación me sacaron el miedo a equivocarme. Hoy hablo con naturalidad y hasta
+                  pienso en inglés.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Sofía</p>
+                  <p class="testimonial-course">Conversación</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Viajé por trabajo y pude manejarme solo en aeropuertos y hoteles. Lo aprendido en clase lo usé desde
+                  el primer día.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Nicolás</p>
+                  <p class="testimonial-course">Inglés para Viajeros</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Empecé de cero y en pocos meses ya podía mantener conversaciones simples. La paciencia y el
+                  acompañamiento fueron increíbles.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Valentina</p>
+                  <p class="testimonial-course">Inglés General</p>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="testimonials-group" aria-hidden="true">
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Durante mi viaje a Europa pude comunicarme mejor en inglés y sentirme más seguro en hoteles,
+                  aeropuertos y restaurantes.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Coco</p>
+                  <p class="testimonial-course">Inglés para Viajeros</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Gracias a Mr. Washington pude mejorar mi inglés y cada día me siento más confiada al hablar. Nunca
+                  dudo en recomendarlo.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Liliana</p>
+                  <p class="testimonial-course">Conversación</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Las clases son dinámicas y adaptadas a mis necesidades. Siempre aprendo vocabulario y frases muy
+                  útiles para mi trabajo. ¡Mi profe Guada es lo más!</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Alfredo</p>
+                  <p class="testimonial-course">Inglés para Negocios</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Recomiendo Mr. Washington a todos aquellos que quieran aprender inglés: las clases son divertidas y
+                  muy efectivas.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Santiago</p>
+                  <p class="testimonial-course">Inglés General</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Gracias al curso me sentí más cómoda al afrontar los exámenes y trabajos prácticos necesarios para
+                  continuar mi carrera académica y profesional.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Fabiana</p>
+                  <p class="testimonial-course">Ingreso Universitario</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Llegué con miedo al examen y salí con mucha confianza. Los simulacros y las correcciones
+                  personalizadas fueron clave para aprobar.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Martina</p>
+                  <p class="testimonial-course">Preparación de Exámenes</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Ahora puedo dar presentaciones y responder correos en inglés sin trabarme. En el trabajo notaron el
+                  cambio.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Julián</p>
+                  <p class="testimonial-course">Inglés para Negocios</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Las clases de conversación me sacaron el miedo a equivocarme. Hoy hablo con naturalidad y hasta
+                  pienso en inglés.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Sofía</p>
+                  <p class="testimonial-course">Conversación</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Viajé por trabajo y pude manejarme solo en aeropuertos y hoteles. Lo aprendido en clase lo usé desde
+                  el primer día.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/male-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Nicolás</p>
+                  <p class="testimonial-course">Inglés para Viajeros</p>
+                </div>
+              </div>
+            </li>
+            <li class="testimonial-card">
+              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="testimonial-quote">
+                <p>Empecé de cero y en pocos meses ya podía mantener conversaciones simples. La paciencia y el
+                  acompañamiento fueron increíbles.</p>
+              </blockquote>
+              <div class="testimonial-author">
+                <img src="/images/female-student.svg" alt="" width="48" height="48" loading="lazy"
+                  class="testimonial-avatar" />
+                <div class="testimonial-meta">
+                  <p class="testimonial-name">Valentina</p>
+                  <p class="testimonial-course">Inglés General</p>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="contact" class="min-h-svh bg-indigo-950">

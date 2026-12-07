@@ -116,3 +116,100 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
     if (event.target === serviceDialog) closeService();
   });
 }
+
+const testimonialsSection = document.getElementById('testimonials');
+const testimonialsMarquee = testimonialsSection?.querySelector('.testimonials-marquee');
+const testimonialsGroup = testimonialsSection?.querySelector('.testimonials-group');
+
+const testimonialsHeader = document.getElementById('testimonials-header');
+const allTestimonialCards = Array.from(document.querySelectorAll('.testimonial-card'));
+const testimonialOriginals = testimonialsGroup?.children.length || 10;
+
+const revealTestimonials = () => {
+  if (testimonialsHeader) testimonialsHeader.classList.add('is-visible');
+
+  allTestimonialCards.forEach((card, index) => {
+    card.style.setProperty('--reveal-delay', `${(index % testimonialOriginals) * 70}ms`);
+    card.classList.add('is-visible');
+  });
+};
+
+if (testimonialsHeader && allTestimonialCards.length) {
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        revealTestimonials();
+        observer.disconnect();
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+    );
+    revealObserver.observe(testimonialsHeader);
+  } else {
+    revealTestimonials();
+  }
+}
+
+if (testimonialsMarquee && testimonialsGroup && !reduceMotion) {
+  const testimonialCards = Array.from(testimonialsGroup.querySelectorAll('.testimonial-card'));
+  const phoneQuery = window.matchMedia('(max-width: 639px)');
+  let testimonialIndex = 0;
+  let lastInteraction = 0;
+  let testimonialsVisible = false;
+
+  const markInteraction = () => {
+    lastInteraction = Date.now();
+  };
+
+  ['pointerdown', 'touchstart', 'wheel'].forEach((eventName) => {
+    testimonialsMarquee.addEventListener(eventName, markInteraction, { passive: true });
+  });
+
+  testimonialsMarquee.addEventListener('scrollend', () => {
+    const marqueeRect = testimonialsMarquee.getBoundingClientRect();
+    const center = marqueeRect.left + testimonialsMarquee.clientWidth / 2;
+    let closest = 0;
+    let closestDistance = Infinity;
+
+    testimonialCards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - center);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closest = index;
+      }
+    });
+
+    testimonialIndex = closest;
+  });
+
+  if ('IntersectionObserver' in window) {
+    const testimonialsObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          testimonialsVisible = entry.isIntersecting;
+        });
+      },
+      { threshold: 0.4 }
+    );
+    testimonialsObserver.observe(testimonialsSection);
+  } else {
+    testimonialsVisible = true;
+  }
+
+  setInterval(() => {
+    if (!phoneQuery.matches || !testimonialsVisible || document.hidden) return;
+    if (Date.now() - lastInteraction < 6000) return;
+
+    testimonialIndex = (testimonialIndex + 1) % testimonialCards.length;
+    const card = testimonialCards[testimonialIndex];
+    const marqueeRect = testimonialsMarquee.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const target =
+      testimonialsMarquee.scrollLeft +
+      (cardRect.left - marqueeRect.left) -
+      (testimonialsMarquee.clientWidth - cardRect.width) / 2;
+
+    testimonialsMarquee.scrollTo({ left: target, behavior: 'smooth' });
+  }, 5000);
+}
