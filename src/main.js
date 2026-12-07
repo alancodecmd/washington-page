@@ -1,4 +1,5 @@
 const wordEl = document.getElementById('rotating-word');
+const wordTextEl = document.getElementById('rotating-word-text');
 const p3El = document.getElementById('p3');
 const phraseEl = document.getElementById('rotating-phrase');
 
@@ -18,7 +19,18 @@ const phrases = [
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (wordEl && p3El && phraseEl && !reduceMotion) {
+const restartUnderline = () => {
+  if (!wordTextEl) return;
+  wordTextEl.classList.remove('is-drawing');
+  void wordTextEl.offsetWidth;
+  wordTextEl.classList.add('is-drawing');
+};
+
+if (wordTextEl && !reduceMotion) {
+  restartUnderline();
+}
+
+if (wordEl && wordTextEl && p3El && phraseEl && !reduceMotion) {
   let i = 0;
 
   setInterval(() => {
@@ -27,16 +39,19 @@ if (wordEl && p3El && phraseEl && !reduceMotion) {
 
     setTimeout(() => {
       i = (i + 1) % words.length;
-      wordEl.textContent = words[i];
+      wordTextEl.textContent = words[i];
       phraseEl.textContent = phrases[i];
 
       wordEl.classList.remove('opacity-0', 'translate-y-2');
       p3El.classList.remove('opacity-0', 'translate-y-2');
+
+      restartUnderline();
     }, 500);
   }, 3000);
 }
 
 const serviceCards = Array.from(document.querySelectorAll('.service-card'));
+const serviceHeader = document.getElementById('services-header');
 
 if (serviceCards.length) {
   if (!reduceMotion && 'IntersectionObserver' in window) {
@@ -55,8 +70,11 @@ if (serviceCards.length) {
       card.style.setProperty('--reveal-delay', `${index * 80}ms`);
       observer.observe(card);
     });
+
+    if (serviceHeader) observer.observe(serviceHeader);
   } else {
     serviceCards.forEach((card) => card.classList.add('is-visible'));
+    if (serviceHeader) serviceHeader.classList.add('is-visible');
   }
 }
 

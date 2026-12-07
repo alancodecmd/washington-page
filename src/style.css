@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 html {
+  scroll-behavior: smooth;
   scroll-snap-type: y mandatory;
 }
 
@@ -62,6 +63,10 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .btn-shake, .btn-shake-alt {
     animation: none;
   }
@@ -140,28 +145,107 @@ section {
   mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, #000 36%);
 }
 
+/* Services + hero: amber underline bar that draws in from the left. */
+.service-underline,
+.hero-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.service-underline::after,
+.hero-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  height: 0.25rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.service-underline::after {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0.15s;
+}
+
+.js .service-underline::after {
+  transform: scaleX(0);
+}
+
+#services-header.is-visible .service-underline::after {
+  transform: scaleX(1);
+}
+
+/* Hero: redraw the underline each time the rotating word changes. */
+@keyframes underline-draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.js .hero-underline::after {
+  transform: scaleX(0);
+}
+
+.js .hero-underline.is-drawing::after {
+  animation: underline-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Services: subtle indigo/violet cards with a staggered reveal. */
 .js .service-card {
   opacity: 0;
   translate: 0 1.5rem;
+  scale: 0.97;
   transition:
     opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s ease,
     box-shadow 0.3s ease,
     outline-color 0.3s ease;
-  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms;
+  transition-delay:
+    var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
 }
 
 .js .service-card.is-visible {
   opacity: 1;
   translate: 0 0;
+  scale: 1;
+}
+
+@media (hover: hover) {
+  .js .service-card.is-visible:hover {
+    transform: translateY(-0.375rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .service-underline::after {
+    transition: none;
+  }
+
+  .js .hero-underline::after {
+    transform: scaleX(1);
+    animation: none;
+  }
+
   .js .service-card {
     opacity: 1;
     translate: 0 0;
+    scale: 1;
     transition: none;
+  }
+
+  .js .service-card.is-visible:hover {
+    transform: none;
   }
 }
 
