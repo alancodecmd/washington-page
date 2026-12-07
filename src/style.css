@@ -8,6 +8,23 @@ section {
   scroll-snap-align: start;
 }
 
+/* Blend the hero photo into the cream Services background. */
+#hero {
+  position: relative;
+  isolation: isolate;
+}
+
+#hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 12rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, #fffdf7 100%);
+}
+
 @keyframes breath {
   0% {
     transform: scale(1);
@@ -117,6 +134,12 @@ section {
   }
 }
 
+/* Services: fade the school pattern out behind the section heading. */
+.school-pattern {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, #000 36%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, #000 36%);
+}
+
 /* Services: subtle indigo/violet cards with a staggered reveal. */
 .js .service-card {
   opacity: 0;
@@ -188,10 +211,6 @@ section {
 
   #services header {
     margin-bottom: 1rem;
-  }
-
-  #services-subtitle {
-    display: none;
   }
 }
 
