@@ -134,7 +134,7 @@
     </section>
 
     <section id="services"
-      class="relative isolate flex min-h-svh flex-col justify-start overflow-hidden bg-gradient-to-b from-white via-indigo-50/70 to-violet-50/60 px-4 pb-8 pt-12 sm:px-6 sm:pt-14 lg:justify-center lg:pb-20 lg:pt-16">
+      class="relative isolate flex min-h-svh flex-col justify-start overflow-hidden bg-gradient-to-b from-white via-indigo-50/70 to-violet-50/60 px-4 sm:px-6 lg:justify-center">
       <div aria-hidden="true"
         class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-amber-100/15 via-amber-100/30 to-amber-100">
       </div>
@@ -148,15 +148,15 @@
         class="pointer-events-none absolute -bottom-32 -right-24 -z-10 h-80 w-80 rounded-full bg-amber-200/30 blur-3xl">
       </div>
 
-      <div class="relative z-10 mx-auto w-full max-w-7xl -translate-y-4 lg:translate-y-0">
-        <header id="services-header" class="mb-5 text-center sm:mb-8">
+      <div class="relative z-10 mx-auto w-full max-w-7xl">
+        <header id="services-header" class="text-center">
           <h2
             class="text-2xl font-extrabold leading-tight tracking-tight text-balance text-indigo-950 sm:text-3xl lg:text-5xl">
             Nuestros <span class="service-underline">Servicios</span>
           </h2>
         </header>
 
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           <button type="button"
             class="service-card group relative flex min-h-24 flex-row overflow-hidden rounded-3xl bg-white/80 text-left ring-1 ring-indigo-950/10 shadow-lg shadow-indigo-950/5 backdrop-blur hover:shadow-xl hover:shadow-indigo-900/10 hover:ring-indigo-900/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30 sm:min-h-0 sm:flex-col"
             data-service="Inglés General" data-title="Inglés General"
@@ -370,13 +370,6 @@
   <dialog id="service-dialog" aria-labelledby="service-dialog-title">
     <div
       class="relative max-h-[calc(100dvh-2rem)] overflow-y-auto overflow-x-hidden rounded-3xl bg-white ring-1 ring-indigo-950/10 shadow-2xl">
-      <button id="service-dialog-close" type="button" aria-label="Cerrar"
-        class="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-indigo-950 shadow ring-1 ring-indigo-950/10 transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30">
-        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
       <img id="service-dialog-img" src="/images/ingles-general.jpg" alt="" width="640" height="400"
         class="h-48 w-full object-cover sm:h-56" />
       <div class="p-5 sm:p-6">

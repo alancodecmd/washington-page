@@ -85,7 +85,6 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
   const dialogTitle = document.getElementById('service-dialog-title');
   const dialogDesc = document.getElementById('service-dialog-desc');
   const dialogCta = document.getElementById('service-dialog-cta');
-  const dialogClose = document.getElementById('service-dialog-close');
   const dialogCancel = document.getElementById('service-dialog-cancel');
 
   const openService = (card) => {
@@ -111,7 +110,6 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
 
   const closeService = () => serviceDialog.close();
 
-  if (dialogClose) dialogClose.addEventListener('click', closeService);
   if (dialogCancel) dialogCancel.addEventListener('click', closeService);
 
   serviceDialog.addEventListener('click', (event) => {
