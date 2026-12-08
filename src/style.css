@@ -412,6 +412,46 @@ section {
   padding-inline: clamp(1rem, 3vw, 1.5rem);
 }
 
+/* Header: compact ES/EN switch beside the social links. */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgb(30 27 75 / 0.18);
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 0.55);
+}
+
+.lang-btn {
+  border: 0;
+  border-radius: 9999px;
+  padding: 0.28rem 0.45rem;
+  color: rgb(30 27 75 / 0.7);
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: #1e1b4b;
+}
+
+.lang-btn[aria-pressed="true"] {
+  background-color: #1e1b4b;
+  color: #fff;
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
 /* Section headings scale continuously with the viewport width. */
 #hero-title,
 #services-header h2,
