@@ -1393,8 +1393,8 @@ section {
 .world-map {
   display: block;
   height: auto;
-  color: rgb(199 210 254 / 0.16);
-  opacity: 0.56;
+  color: rgb(199 210 254 / 0.22);
+  opacity: 0.64;
   will-change: opacity;
   animation: contact-map-breathe 9s ease-in-out infinite;
 }
@@ -1403,7 +1403,7 @@ section {
   0%,
   58%,
   100% {
-    opacity: 0.56;
+    opacity: 0.64;
   }
 
   79% {
@@ -1434,7 +1434,7 @@ section {
   }
 
   .world-map {
-    opacity: 0.56;
+    opacity: 0.64;
     animation: none;
   }
 
