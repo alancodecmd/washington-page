@@ -56,7 +56,7 @@ if (wordEl && wordTextEl && p3El && phraseEl && !reduceMotion) {
   }, 3000);
 }
 
-const cityEl = document.getElementById('rotating-city');
+const cityEls = Array.from(document.querySelectorAll('.rotating-city'));
 const cities = [
   'Buenos Aires',
   'Washington D. C.',
@@ -73,17 +73,18 @@ const cities = [
   'Tokio',
   'Canberra',
 ];
+let cityIndex = 0;
 
-if (cityEl && !reduceMotion) {
-  let cityIndex = 0;
-
+if (cityEls.length && !reduceMotion) {
   setInterval(() => {
-    cityEl.classList.add('is-changing');
+    cityEls.forEach((element) => element.classList.add('is-changing'));
 
     setTimeout(() => {
       cityIndex = (cityIndex + 1) % cities.length;
-      cityEl.textContent = cities[cityIndex];
-      cityEl.classList.remove('is-changing');
+      cityEls.forEach((element) => {
+        element.textContent = cities[cityIndex];
+        element.classList.remove('is-changing');
+      });
     }, 300);
   }, 3000);
 }
