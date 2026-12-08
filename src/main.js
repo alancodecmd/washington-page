@@ -1,43 +1,27 @@
-import { messages } from './i18n.js';
-
 console.info(
   '%cMr. Washington English Academy%c v2 ',
   'background:#1e1b4b;color:#fff;font-weight:700;padding:3px 6px;border-radius:6px 0 0 6px',
   'background:#fbbf24;color:#1e1b4b;font-weight:700;padding:3px 6px;border-radius:0 6px 6px 0'
 );
 
-const getStoredLocale = () => {
-  try {
-    return localStorage.getItem('mw-lang');
-  } catch {
-    return null;
-  }
-};
-
-const requestedLocale = new URLSearchParams(window.location.search).get('lang');
-let locale =
-  requestedLocale === 'en' || requestedLocale === 'es'
-    ? requestedLocale
-    : getStoredLocale() === 'en'
-      ? 'en'
-      : 'es';
-
-if (requestedLocale === 'en' || requestedLocale === 'es') {
-  try {
-    localStorage.setItem('mw-lang', requestedLocale);
-  } catch {
-    // Storage can be unavailable; the query parameter still carries the choice.
-  }
-}
-
 const wordEl = document.getElementById('rotating-word');
 const wordTextEl = document.getElementById('rotating-word-text');
 const p3El = document.getElementById('p3');
 const phraseEl = document.getElementById('rotating-phrase');
 
-let words = messages[locale].hero.words;
-let phrases = messages[locale].hero.phrases;
-let heroIndex = 0;
+const words = [
+  'profesional y personal',
+  'académica y laboral',
+  'social y viajera',
+  'cotidiana y digital',
+];
+
+const phrases = [
+  'Creemos en la claridad, la responsabilidad y el compromiso mutuo.',
+  'Apostamos por la práctica constante, la paciencia y el progreso real.',
+  'Valoramos el trato cercano, la escucha activa y el aprendizaje a tu ritmo.',
+  'Fomentamos la confianza al hablar, la curiosidad y la comunicación sin miedo.',
+];
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -53,14 +37,16 @@ if (wordTextEl && !reduceMotion) {
 }
 
 if (wordEl && wordTextEl && p3El && phraseEl && !reduceMotion) {
+  let i = 0;
+
   setInterval(() => {
     wordEl.classList.add('opacity-0', 'translate-y-2');
     p3El.classList.add('opacity-0', 'translate-y-2');
 
     setTimeout(() => {
-      heroIndex = (heroIndex + 1) % words.length;
-      wordTextEl.textContent = words[heroIndex];
-      phraseEl.textContent = phrases[heroIndex];
+      i = (i + 1) % words.length;
+      wordTextEl.textContent = words[i];
+      phraseEl.textContent = phrases[i];
 
       wordEl.classList.remove('opacity-0', 'translate-y-2');
       p3El.classList.remove('opacity-0', 'translate-y-2');
@@ -70,20 +56,34 @@ if (wordEl && wordTextEl && p3El && phraseEl && !reduceMotion) {
   }, 3000);
 }
 
-const cityEls = Array.from(document.querySelectorAll('.rotating-city'));
-let cities = messages[locale].cities;
-let cityIndex = 0;
+const cityEl = document.getElementById('rotating-city');
+const cities = [
+  'Buenos Aires',
+  'Washington D. C.',
+  'Ottawa',
+  'Ciudad de México',
+  'Brasilia',
+  'Madrid',
+  'Londres',
+  'París',
+  'Roma',
+  'Berlín',
+  'El Cairo',
+  'Nueva Delhi',
+  'Tokio',
+  'Canberra',
+];
 
-if (cityEls.length && !reduceMotion) {
+if (cityEl && !reduceMotion) {
+  let cityIndex = 0;
+
   setInterval(() => {
-    cityEls.forEach((element) => element.classList.add('is-changing'));
+    cityEl.classList.add('is-changing');
 
     setTimeout(() => {
       cityIndex = (cityIndex + 1) % cities.length;
-      cityEls.forEach((element) => {
-        element.textContent = cities[cityIndex];
-        element.classList.remove('is-changing');
-      });
+      cityEl.textContent = cities[cityIndex];
+      cityEl.classList.remove('is-changing');
     }, 300);
   }, 3000);
 }
@@ -126,7 +126,7 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
   const dialogCancel = document.getElementById('service-dialog-cancel');
 
   const openService = (card) => {
-    const service = card.dataset.title || card.dataset.service || messages[locale].copy.fallback;
+    const service = card.dataset.service || card.dataset.title || 'este servicio';
 
     if (dialogImg) {
       dialogImg.src = card.dataset.img || '';
@@ -135,8 +135,7 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
     if (dialogTitle) dialogTitle.textContent = card.dataset.title || '';
     if (dialogDesc) dialogDesc.textContent = card.dataset.desc || '';
     if (dialogCta) {
-      const message = messages[locale].whatsapp.enroll.replace('{service}', service);
-      dialogCta.href = `https://wa.me/5492233026937?text=${encodeURIComponent(message)}`;
+      dialogCta.href = `https://wa.me/5492233026937?text=${encodeURIComponent(`Hola! Me interesa inscribirme en ${service}.`)}`;
     }
 
     serviceDialog.showModal();
@@ -305,11 +304,10 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
     if (!value) return;
 
     const copied = await copyToClipboard(value);
-    const label = button.dataset.copyLabel || messages[locale].copy.fallback;
     showCopyToast(
       copied
-        ? messages[locale].copy.copied.replace('{label}', label)
-        : messages[locale].copy.failed
+        ? `${button.dataset.copyLabel || 'Dato'} copiado`
+        : 'No pudimos copiar. Copialo manualmente.'
     );
 
     if (!icon || !copied) return;
@@ -387,146 +385,3 @@ if (contactRevealItems.length) {
     contactRevealItems.forEach((item) => item.classList.add('is-visible'));
   }
 }
-
-/* i18n: swap the page copy and dynamic content between Spanish and English. */
-const getMessage = (key) =>
-  key.split('.').reduce((value, part) => (value == null ? undefined : value[part]), messages[locale]);
-
-const applyStaticTranslations = () => {
-  document.querySelectorAll('[data-i18n]').forEach((element) => {
-    const value = getMessage(element.dataset.i18n);
-    if (typeof value === 'string') element.textContent = value;
-  });
-
-  const attributeBindings = [
-    ['data-i18n-aria-label', 'aria-label'],
-    ['data-i18n-alt', 'alt'],
-    ['data-i18n-title', 'title'],
-  ];
-
-  attributeBindings.forEach(([dataAttribute, attribute]) => {
-    document.querySelectorAll(`[${dataAttribute}]`).forEach((element) => {
-      const value = getMessage(element.getAttribute(dataAttribute));
-      if (typeof value === 'string') element.setAttribute(attribute, value);
-    });
-  });
-};
-
-const applyServices = () => {
-  const items = messages[locale].services.items;
-
-  serviceCards.forEach((card) => {
-    const item = items[card.dataset.service];
-    if (!item) return;
-
-    const content = card.children[1];
-    if (content) {
-      if (content.children[0]) content.children[0].textContent = item.title;
-      if (content.children[1]) content.children[1].textContent = item.short;
-
-      const more = content.children[2];
-      if (more) {
-        const textNode = Array.from(more.childNodes).find(
-          (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()
-        );
-        if (textNode) textNode.textContent = messages[locale].services.seeMore;
-      }
-    }
-
-    const image = card.querySelector('img');
-    if (image) image.alt = item.alt;
-
-    card.dataset.title = item.title;
-    card.dataset.desc = item.desc;
-    card.dataset.alt = item.alt;
-  });
-};
-
-const applyTestimonials = () => {
-  const items = messages[locale].testimonials.items;
-
-  allTestimonialCards.forEach((card, index) => {
-    const item = items[index % items.length];
-    const quote = card.querySelector('.testimonial-quote p');
-    const course = card.querySelector('.testimonial-course');
-
-    if (quote) quote.textContent = item.quote;
-    if (course) course.textContent = item.course;
-  });
-};
-
-const applyWhatsApp = () => {
-  const whatsappButton = document.querySelector('.whatsapp-button');
-  if (!whatsappButton) return;
-
-  const message = messages[locale].whatsapp.general;
-  whatsappButton.href = `https://api.whatsapp.com/send?phone=5492233026937&text=${encodeURIComponent(message)}`;
-};
-
-const applyLocale = () => {
-  words = messages[locale].hero.words;
-  phrases = messages[locale].hero.phrases;
-  cities = messages[locale].cities;
-
-  document.documentElement.lang = locale;
-  document.documentElement.dataset.locale = locale;
-  document.title = messages[locale].meta.title;
-
-  const metaDescription = document.querySelector('meta[name="description"]');
-  if (metaDescription) metaDescription.setAttribute('content', messages[locale].meta.description);
-
-  applyStaticTranslations();
-  applyServices();
-  applyTestimonials();
-  applyWhatsApp();
-
-  if (wordTextEl) wordTextEl.textContent = words[heroIndex];
-  if (phraseEl) phraseEl.textContent = phrases[heroIndex];
-  cityEls.forEach((element) => {
-    element.textContent = cities[cityIndex];
-  });
-
-  if (wordTextEl && !reduceMotion) restartUnderline();
-
-  document.querySelectorAll('.lang-btn[data-lang]').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.lang === locale));
-  });
-
-  copyToast?.classList.remove('is-visible');
-};
-
-const persistLocale = (next) => {
-  try {
-    localStorage.setItem('mw-lang', next);
-  } catch {
-    // Storage can be unavailable; the query parameter still carries the choice.
-  }
-
-  const url = new URL(window.location.href);
-  if (next === 'es') {
-    url.searchParams.delete('lang');
-  } else {
-    url.searchParams.set('lang', next);
-  }
-  window.history.replaceState(null, '', url);
-};
-
-const changeLocale = (clicked) => {
-  if (clicked !== 'es' && clicked !== 'en') return;
-
-  // Clicking the active language flips to the other one; clicking the inactive
-  // language switches to it. Either way, every click changes the language.
-  const next = clicked === locale ? (locale === 'es' ? 'en' : 'es') : clicked;
-
-  locale = next;
-  applyLocale();
-  persistLocale(next);
-
-  document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
-};
-
-document.querySelectorAll('.lang-btn[data-lang]').forEach((button) => {
-  button.addEventListener('click', () => changeLocale(button.dataset.lang));
-});
-
-applyLocale();
