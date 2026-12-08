@@ -70,18 +70,20 @@ if (wordEl && wordTextEl && p3El && phraseEl && !reduceMotion) {
   }, 3000);
 }
 
-const cityEl = document.getElementById('rotating-city');
+const cityEls = Array.from(document.querySelectorAll('.rotating-city'));
 let cities = messages[locale].cities;
 let cityIndex = 0;
 
-if (cityEl && !reduceMotion) {
+if (cityEls.length && !reduceMotion) {
   setInterval(() => {
-    cityEl.classList.add('is-changing');
+    cityEls.forEach((element) => element.classList.add('is-changing'));
 
     setTimeout(() => {
       cityIndex = (cityIndex + 1) % cities.length;
-      cityEl.textContent = cities[cityIndex];
-      cityEl.classList.remove('is-changing');
+      cityEls.forEach((element) => {
+        element.textContent = cities[cityIndex];
+        element.classList.remove('is-changing');
+      });
     }, 300);
   }, 3000);
 }
@@ -480,7 +482,9 @@ const applyLocale = () => {
 
   if (wordTextEl) wordTextEl.textContent = words[heroIndex];
   if (phraseEl) phraseEl.textContent = phrases[heroIndex];
-  if (cityEl) cityEl.textContent = cities[cityIndex];
+  cityEls.forEach((element) => {
+    element.textContent = cities[cityIndex];
+  });
 
   if (wordTextEl && !reduceMotion) restartUnderline();
 
