@@ -59,12 +59,19 @@ if (wordEl && wordTextEl && p3El && phraseEl && !reduceMotion) {
 const cityEl = document.getElementById('rotating-city');
 const cities = [
   'Buenos Aires',
+  'Washington D. C.',
+  'Ottawa',
+  'Ciudad de México',
+  'Brasilia',
   'Madrid',
   'Londres',
   'París',
   'Roma',
-  'Tokio',
   'Berlín',
+  'El Cairo',
+  'Nueva Delhi',
+  'Tokio',
+  'Canberra',
 ];
 
 if (cityEl && !reduceMotion) {
