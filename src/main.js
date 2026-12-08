@@ -467,7 +467,7 @@ const applyLocale = () => {
   cities = messages[locale].cities;
 
   document.documentElement.lang = locale;
-  document.documentElement.dataset.lang = locale;
+  document.documentElement.dataset.locale = locale;
   document.title = messages[locale].meta.title;
 
   const metaDescription = document.querySelector('meta[name="description"]');
@@ -484,7 +484,7 @@ const applyLocale = () => {
 
   if (wordTextEl && !reduceMotion) restartUnderline();
 
-  document.querySelectorAll('[data-lang]').forEach((button) => {
+  document.querySelectorAll('.lang-btn[data-lang]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.lang === locale));
   });
 
@@ -507,8 +507,12 @@ const persistLocale = (next) => {
   window.history.replaceState(null, '', url);
 };
 
-const changeLocale = (next) => {
-  if ((next !== 'es' && next !== 'en') || next === locale) return;
+const changeLocale = (clicked) => {
+  if (clicked !== 'es' && clicked !== 'en') return;
+
+  // Clicking the active language flips to the other one; clicking the inactive
+  // language switches to it. Either way, every click changes the language.
+  const next = clicked === locale ? (locale === 'es' ? 'en' : 'es') : clicked;
 
   locale = next;
   applyLocale();
@@ -517,7 +521,7 @@ const changeLocale = (next) => {
   document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
 };
 
-document.querySelectorAll('[data-lang]').forEach((button) => {
+document.querySelectorAll('.lang-btn[data-lang]').forEach((button) => {
   button.addEventListener('click', () => changeLocale(button.dataset.lang));
 });
 
