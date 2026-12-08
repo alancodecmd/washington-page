@@ -1,3 +1,9 @@
+console.info(
+  '%cMr. Washington English Academy%c v2 ',
+  'background:#1e1b4b;color:#fff;font-weight:700;padding:3px 6px;border-radius:6px 0 0 6px',
+  'background:#fbbf24;color:#1e1b4b;font-weight:700;padding:3px 6px;border-radius:0 6px 6px 0'
+);
+
 const wordEl = document.getElementById('rotating-word');
 const wordTextEl = document.getElementById('rotating-word-text');
 const p3El = document.getElementById('p3');
