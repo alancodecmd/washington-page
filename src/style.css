@@ -1225,25 +1225,11 @@ section {
   }
 }
 
-/* While interacting, the underline and arrow take over from the beam. */
+/* While interacting, the underline takes over from the beam. */
 .contact-reveal.is-visible .contact-credit-link:hover::after,
 .contact-reveal.is-visible .contact-credit-link:focus-visible::after {
   animation: none;
   opacity: 0;
-}
-
-.credit-arrow {
-  font-size: 0.55rem;
-  color: #52cbbe;
-  transition:
-    transform 0.2s ease,
-    color 0.2s ease;
-}
-
-.contact-credit-link:hover .credit-arrow,
-.contact-credit-link:focus-visible .credit-arrow {
-  transform: translate(1px, -1px);
-  color: #12e1b9;
 }
 
 @media (max-width: 639px) {
