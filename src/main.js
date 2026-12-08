@@ -257,6 +257,10 @@ const copyToClipboard = async (value) => {
 };
 
 document.querySelectorAll('[data-copy]').forEach((button) => {
+  const icon = button.querySelector('i');
+  const originalIconClass = icon ? icon.className : '';
+  let resetTimer;
+
   button.addEventListener('click', async () => {
     const value = button.dataset.copy;
     if (!value) return;
@@ -267,6 +271,17 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
         ? `${button.dataset.copyLabel || 'Dato'} copiado`
         : 'No pudimos copiar. Copialo manualmente.'
     );
+
+    if (!icon || !copied) return;
+
+    icon.className = 'fa-solid fa-check text-sm';
+    button.classList.add('is-copied');
+
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      icon.className = originalIconClass;
+      button.classList.remove('is-copied');
+    }, 1500);
   });
 });
 
@@ -324,7 +339,8 @@ if (contactRevealItems.length) {
     );
 
     contactRevealItems.forEach((item, index) => {
-      item.style.setProperty('--reveal-delay', `${index * 90}ms`);
+      const delay = item.tagName === 'FOOTER' ? 0 : index * 80;
+      item.style.setProperty('--reveal-delay', `${delay}ms`);
       contactRevealObserver.observe(item);
     });
   } else {
