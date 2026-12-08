@@ -1237,6 +1237,12 @@ section {
   text-wrap: balance;
 }
 
+.contact-info-label,
+.contact-info-value,
+.contact-pitch {
+  text-shadow: 0 1px 12px rgb(6 8 30 / 0.55);
+}
+
 @media (min-width: 1024px) {
   .contact-info {
     display: flex;
@@ -1485,6 +1491,22 @@ section {
 .contact-watermark {
   -webkit-mask-image: radial-gradient(ellipse 95% 55% at 50% 50%, #000 30%, transparent 85%);
   mask-image: radial-gradient(ellipse 95% 55% at 50% 50%, #000 30%, transparent 85%);
+}
+
+/* Desktop: fade the map out behind the right-hand info column. */
+@supports ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+  @media (min-width: 1024px) {
+    .contact-watermark {
+      -webkit-mask-image:
+        radial-gradient(ellipse 95% 55% at 50% 50%, #000 30%, transparent 85%),
+        linear-gradient(to right, #000 0%, #000 42%, transparent 78%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 95% 55% at 50% 50%, #000 30%, transparent 85%),
+        linear-gradient(to right, #000 0%, #000 42%, transparent 78%);
+      mask-composite: intersect;
+    }
+  }
 }
 
 /* Colour holds the peak; opacity does the breathing so the huge SVG never repaints. */
