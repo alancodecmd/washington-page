@@ -1163,15 +1163,6 @@ section {
   border-radius: 9999px;
 }
 
-.contact-credit-link::before {
-  content: "";
-  position: absolute;
-  inset: -0.3rem -0.55rem;
-  border-radius: 9999px;
-  box-shadow: inset 0 0 0 1px rgb(18 225 185 / 0.12);
-  pointer-events: none;
-}
-
 .contact-credit-link::after {
   content: "";
   position: absolute;
