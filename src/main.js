@@ -56,6 +56,31 @@ if (wordEl && wordTextEl && p3El && phraseEl && !reduceMotion) {
   }, 3000);
 }
 
+const cityEl = document.getElementById('rotating-city');
+const cities = [
+  'Buenos Aires',
+  'Madrid',
+  'Londres',
+  'París',
+  'Roma',
+  'Tokio',
+  'Berlín',
+];
+
+if (cityEl && !reduceMotion) {
+  let cityIndex = 0;
+
+  setInterval(() => {
+    cityEl.classList.add('is-changing');
+
+    setTimeout(() => {
+      cityIndex = (cityIndex + 1) % cities.length;
+      cityEl.textContent = cities[cityIndex];
+      cityEl.classList.remove('is-changing');
+    }, 300);
+  }, 3000);
+}
+
 const serviceCards = Array.from(document.querySelectorAll('.service-card'));
 const serviceHeader = document.getElementById('services-header');
 
