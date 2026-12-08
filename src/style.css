@@ -1164,9 +1164,29 @@ section {
   padding-top: clamp(0.75rem, 1.5svh, 1.5rem);
 }
 
+/* Contact: below desktop, hours + location live above the footer rule. */
+.contact-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-bottom: clamp(0.7rem, 1.5svh, 1.1rem);
+}
+
+.contact-meta-item {
+  margin: 0;
+}
+
+@media (max-width: 639px) {
+  .contact-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* Contact: practical info sits beside the channels on wide screens. */
 .contact-info {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: clamp(1.5rem, 3vw, 2.25rem);
   width: 100%;
@@ -1215,6 +1235,16 @@ section {
   font-weight: 500;
   line-height: 1.5;
   text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .contact-info {
+    display: flex;
+  }
+
+  .contact-meta {
+    display: none;
+  }
 }
 
 /* Contact: quiet version stamp in the developer credit. */
