@@ -1255,6 +1255,17 @@ section {
   text-wrap: balance;
 }
 
+/* Tagline breaks after the comma wherever the wide-screen info column shows it. */
+.contact-pitch-break {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .contact-pitch-break {
+    display: inline;
+  }
+}
+
 .contact-info-label,
 .contact-info-value,
 .contact-pitch {
