@@ -2,11 +2,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
-}
-
-section {
-  scroll-snap-align: start;
 }
 
 /* Blend the hero photo into the cream Services background. */
@@ -519,13 +514,6 @@ section {
 
   .service-card > span:nth-child(3) {
     display: none;
-  }
-}
-
-/* Taller mobile layouts: soften the mandatory page snap. */
-@media (max-width: 639px) {
-  html {
-    scroll-snap-type: y proximity;
   }
 }
 
