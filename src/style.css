@@ -149,7 +149,14 @@ section {
   background-color: #25d366;
   border-radius: 50%;
   box-shadow: 0 8px 24px rgba(47, 168, 29, 0.305);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.25s ease;
+}
+
+/* Contact: the section repeats the WhatsApp CTA, so the floating button steps aside. */
+.whatsapp-button.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
 }
 
 .whatsapp-button:hover {
@@ -910,7 +917,7 @@ section {
 /* Contact: dark closing section with channels and footer. */
 #contact {
   padding-top: calc(clamp(4rem, 9svh, 5rem) + clamp(20px, 4svh, 48px));
-  padding-bottom: 7rem;
+  padding-bottom: 0.75rem;
 }
 
 /* Contact: cream dome so the dark section rises like a horizon over the world map. */
@@ -1571,13 +1578,6 @@ section {
 
   79% {
     opacity: 1;
-  }
-}
-
-/* Keep the last footer line clear of the floating WhatsApp button. */
-@media (max-height: 700px) {
-  #contact {
-    padding-bottom: 6.5rem;
   }
 }
 

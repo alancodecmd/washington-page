@@ -366,23 +366,51 @@ const contactRevealItems = Array.from(document.querySelectorAll('.contact-reveal
 
 if (contactRevealItems.length) {
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    const contactRevealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -5% 0px' }
-    );
+    const revealContactItem = (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    };
+
+    const contactRevealObserver = new IntersectionObserver(revealContactItem, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -5% 0px',
+    });
+
+    /* The footer sits flush with the end of the page, so it skips the inset
+       margin that would otherwise leave it hidden when the page opens at the bottom. */
+    const footerObserver = new IntersectionObserver(revealContactItem, { threshold: 0.1 });
 
     contactRevealItems.forEach((item, index) => {
-      const delay = item.tagName === 'FOOTER' ? 0 : index * 80;
-      item.style.setProperty('--reveal-delay', `${delay}ms`);
-      contactRevealObserver.observe(item);
+      const isFooter = item.tagName === 'FOOTER';
+      item.style.setProperty('--reveal-delay', `${isFooter ? 0 : index * 80}ms`);
+      (isFooter ? footerObserver : contactRevealObserver).observe(item);
     });
   } else {
     contactRevealItems.forEach((item) => item.classList.add('is-visible'));
   }
+}
+
+/* Contact: tuck the floating WhatsApp button away while the section that
+   already offers WhatsApp is on screen, so it never covers the footer credit. */
+const whatsappButton = document.querySelector('.whatsapp-button');
+const contactSection = document.getElementById('contact');
+
+if (whatsappButton && contactSection && 'IntersectionObserver' in window) {
+  const setWhatsappHidden = (hidden) => {
+    whatsappButton.classList.toggle('is-hidden', hidden);
+    whatsappButton.tabIndex = hidden ? -1 : 0;
+    whatsappButton.setAttribute('aria-hidden', String(hidden));
+  };
+
+  const contactFabObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => setWhatsappHidden(entry.isIntersecting));
+    },
+    { threshold: 0.15 }
+  );
+
+  contactFabObserver.observe(contactSection);
 }
