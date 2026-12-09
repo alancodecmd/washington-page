@@ -685,6 +685,20 @@ section {
   }
 }
 
+/* Wide but short screens: keep the card proportional to the viewport height
+   instead of letting it flatten into a full-width strip, and let the 16:9
+   video derive its height from its width rather than a fixed-height cap. */
+@media (min-width: 1024px) {
+  #hero-card {
+    max-width: min(80rem, 160svh);
+    margin-inline: auto;
+  }
+
+  #hero-video {
+    max-height: none;
+  }
+}
+
 /* Testimonials: warm section with a seamless, pausable marquee. */
 #testimonials {
   padding-top: clamp(2.5rem, 8svh, 4rem);
