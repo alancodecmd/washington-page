@@ -25,6 +25,29 @@ const phrases = [
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Hero video: show a local poster first, create the YouTube player only when
+   the visitor asks for it. Keeps the initial page free of third-party code. */
+const videoFacade = document.getElementById('hero-video-facade');
+
+if (videoFacade) {
+  videoFacade.addEventListener('click', () => {
+    const videoId = videoFacade.dataset.videoId;
+    if (!videoId) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'h-full w-full';
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`;
+    iframe.title = videoFacade.dataset.videoTitle || 'YouTube video player';
+    iframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+
+    videoFacade.replaceWith(iframe);
+    iframe.focus({ preventScroll: true });
+  });
+}
+
 const restartUnderline = () => {
   if (!wordTextEl) return;
   wordTextEl.classList.remove('is-drawing');
@@ -40,6 +63,8 @@ if (wordEl && wordTextEl && p3El && phraseEl && !reduceMotion) {
   let i = 0;
 
   setInterval(() => {
+    if (document.hidden) return;
+
     wordEl.classList.add('opacity-0', 'translate-y-2');
     p3El.classList.add('opacity-0', 'translate-y-2');
 
@@ -77,6 +102,8 @@ let cityIndex = 0;
 
 if (cityEls.length && !reduceMotion) {
   setInterval(() => {
+    if (document.hidden) return;
+
     cityEls.forEach((element) => element.classList.add('is-changing'));
 
     setTimeout(() => {
@@ -130,7 +157,7 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
     const service = card.dataset.service || card.dataset.title || 'este servicio';
 
     if (dialogImg) {
-      dialogImg.src = card.dataset.img || '';
+      dialogImg.src = card.dataset.img || '/images/ingles-general.webp';
       dialogImg.alt = card.dataset.alt || card.dataset.title || '';
     }
     if (dialogTitle) dialogTitle.textContent = card.dataset.title || '';
@@ -296,8 +323,6 @@ const copyToClipboard = async (value) => {
 };
 
 document.querySelectorAll('[data-copy]').forEach((button) => {
-  const icon = button.querySelector('i');
-  const originalIconClass = icon ? icon.className : '';
   let resetTimer;
 
   button.addEventListener('click', async () => {
@@ -311,16 +336,12 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
         : 'No pudimos copiar. Copialo manualmente.'
     );
 
-    if (!icon || !copied) return;
+    if (!copied) return;
 
-    icon.className = 'fa-solid fa-check text-sm';
     button.classList.add('is-copied');
 
     clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => {
-      icon.className = originalIconClass;
-      button.classList.remove('is-copied');
-    }, 1500);
+    resetTimer = setTimeout(() => button.classList.remove('is-copied'), 1500);
   });
 });
 
