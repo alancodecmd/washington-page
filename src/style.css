@@ -1225,8 +1225,7 @@ html.hero-vt-active::view-transition-new(root) {
   min-width: 0;
   padding: clamp(0.95rem, 2.2svh, 1.45rem) clamp(1rem, 1.5vw, 1.45rem);
   border-radius: clamp(1rem, 1.2vw, 1.5rem);
-  background-color: #fffaf0;
-  background-image: linear-gradient(180deg, #fffdf7 0%, #f7f0e3 100%);
+  background-color: #ffffff;
   box-shadow:
     inset 3px 0 0 var(--channel),
     inset 0 1px 0 #fff,
