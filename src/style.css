@@ -1629,6 +1629,17 @@ html.hero-vt-active::view-transition-new(root) {
 @media (min-width: 1024px) {
   .contact-info {
     display: flex;
+    max-width: none;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .contact-info-block {
+    align-items: flex-end;
+  }
+
+  .contact-pitch {
+    width: 100%;
   }
 
   .contact-meta {
