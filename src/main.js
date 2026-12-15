@@ -305,6 +305,114 @@ if (serviceCards.length) {
   }
 }
 
+/* Services: periodically replay the hover treatment card by card. */
+const servicesGrid = document.querySelector('#services .grid');
+
+if (serviceCards.length && servicesGrid && !reduceMotion && 'IntersectionObserver' in window) {
+  const NUDGE_PAUSE = 3500;
+  const NUDGE_STEP = 165;
+  let activeCard = null;
+  let cycleTimer = null;
+  let stepTimer = null;
+  let inView = false;
+  let interacting = false;
+
+  const canRun = () =>
+    inView &&
+    !interacting &&
+    !document.hidden &&
+    !servicesGrid.matches(':hover') &&
+    !servicesGrid.contains(document.activeElement);
+
+  const clearNudging = () => {
+    if (!activeCard) return;
+    activeCard.classList.remove('is-nudging');
+    activeCard = null;
+  };
+
+  const stopNudgeLoop = () => {
+    clearTimeout(cycleTimer);
+    clearTimeout(stepTimer);
+    cycleTimer = null;
+    stepTimer = null;
+    clearNudging();
+  };
+
+  const scheduleNudgeStart = () => {
+    clearTimeout(cycleTimer);
+    cycleTimer = setTimeout(() => {
+      cycleTimer = null;
+      if (!canRun()) return;
+      runNudgeCycle(0);
+    }, NUDGE_PAUSE);
+  };
+
+  const runNudgeCycle = (index = 0) => {
+    if (!canRun()) {
+      stopNudgeLoop();
+      return;
+    }
+
+    clearNudging();
+    activeCard = serviceCards[index];
+    activeCard.classList.add('is-nudging');
+
+    clearTimeout(stepTimer);
+    stepTimer = setTimeout(() => {
+      stepTimer = null;
+      if (index + 1 < serviceCards.length) {
+        runNudgeCycle(index + 1);
+      } else {
+        clearNudging();
+        if (!canRun()) return;
+        scheduleNudgeStart();
+      }
+    }, NUDGE_STEP);
+  };
+
+  const startNudgeLoop = () => {
+    if (!canRun() || cycleTimer || stepTimer) return;
+    runNudgeCycle(0);
+  };
+
+  const servicesObserver = new IntersectionObserver(
+    (entries) => {
+      inView = entries.some((entry) => entry.isIntersecting);
+      if (inView) startNudgeLoop();
+      else stopNudgeLoop();
+    },
+    { threshold: 0.15 }
+  );
+  servicesObserver.observe(servicesGrid);
+
+  servicesGrid.addEventListener('pointerenter', () => {
+    interacting = true;
+    stopNudgeLoop();
+  });
+  servicesGrid.addEventListener('pointerleave', () => {
+    if (servicesGrid.contains(document.activeElement)) return;
+    interacting = false;
+    scheduleNudgeStart();
+  });
+  servicesGrid.addEventListener('focusin', () => {
+    interacting = true;
+    stopNudgeLoop();
+  });
+  servicesGrid.addEventListener('focusout', (event) => {
+    if (servicesGrid.contains(event.relatedTarget)) return;
+    if (servicesGrid.matches(':hover')) return;
+    interacting = false;
+    scheduleNudgeStart();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopNudgeLoop();
+    } else {
+      startNudgeLoop();
+    }
+  });
+}
+
 const serviceDialog = document.getElementById('service-dialog');
 
 if (serviceDialog && typeof serviceDialog.showModal === 'function') {
