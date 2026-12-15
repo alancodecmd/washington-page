@@ -28,23 +28,184 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 /* Hero video: show a local poster first, create the YouTube player only when
    the visitor asks for it. Keeps the initial page free of third-party code. */
 const videoFacade = document.getElementById('hero-video-facade');
+const desktopVideoExpand = window.matchMedia('(min-width: 1025px)');
+
+let youtubeApiPromise;
+
+const loadYouTubeIframeApi = () => {
+  if (window.YT && typeof window.YT.Player === 'function') return Promise.resolve(window.YT);
+  if (youtubeApiPromise) return youtubeApiPromise;
+
+  youtubeApiPromise = new Promise((resolve, reject) => {
+    const previousReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof previousReady === 'function') previousReady();
+      resolve(window.YT);
+    };
+
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.async = true;
+    script.onerror = () => reject(new Error('YouTube IFrame API failed to load'));
+    document.head.append(script);
+  });
+
+  return youtubeApiPromise;
+};
+
+const createVideoIframe = (facade) => {
+  const iframe = document.createElement('iframe');
+  const origin = encodeURIComponent(window.location.origin);
+  iframe.className = 'hero-video__iframe';
+  iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(facade.dataset.videoId)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${origin}`;
+  iframe.title = facade.dataset.videoTitle || 'YouTube video player';
+  iframe.allow =
+    'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  iframe.allowFullscreen = true;
+  return iframe;
+};
 
 if (videoFacade) {
+  const hero = document.getElementById('hero');
+  const heroVideo = document.getElementById('hero-video');
+  const root = document.documentElement;
+  const videoState = { iframe: null, player: null, started: false, collapsing: false };
+
+  const applyCollapsed = () => {
+    hero.classList.remove('is-video-expanded');
+    heroVideo.classList.remove('is-loading');
+
+    const player = videoState.player;
+    videoState.player = null;
+    if (player && typeof player.destroy === 'function') {
+      try {
+        player.destroy();
+      } catch {
+        // The iframe can already be gone if navigation interrupted playback.
+      }
+    }
+
+    if (videoState.iframe) {
+      videoState.iframe.remove();
+      videoState.iframe = null;
+    }
+
+    videoFacade.hidden = false;
+    videoFacade.tabIndex = 0;
+    videoState.started = false;
+  };
+
+  const collapseVideo = () => {
+    if (!videoState.started || videoState.collapsing) return;
+    videoState.collapsing = true;
+
+    // No animated collapse where there was no animated expansion, or when
+    // the visitor prefers reduced motion.
+    if (
+      !desktopVideoExpand.matches ||
+      typeof document.startViewTransition !== 'function' ||
+      reduceMotion
+    ) {
+      applyCollapsed();
+      videoState.collapsing = false;
+      videoFacade.focus({ preventScroll: true });
+      return;
+    }
+
+    root.classList.add('hero-vt-active');
+    const transition = document.startViewTransition(applyCollapsed);
+
+    const finishCollapse = () => {
+      root.classList.remove('hero-vt-active');
+      videoState.collapsing = false;
+      videoFacade.focus({ preventScroll: true });
+    };
+
+    transition.finished.then(finishCollapse, finishCollapse);
+  };
+
+  // The GIF-style poster and manual iframe stay under our control; the
+  // official IFrame API is only loaded after Play and attached to that same
+  // iframe to observe its state. State 0 is ENDED.
+  const attachYouTubePlayer = (iframe) => {
+    loadYouTubeIframeApi()
+      .then((YT) => {
+        if (videoState.iframe !== iframe) return;
+
+        videoState.player = new YT.Player(iframe, {
+          events: {
+            onStateChange: (event) => {
+              if (event.data === 0) collapseVideo();
+            },
+          },
+        });
+      })
+      .catch(() => {
+        // Playback still works if the API script is blocked; only the
+        // automatic return-to-poster on end is skipped.
+      });
+  };
+
   videoFacade.addEventListener('click', () => {
+    if (videoState.started || videoState.collapsing) return;
     const videoId = videoFacade.dataset.videoId;
-    if (!videoId) return;
+    if (!videoId || !hero || !heroVideo) return;
+    videoState.started = true;
 
-    const iframe = document.createElement('iframe');
-    iframe.className = 'h-full w-full';
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`;
-    iframe.title = videoFacade.dataset.videoTitle || 'YouTube video player';
-    iframe.allow =
-      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.allowFullscreen = true;
+    // The poster facade stays underneath the loading iframe on every size;
+    // it becomes the visual again when the video ends.
+    heroVideo.classList.add('is-loading');
+    const iframe = createVideoIframe(videoFacade);
+    videoState.iframe = iframe;
+    videoFacade.tabIndex = -1;
 
-    videoFacade.replaceWith(iframe);
-    iframe.focus({ preventScroll: true });
+    iframe.addEventListener(
+      'load',
+      () => {
+        if (videoState.iframe !== iframe) return;
+        iframe.classList.add('is-ready');
+        videoFacade.hidden = true;
+      },
+      { once: true }
+    );
+
+    const appendPlayer = () => {
+      heroVideo.append(iframe);
+      attachYouTubePlayer(iframe);
+    };
+
+    const applyExpanded = () => {
+      hero.classList.add('is-video-expanded');
+      appendPlayer();
+    };
+
+    // 1024px and below: keep the layout untouched; the player fills the
+    // existing slot. On end it simply swaps back to the poster in place.
+    if (!desktopVideoExpand.matches) {
+      appendPlayer();
+      iframe.focus({ preventScroll: true });
+      return;
+    }
+
+    // Wider than 1024px: morph the frame, card, and actions with a View
+    // Transition. The poster underlay gives the new snapshot something to
+    // show while YouTube loads.
+    if (typeof document.startViewTransition !== 'function' || reduceMotion) {
+      applyExpanded();
+      iframe.focus({ preventScroll: true });
+      return;
+    }
+
+    root.classList.add('hero-vt-active');
+    const transition = document.startViewTransition(applyExpanded);
+
+    const finishExpansion = () => {
+      root.classList.remove('hero-vt-active');
+      iframe.focus({ preventScroll: true });
+    };
+
+    transition.finished.then(finishExpansion, finishExpansion);
   });
 }
 

@@ -115,7 +115,7 @@ html {
   background: rgb(255 253 247 / 0.95);
   color: #1e1b4b;
   box-shadow: 0 12px 30px rgb(15 23 42 / 0.35);
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease, opacity 0.2s ease;
 }
 
 .video-facade__play .icon {
@@ -145,11 +145,13 @@ html {
   text-overflow: ellipsis;
   text-shadow: 0 1px 6px rgb(15 23 42 / 0.65);
   white-space: nowrap;
+  transition: opacity 0.2s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .video-facade img,
-  .video-facade__play {
+  .video-facade__play,
+  .video-facade__label {
     transition: none;
   }
 
@@ -157,6 +159,206 @@ html {
   .video-facade:hover .video-facade__play {
     transform: none;
   }
+}
+
+/* While the player loads, the facade's poster stays visible underneath the
+   iframe; only the play badge and label get out of the way. */
+#hero-video {
+  position: relative;
+}
+
+.hero-video__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000000;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.hero-video__iframe.is-ready {
+  opacity: 1;
+}
+
+#hero-video.is-loading .video-facade {
+  pointer-events: none;
+}
+
+#hero-video.is-loading .video-facade__play,
+#hero-video.is-loading .video-facade__label {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video__iframe {
+    transition: none;
+  }
+}
+
+/* Desktop-only expanded player. Wider than 1024px: the video frame becomes
+   the card, the two actions sit centered below it, and the old copy exits
+   through a shared-element View Transition. */
+@media (min-width: 1025px) {
+  #hero.is-video-expanded {
+    height: auto;
+  }
+
+  #hero.is-video-expanded #hero-card {
+    width: 100%;
+    max-width: min(100%, calc((100svh - 19rem) * 16 / 9 + 1.5rem));
+    margin-inline: auto;
+    padding: 0.75rem;
+  }
+
+  #hero.is-video-expanded #hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(0.75rem, 2svh, 1.25rem);
+    padding: 0;
+    text-align: center;
+  }
+
+  #hero.is-video-expanded #hero-video {
+    order: 1;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  #hero.is-video-expanded #hero-actions {
+    order: 2;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #hero.is-video-expanded #hero-desc,
+  #hero.is-video-expanded #p3 {
+    display: none;
+  }
+
+  /* Keep the page's heading available to assistive tech once expanded. */
+  #hero.is-video-expanded #hero-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* During the capture, the exiting copy exists only in the old snapshot. */
+  html.hero-vt-active #hero.is-video-expanded #hero-title,
+  html.hero-vt-active #hero.is-video-expanded #hero-desc,
+  html.hero-vt-active #hero.is-video-expanded #p3 {
+    display: none;
+  }
+}
+
+/* Shared view-transition elements for the desktop Play click. Names only
+   exist while html.hero-vt-active is set, then JS removes the class. */
+html.hero-vt-active #hero-card {
+  view-transition-name: hero-card;
+}
+
+html.hero-vt-active #hero-video {
+  view-transition-name: hero-video;
+}
+
+html.hero-vt-active #hero-actions {
+  view-transition-name: hero-actions;
+}
+
+html.hero-vt-active #hero-title {
+  view-transition-name: hero-title;
+}
+
+html.hero-vt-active #hero-desc {
+  view-transition-name: hero-desc;
+}
+
+html.hero-vt-active #p3 {
+  view-transition-name: hero-p3;
+}
+
+/* The page around the hero should not flash; only the named parts animate. */
+html.hero-vt-active::view-transition-old(root),
+html.hero-vt-active::view-transition-new(root) {
+  animation: none;
+}
+
+html.hero-vt-active::view-transition-old(root) {
+  opacity: 0;
+}
+
+html.hero-vt-active::view-transition-new(root) {
+  opacity: 1;
+}
+
+::view-transition-group(hero-card),
+::view-transition-group(hero-video),
+::view-transition-group(hero-actions) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(hero-card),
+::view-transition-new(hero-card),
+::view-transition-old(hero-video),
+::view-transition-new(hero-video),
+::view-transition-old(hero-actions),
+::view-transition-new(hero-actions) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hero-vt-dissolve {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(0.985);
+  }
+}
+
+::view-transition-old(hero-title),
+::view-transition-old(hero-desc),
+::view-transition-old(hero-p3) {
+  animation: hero-vt-dissolve 0.34s ease-out both;
+  transform-origin: left center;
+}
+
+/* When the video ends, the copy is absent from the old (expanded) snapshot
+   and fades/blurs back in as the card contracts. */
+@keyframes hero-vt-materialize {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+::view-transition-new(hero-title),
+::view-transition-new(hero-desc),
+::view-transition-new(hero-p3) {
+  animation: hero-vt-materialize 0.4s ease-out both;
+  transform-origin: left center;
 }
 
 /* Hero: subtle staggered slide-in on page load. Only transform animates, so
