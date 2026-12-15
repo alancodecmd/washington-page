@@ -334,63 +334,6 @@ html.hero-vt-active::view-transition-new(root) {
   transform-origin: left center;
 }
 
-/* Hero: subtle staggered slide-in on page load. Only transform animates, so
-   the hero text (the LCP candidate) is painted from the very first frame. */
-@keyframes hero-slide-up {
-  from {
-    transform: translateY(0.75rem);
-  }
-
-  to {
-    transform: none;
-  }
-}
-
-@keyframes hero-slide-down {
-  from {
-    transform: translateY(-0.6rem);
-  }
-
-  to {
-    transform: none;
-  }
-}
-
-.js #hero-header {
-  animation: hero-slide-down 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
-}
-
-.js #hero-title {
-  animation: hero-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
-}
-
-.js #hero-video {
-  animation: hero-slide-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.19s backwards;
-}
-
-.js #hero-desc {
-  animation: hero-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.26s backwards;
-}
-
-.js #hero-actions {
-  animation: hero-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.33s backwards;
-}
-
-.js #p3 {
-  animation: hero-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js #hero-header,
-  .js #hero-title,
-  .js #hero-video,
-  .js #hero-desc,
-  .js #hero-actions,
-  .js #p3 {
-    animation: none;
-  }
-}
-
 @keyframes breath {
   0% {
     transform: scale(1);
@@ -526,7 +469,7 @@ html.hero-vt-active::view-transition-new(root) {
   mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
 }
 
-/* Services + hero: amber underline bar that draws in from the left. */
+/* Services + hero: amber underline bars. */
 .service-underline,
 .hero-underline {
   position: relative;
@@ -548,19 +491,6 @@ html.hero-vt-active::view-transition-new(root) {
   transform-origin: left center;
 }
 
-.service-underline::after {
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: 0.15s;
-}
-
-.js .service-underline::after {
-  transform: scaleX(0);
-}
-
-#services-header.is-visible .service-underline::after {
-  transform: scaleX(1);
-}
-
 /* Hero: redraw the underline each time the rotating word changes. */
 @keyframes underline-draw {
   from {
@@ -580,62 +510,12 @@ html.hero-vt-active::view-transition-new(root) {
   animation: underline-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Services + Testimonials + Contact: heading slides up when the section is revealed. */
-.js #services-header,
-.js #testimonials-header,
-.js #contact-header {
-  opacity: 0;
-  transform: translateY(0.75rem);
+/* Services: cards render immediately; keep only the hover transitions. */
+.service-card {
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.js #services-header.is-visible,
-.js #testimonials-header.is-visible,
-.js #contact-header.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Services: subtle indigo/violet cards with a staggered reveal. */
-.js .service-card {
-  opacity: 0;
-  translate: 0 1.5rem;
-  scale: 0.97;
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.3s ease,
     box-shadow 0.3s ease,
     outline-color 0.3s ease;
-  transition-delay:
-    var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
-}
-
-.js .service-card.is-visible {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-}
-
-/* Testimonials: staggered slide/scale reveal, same motion as the Services cards. */
-.js .testimonial-card {
-  opacity: 0;
-  translate: 0 1.5rem;
-  scale: 0.97;
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.js .testimonial-card.is-visible {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
 }
 
 @media (hover: hover) {
@@ -645,33 +525,9 @@ html.hero-vt-active::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-underline::after,
-  .testimonial-underline::after,
-  .contact-underline::after {
-    transition: none;
-  }
-
-  .js .hero-underline::after,
-  .js .testimonial-underline::after,
-  .js .contact-underline::after {
+  .js .hero-underline::after {
     transform: scaleX(1);
     animation: none;
-  }
-
-  .js .service-card,
-  .js .testimonial-card {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-    transition: none;
-  }
-
-  .js #services-header,
-  .js #testimonials-header,
-  .js #contact-header {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   .js .service-card.is-visible:hover {
@@ -1028,7 +884,7 @@ html.hero-vt-active::view-transition-new(root) {
   display: inline-block;
 }
 
-/* Small gold sparkle that pops onto the top-right of "estudiantes". */
+/* Small gold sparkle at the top-right of "estudiantes". */
 .testimonial-underline::before {
   content: "";
   position: absolute;
@@ -1037,26 +893,12 @@ html.hero-vt-active::view-transition-new(root) {
   width: 0.42em;
   height: 0.42em;
   pointer-events: none;
-  opacity: 1;
   background: linear-gradient(135deg, #fde68a 0%, #fbbf24 45%, #f59e0b 100%);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.9 7.1 4.9 11.1 12 12-7.1.9-11.1 4.9-12 12-.9-7.1-4.9-11.1-12-12C7.1 11.1 11.1 7.1 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.9 7.1 4.9 11.1 12 12-7.1.9-11.1 4.9-12 12-.9-7.1-4.9-11.1-12-12C7.1 11.1 11.1 7.1 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
   filter: drop-shadow(0 1px 2px rgb(180 83 9 / 0.35));
   transform: rotate(8deg) scale(1);
   transform-origin: center;
-  transition:
-    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s,
-    opacity 0.3s ease 0.25s;
-}
-
-.js .testimonial-underline::before {
-  opacity: 0;
-  transform: rotate(-25deg) scale(0);
-}
-
-#testimonials-header.is-visible .testimonial-underline::before {
-  opacity: 1;
-  transform: rotate(8deg) scale(1);
 }
 
 .testimonial-underline::after,
@@ -1072,18 +914,6 @@ html.hero-vt-active::view-transition-new(root) {
   background: linear-gradient(90deg, #fbbf24, #f59e0b);
   transform: scaleX(1);
   transform-origin: left center;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: 0.15s;
-}
-
-.js .testimonial-underline::after,
-.js .contact-underline::after {
-  transform: scaleX(0);
-}
-
-#testimonials-header.is-visible .testimonial-underline::after,
-#contact-header.is-visible .contact-underline::after {
-  transform: scaleX(1);
 }
 
 .testimonials-marquee {
@@ -1732,24 +1562,6 @@ html.hero-vt-active::view-transition-new(root) {
   opacity: 0;
 }
 
-/* Contact: same slide/scale reveal used by the Services and Testimonials cards. */
-.js .contact-reveal {
-  opacity: 0;
-  translate: 0 1.5rem;
-  scale: 0.97;
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.js .contact-reveal.is-visible {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-}
-
 /* Contact: cards give a subtle wiggle in sequence to draw the eye. */
 @keyframes contact-card-shake {
   0%,
@@ -1961,10 +1773,6 @@ html.hero-vt-active::view-transition-new(root) {
     animation: none;
   }
 
-  .testimonial-underline::before {
-    transition: none;
-  }
-
   #contact-card .contact-tile {
     transition: none;
     animation: none;
@@ -1974,13 +1782,6 @@ html.hero-vt-active::view-transition-new(root) {
   #contact-card .contact-row:focus-visible .contact-tile,
   #contact-card .contact-row:has(:focus-visible) .contact-tile {
     transform: none;
-  }
-
-  .js .contact-reveal {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-    transition: none;
   }
 
   .contact-reveal.is-visible .contact-credit-link::after {
