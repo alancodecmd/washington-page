@@ -469,15 +469,13 @@ html.hero-vt-active::view-transition-new(root) {
   mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
 }
 
-/* Services + hero: amber underline bars. */
-.service-underline,
-.hero-underline {
+/* Services: amber underline bar drawn by a pseudo-element. */
+.service-underline {
   position: relative;
   display: inline-block;
 }
 
-.service-underline::after,
-.hero-underline::after {
+.service-underline::after {
   content: "";
   position: absolute;
   left: 0;
@@ -491,22 +489,50 @@ html.hero-vt-active::view-transition-new(root) {
   transform-origin: left center;
 }
 
+@property --hero-underline-progress {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* Hero: fragment-aware pill underline so every wrapped line gets its bar. */
+.hero-underline {
+  --hero-underline-progress: 1;
+  display: inline;
+  padding-bottom: 0.18em;
+  background-image:
+    radial-gradient(circle 0.125rem at 100% 50%, #fbbf24 98%, transparent 100%),
+    radial-gradient(circle 0.125rem at 0 50%, #f59e0b 98%, transparent 100%),
+    linear-gradient(90deg, #fbbf24, #f59e0b);
+  background-repeat: no-repeat;
+  background-position:
+    0 calc(100% - 0.02em),
+    calc(var(--hero-underline-progress) * 100% - (1 - var(--hero-underline-progress)) * 0.125rem) calc(100% - 0.02em),
+    0.125rem calc(100% - 0.02em);
+  background-size:
+    0.125rem 0.25rem,
+    0.125rem 0.25rem,
+    max(0px, calc(var(--hero-underline-progress) * 100% - 0.25rem)) 0.25rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Hero: redraw the underline each time the rotating word changes. */
 @keyframes underline-draw {
   from {
-    transform: scaleX(0);
+    --hero-underline-progress: 0;
   }
 
   to {
-    transform: scaleX(1);
+    --hero-underline-progress: 1;
   }
 }
 
-.js .hero-underline::after {
-  transform: scaleX(0);
+.js .hero-underline {
+  --hero-underline-progress: 0;
 }
 
-.js .hero-underline.is-drawing::after {
+.js .hero-underline.is-drawing {
   animation: underline-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -542,8 +568,8 @@ html.hero-vt-active::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .hero-underline::after {
-    transform: scaleX(1);
+  .js .hero-underline {
+    --hero-underline-progress: 1;
     animation: none;
   }
 
