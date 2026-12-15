@@ -1027,6 +1027,37 @@ html.hero-vt-active::view-transition-new(root) {
   display: inline-block;
 }
 
+/* Small gold sparkle that pops onto the top-right of "estudiantes". */
+.testimonial-underline::before {
+  content: "";
+  position: absolute;
+  top: -0.28em;
+  right: -0.36em;
+  width: 0.42em;
+  height: 0.42em;
+  pointer-events: none;
+  opacity: 1;
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 45%, #f59e0b 100%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.9 7.1 4.9 11.1 12 12-7.1.9-11.1 4.9-12 12-.9-7.1-4.9-11.1-12-12C7.1 11.1 11.1 7.1 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.9 7.1 4.9 11.1 12 12-7.1.9-11.1 4.9-12 12-.9-7.1-4.9-11.1-12-12C7.1 11.1 11.1 7.1 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgb(180 83 9 / 0.35));
+  transform: rotate(8deg) scale(1);
+  transform-origin: center;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s,
+    opacity 0.3s ease 0.25s;
+}
+
+.js .testimonial-underline::before {
+  opacity: 0;
+  transform: rotate(-25deg) scale(0);
+}
+
+#testimonials-header.is-visible .testimonial-underline::before {
+  opacity: 1;
+  transform: rotate(8deg) scale(1);
+}
+
 .testimonial-underline::after,
 .contact-underline::after {
   content: "";
@@ -1927,6 +1958,10 @@ html.hero-vt-active::view-transition-new(root) {
   .world-map {
     opacity: 0.7;
     animation: none;
+  }
+
+  .testimonial-underline::before {
+    transition: none;
   }
 
   #contact-card .contact-tile {
