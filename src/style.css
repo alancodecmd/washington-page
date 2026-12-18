@@ -1553,15 +1553,6 @@ html.hero-vt-active::view-transition-new(root) {
   }
 }
 
-/* Contact: quiet version stamp in the developer credit. */
-.contact-version {
-  color: rgb(199 210 254);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: lowercase;
-  user-select: none;
-}
-
 /* Contact: a teal comet ring nods to the portfolio and signals the link. */
 @property --credit-beam-angle {
   syntax: "<angle>";
