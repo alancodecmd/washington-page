@@ -1,0 +1,76 @@
+# AGENTS.md — Website (Mr. Washington English Academy)
+
+Working guide for `website/`. Also read `../AGENTS.md` (hard rules) and `../brand/brief.md`
+(single source of truth for identity, offer, voice and palette). If the owner says something
+that conflicts with the brief, the owner wins; update the brief.
+
+## Stack & layout
+
+- Static single-page site built with **Vite + Tailwind CSS v4** (`@tailwindcss/vite`); no
+  framework, no backend.
+- `index.html` — all markup (header/hero, services, testimonials, contact, dialogs, icon sprite).
+- `src/main.js` — all interactivity (video facade, rotating copy/city, service dialog,
+  testimonial marquee, copy-to-clipboard, privacy dialog, reveal observers, WhatsApp FAB).
+- `src/style.css` — Tailwind import + custom styles (hero backdrop, video facade/expansion,
+  marquee, reveal, dialogs, responsive rules).
+- `public/images/` — all images (`.jpg`, `.webp`, `.avif` variants; logos, service cards,
+  hero backgrounds, `video-poster.*`).
+- `.github/workflows/deploy.yml` — GitHub Pages build + deploy.
+
+## Commands
+
+```bash
+npm ci          # install from lockfile if node_modules is missing
+npm run dev     # local dev server
+npm run build   # REQUIRED check before committing (outputs dist/, ignored)
+npm run preview # preview production build
+```
+
+## Git & deploy
+
+- Own git repo: `github.com/alancodecmd/washington-page` (root repo is not git).
+- **`v2` is the served branch.** Pushing to `v2` triggers the Pages deploy workflow.
+- **`v2-next` is for new work.** Commit and push there, then merge into `v2` and push `v2`.
+- `main` is an old default branch and is far behind — do not use it for site changes.
+- Commit messages follow the existing style: `feat:`, `style:`, `fix:`, `perf:`, `docs:`.
+  Keep commits inside `website/`.
+
+## Site map
+
+- `#promo-banner` — fixed top promo strip (text changes with current promotion; source: brief).
+- `#hero` — blurred background, header/logo/nav, `#hero-card` with rotating headline,
+  rotating phrase, `#hero-video` facade, description, CTAs.
+- `#services` — six `.service-card` cards; `data-service`, `data-title`, `data-desc`,
+  `data-img`, `data-alt` populate `#service-dialog`; CTA opens WhatsApp with a prefilled
+  message mentioning the service.
+- `#testimonials` — marquee of `.testimonial-card` items duplicated into a second group for
+  seamless looping; mobile auto-scroll centers cards; keep copy verbatim from the brief/site
+  and never invent testimonials.
+- `#contact` — contact cards with copy buttons, rotating city/capital and GMT-3, privacy
+  dialog, footer credit, floating WhatsApp button (auto-hidden while contact is visible).
+- `#service-dialog`, `#privacy-dialog`, `#copy-toast` — native `<dialog>` modals and toast.
+
+## Key implementation notes
+
+- **Hero video:** `#hero-video-facade` in `index.html` holds `data-video-id` and
+  `data-video-title`; the iframe is only created on click (no third-party code on load) and
+  uses `youtube-nocookie.com` with `autoplay=1&rel=0&playsinline=1&enablejsapi=1`.
+  On desktop (>1024px) playback expands the hero with a View Transition and collapses on
+  video end; mobile keeps the layout. `public/images/video-poster.{jpg,webp,avif}` is the
+  facade image and should be regenerated from the YouTube `maxresdefault` thumbnail
+  (1280×720) whenever the video changes. Update `data-video-id`, title and `aria-label`.
+  Current video: `MbQ_Y68t-gs` ("Mensaje de Bienvenida").
+- **WhatsApp:** all CTAs use `https://wa.me/5492233026937?text=...` with URL-encoded
+  Rioplatense Spanish messages. Phone/email/address live in the brief — don't edit from
+  memory.
+- **Animations:** respect `prefers-reduced-motion` (guards are in `main.js` and CSS).
+  Reveal animations use IntersectionObserver adding `.is-visible`; services also run a
+  timed nudge loop that pauses on hover/focus/tap.
+- **Images:** provide matching `.jpg`/`.webp`/`.avif` at the declared width/height and keep
+  `width`/`height` attributes to avoid layout shift. AVIF can be encoded with `ffmpeg`
+  (`libaom-av1 -still-picture 1`) since ImageMagick lacks AVIF support locally. Update
+  provenance in `../brand/sources.md` when adding/changing brand assets.
+- **Copy:** Spanish (Argentina), voseo, prices in ARS. Never invent prices, promos,
+  teachers, credentials, testimonials, student counts or results. Keep docs/AGENTS.md in
+  sync when site structure, workflow or embedded media changes.
+- **Publishing:** never auto-publish; the owner approves and pushes/merges.
