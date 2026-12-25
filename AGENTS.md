@@ -59,7 +59,7 @@ npm run preview # preview production build
   video end; mobile keeps the layout. `public/images/video-poster.{jpg,webp,avif}` is the
   facade image and should be regenerated from the YouTube `maxresdefault` thumbnail
   (1280×720) whenever the video changes. Update `data-video-id`, title and `aria-label`.
-  Current video: `MbQ_Y68t-gs` ("Mensaje de Bienvenida").
+  Current video: `G4EdZgDvpbE` ("Mensaje de Bienvenida").
 - **WhatsApp:** all CTAs use `https://wa.me/5492233026937?text=...` with URL-encoded
   Rioplatense Spanish messages. Phone/email/address live in the brief — don't edit from
   memory.
