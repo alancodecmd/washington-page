@@ -610,6 +610,10 @@ html.hero-vt-active::view-transition-new(root) {
   backdrop-filter: blur(6px);
 }
 
+#service-dialog-img.is-loading {
+  opacity: 0;
+}
+
 #service-dialog[open],
 #privacy-dialog[open] {
   animation: dialog-in 0.22s ease-out;

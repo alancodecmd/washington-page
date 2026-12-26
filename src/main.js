@@ -422,13 +422,44 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
   const dialogCta = document.getElementById('service-dialog-cta');
   const dialogCancel = document.getElementById('service-dialog-cancel');
 
+  let serviceImageRequest = 0;
+
+  const showDialogImage = (card) => {
+    if (!dialogImg) return;
+
+    const requestId = ++serviceImageRequest;
+    const thumbnailImg = card.querySelector('.service-picture img');
+    const imageSrc = thumbnailImg?.currentSrc || card.dataset.img || '/images/ingles-general.webp';
+
+    // Hide immediately so the previous service's image never flashes while the
+    // next one (reusing the already-loaded card image when possible) decodes.
+    dialogImg.classList.add('is-loading');
+    dialogImg.alt = card.dataset.alt || card.dataset.title || '';
+    dialogImg.src = imageSrc;
+
+    const reveal = () => {
+      if (requestId !== serviceImageRequest) return;
+      dialogImg.classList.remove('is-loading');
+    };
+
+    if (typeof dialogImg.decode === 'function') {
+      dialogImg.decode().then(reveal, reveal);
+      return;
+    }
+
+    if (dialogImg.complete) {
+      reveal();
+      return;
+    }
+
+    dialogImg.addEventListener('load', reveal, { once: true });
+    dialogImg.addEventListener('error', reveal, { once: true });
+  };
+
   const openService = (card) => {
     const service = card.dataset.service || card.dataset.title || 'este servicio';
 
-    if (dialogImg) {
-      dialogImg.src = card.dataset.img || '/images/ingles-general.webp';
-      dialogImg.alt = card.dataset.alt || card.dataset.title || '';
-    }
+    showDialogImage(card);
     if (dialogTitle) dialogTitle.textContent = card.dataset.title || '';
     if (dialogDesc) dialogDesc.textContent = card.dataset.desc || '';
     if (dialogCta) {
