@@ -43,6 +43,11 @@ npm run preview # preview production build
 - `#services` — six `.service-card` cards; `data-service`, `data-title`, `data-desc`,
   `data-img`, `data-alt` populate `#service-dialog`; CTA opens WhatsApp with a prefilled
   message mentioning the service.
+- `#test-nivel` — "¿Qué nivel de inglés tenés?" 6-question orientative quiz (static radios,
+  no backend); `src/main.js` scores it into a level band and shows `#nivel-result` with a
+  WhatsApp CTA prefilled with the result. Added on `v2-next` 2026-12-25 (pending owner review).
+- `#faq` — 8 native `<details>` FAQ items (classes, levels, prices, free leveling, courses,
+  group classes, promos, how to start). Added on `v2-next` 2026-12-25.
 - `#testimonials` — marquee of `.testimonial-card` items duplicated into a second group for
   seamless looping; mobile auto-scroll centers cards; keep copy verbatim from the brief/site
   and never invent testimonials.
@@ -61,7 +66,8 @@ npm run preview # preview production build
   (1280×720) whenever the video changes. Update `data-video-id`, title and `aria-label`.
   Current video: `G4EdZgDvpbE` ("Mensaje de Bienvenida").
 - **WhatsApp:** all CTAs use `https://wa.me/5492233026937?text=...` with URL-encoded
-  Rioplatense Spanish messages. Phone/email/address live in the brief — don't edit from
+  Rioplatense Spanish messages (header/contact links prefilled "Hola! Quiero información
+  sobre las clases de inglés." on `v2-next` 2026-12-25). Phone/email/address live in the brief — don't edit from
   memory.
 - **Animations:** respect `prefers-reduced-motion` (guards are in `main.js` and CSS).
   Reveal animations use IntersectionObserver adding `.is-visible`; services also run a

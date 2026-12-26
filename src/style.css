@@ -1856,3 +1856,62 @@ html.hero-vt-active::view-transition-new(root) {
     opacity: 0;
   }
 }
+
+/* Test de nivel (v2-next): quiz options + FAQ accordion. */
+.quiz-option {
+  display: block;
+  cursor: pointer;
+}
+
+.quiz-option-text {
+  display: flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #1e1b4b;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgb(30 27 75 / 0.15);
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.quiz-option:hover .quiz-option-text {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgb(30 27 75 / 0.35);
+}
+
+.quiz-option input:focus-visible + .quiz-option-text {
+  outline: 3px solid rgb(251 191 36 / 0.85);
+  outline-offset: 2px;
+}
+
+.quiz-option input:checked + .quiz-option-text {
+  background: #1e1b4b;
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(30 27 75 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-option-text { transition: none; }
+  .faq-item .faq-icon { transition: none; }
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item .faq-icon {
+  transition: transform 0.25s ease;
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+}

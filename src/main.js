@@ -704,3 +704,53 @@ if (whatsappButton && contactSection && 'IntersectionObserver' in window) {
 
   contactFabObserver.observe(contactSection);
 }
+
+/* Test de nivel (v2-next): 6-question orientative quiz -> WhatsApp CTA. */
+const nivelForm = document.getElementById('nivel-form');
+
+if (nivelForm) {
+  const nivelAnswers = {
+    'nivel-q1': 'am',
+    'nivel-q2': 'goes',
+    'nivel-q3': 'have',
+    'nivel-q4': 'had',
+    'nivel-q5': 'was written',
+    'nivel-q6': 'will have finished',
+  };
+  const nivelResult = document.getElementById('nivel-result');
+  const nivelResultLevel = document.getElementById('nivel-result-level');
+  const nivelWa = document.getElementById('nivel-wa');
+  const nivelReset = document.getElementById('nivel-reset');
+  const nivelBands = [
+    { min: 6, label: 'B2–C1' },
+    { min: 4, label: 'B1–B2' },
+    { min: 2, label: 'A2–B1' },
+    { min: 0, label: 'A1–A2' },
+  ];
+
+  nivelForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(nivelForm);
+    const correct = Object.entries(nivelAnswers).filter(([name, answer]) => data.get(name) === answer).length;
+    const band = nivelBands.find((item) => correct >= item.min);
+    if (!band) return;
+
+    if (nivelResultLevel) nivelResultLevel.textContent = band.label;
+    if (nivelWa) {
+      const message = `Hola! Hice el test de nivel y me dio ${band.label}. Quiero coordinar la nivelación gratis.`;
+      nivelWa.href = `https://wa.me/5492233026937?text=${encodeURIComponent(message)}`;
+    }
+    if (nivelResult) {
+      nivelResult.classList.remove('hidden');
+      nivelResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    }
+  });
+
+  if (nivelReset) {
+    nivelReset.addEventListener('click', () => {
+      nivelForm.reset();
+      if (nivelResult) nivelResult.classList.add('hidden');
+      nivelForm.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    });
+  }
+}
