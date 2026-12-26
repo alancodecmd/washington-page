@@ -6,13 +6,17 @@ that conflicts with the brief, the owner wins; update the brief.
 
 ## Stack & layout
 
-- Static single-page site built with **Vite + Tailwind CSS v4** (`@tailwindcss/vite`); no
-  framework, no backend.
-- `index.html` — all markup (header/hero, services, testimonials, contact, dialogs, icon sprite).
+- Static multi-page site built with **Vite + Tailwind CSS v4** (`@tailwindcss/vite`); no
+  framework, no backend. Three HTML entry points (see `vite.config.js`):
+  - `index.html` — landing page (header/hero, services, testimonials, contact, dialogs,
+    icon sprite).
+  - `test-de-nivel/index.html` — dedicated `/test-de-nivel/` level-test page (quiz + result).
+  - `preguntas-frecuentes/index.html` — dedicated `/preguntas-frecuentes/` FAQ page.
 - `src/main.js` — all interactivity (video facade, rotating copy/city, service dialog,
-  testimonial marquee, copy-to-clipboard, privacy dialog, reveal observers, WhatsApp FAB).
+  testimonial marquee, copy-to-clipboard, privacy dialog, reveal observers, WhatsApp FAB,
+  level-test quiz). Shared by all pages; page-specific blocks are null-guarded.
 - `src/style.css` — Tailwind import + custom styles (hero backdrop, video facade/expansion,
-  marquee, reveal, dialogs, responsive rules).
+  marquee, reveal, dialogs, responsive rules, quiz/FAQ styles).
 - `public/images/` — all images (`.jpg`, `.webp`, `.avif` variants; logos, service cards,
   hero backgrounds, `video-poster.*`).
 - `.github/workflows/deploy.yml` — GitHub Pages build + deploy.
@@ -43,11 +47,14 @@ npm run preview # preview production build
 - `#services` — six `.service-card` cards; `data-service`, `data-title`, `data-desc`,
   `data-img`, `data-alt` populate `#service-dialog`; CTA opens WhatsApp with a prefilled
   message mentioning the service.
-- `#test-nivel` — "¿Qué nivel de inglés tenés?" 6-question orientative quiz (static radios,
-  no backend); `src/main.js` scores it into a level band and shows `#nivel-result` with a
-  WhatsApp CTA prefilled with the result. Added on `v2-next` 2026-12-25 (pending owner review).
-- `#faq` — 8 native `<details>` FAQ items (classes, levels, prices, free leveling, courses,
-  group classes, promos, how to start). Added on `v2-next` 2026-12-25.
+- `/test-de-nivel/` (separate page, `test-de-nivel/index.html`) — "¿Qué nivel de inglés
+  tenés?" 6-question orientative quiz (static radios, no backend); `src/main.js` scores it
+  into a level band and shows `#nivel-result` with a WhatsApp CTA prefilled with the result
+  and a cross-link to the FAQ page. Linked from the landing header nav and the FAQ CTA.
+- `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native
+  `<details>` FAQ items (classes, levels, prices, free leveling, courses, group classes,
+  promos, how to start) + CTA linking to the level test and contact. Linked from the landing
+  header nav and the level-test page.
 - `#testimonials` — marquee of `.testimonial-card` items duplicated into a second group for
   seamless looping; mobile auto-scroll centers cards; keep copy verbatim from the brief/site
   and never invent testimonials.
