@@ -66,15 +66,15 @@ npm run preview # preview production build
 
 ## Key implementation notes
 
-- **Header navigation (2026-12-29):** home header = brand + desktop nav `Servicios` /
-  `Testimonios` / `Contacto` (section anchors) + `Recursos` dropdown (`Test de nivel` with
-  "Gratis" badge, `Preguntas frecuentes`) + yellow `Escribinos` WhatsApp CTA; below `lg` a
-  hamburger toggles `#mobile-menu` (links + WhatsApp CTA). Social icons are no longer in the
-  header (they live in Contacto). JS toggles in `src/main.js` (outside-click/Escape close,
-  aria-expanded/label); chevron rotation rule in `src/style.css`. Internal pages
-  (`test-de-nivel`, `preguntas-frecuentes`) header = logo + `Volver al inicio` + `Escribinos`
-  (icon-only on `<sm`, has aria-label). Contextual entries: `#test-cta` band after Servicios
-  and FAQ link in the contact aside.
+- **Header navigation (2026-12-29, trimmed):** home header = brand + desktop `Recursos`
+  dropdown (`Test de nivel` with "Gratis" badge, `Preguntas frecuentes`) only; below `lg` a
+  hamburger toggles `#mobile-menu` with the same two links. No section anchors, no social
+  icons and no WhatsApp CTA in the header (owner asked to remove them; WhatsApp stays in the
+  floating button + Contacto, IG/FB in Contacto). JS toggles in `src/main.js`
+  (outside-click/Escape close, aria-expanded/label); chevron rotation rule in`src/style.css`.
+  Internal pages (`test-de-nivel`, `preguntas-frecuentes`) header = logo + `Volver al inicio`
+  + `Escribinos` (icon-only on `<sm`, has aria-label). Contextual entries: `#test-cta` band
+  after Servicios, FAQ link in the contact aside (lg+) and under the contact cards (mobile).
 - **Hero video:** `#hero-video-facade` in `index.html` holds `data-video-id` and
   `data-video-title`; the iframe is only created on click (no third-party code on load) and
   uses `youtube-nocookie.com` with `autoplay=1&rel=0&playsinline=1&enablejsapi=1`.
