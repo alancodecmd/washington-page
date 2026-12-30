@@ -71,7 +71,7 @@ npm run preview # preview production build
   hamburger toggles `#mobile-menu` with the same two links. No section anchors, no social
   icons and no WhatsApp CTA in the header (owner asked to remove them; WhatsApp stays in the
   floating button + Contacto, IG/FB in Contacto). JS toggles in `src/main.js`
-  (outside-click/Escape close, aria-expanded/label); chevron rotation rule in`src/style.css`.
+  (outside-click/Escape close, aria-expanded/label); chevron rotation rule in `src/style.css`.
   Internal pages (`test-de-nivel`, `preguntas-frecuentes`) header = logo + `Volver al inicio`
   + `Escribinos` (icon-only on `<sm`, has aria-label). Contextual entries: `#test-cta` band
   after Servicios, FAQ link in the contact aside (lg+) and under the contact cards (mobile).
