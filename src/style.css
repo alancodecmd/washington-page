@@ -2128,7 +2128,7 @@ html.hero-vt-active::view-transition-new(root) {
 .quiz-progress__bar {
   display: block;
   height: 100%;
-  width: 17%;
+  width: 10%;
   border-radius: 999px;
   background: linear-gradient(90deg, #d6c6f5, #b8e3d1, #b7ddf2);
   transition: width 0.3s ease;

@@ -736,18 +736,22 @@ if (whatsappButton && contactSection && 'IntersectionObserver' in window) {
   contactFabObserver.observe(contactSection);
 }
 
-/* Test de nivel (v2-next): 6-question orientative quiz -> WhatsApp CTA.
+/* Test de nivel (v2-next): 10-question orientative quiz -> WhatsApp CTA.
    Enhanced: one question at a time with progress; no-JS shows all questions. */
 const nivelForm = document.getElementById('nivel-form');
 
 if (nivelForm) {
   const nivelAnswers = {
     'nivel-q1': 'am',
-    'nivel-q2': 'goes',
-    'nivel-q3': 'have',
-    'nivel-q4': 'had',
-    'nivel-q5': 'was written',
-    'nivel-q6': 'will have finished',
+    'nivel-q2': 'Do',
+    'nivel-q3': 'goes',
+    'nivel-q4': 'went',
+    'nivel-q5': 'bigger',
+    'nivel-q6': 'have',
+    'nivel-q7': 'had',
+    'nivel-q8': 'was written',
+    'nivel-q9': 'had',
+    'nivel-q10': 'will have finished',
   };
   const nivelResult = document.getElementById('nivel-result');
   const nivelResultLevel = document.getElementById('nivel-result-level');
@@ -761,9 +765,9 @@ if (nivelForm) {
   const nivelProgressPercent = nivelForm.querySelector('[data-quiz-percent]');
   const nivelProgressBar = nivelForm.querySelector('[data-quiz-progress-bar]');
   const nivelBands = [
-    { min: 6, label: 'B2–C1' },
-    { min: 4, label: 'B1–B2' },
-    { min: 2, label: 'A2–B1' },
+    { min: 8, label: 'B2–C1' },
+    { min: 5, label: 'B1–B2' },
+    { min: 3, label: 'A2–B1' },
     { min: 0, label: 'A1–A2' },
   ];
   let nivelCurrent = 0;

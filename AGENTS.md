@@ -48,12 +48,13 @@ npm run preview # preview production build
   `data-img`, `data-alt` populate `#service-dialog`; CTA opens WhatsApp with a prefilled
   message mentioning the service.
 - `/test-de-nivel/` (separate page, `test-de-nivel/index.html`) — "¿Qué nivel de inglés
-  tenés?" 6-question orientative quiz (static radios, no backend); `src/main.js` scores it
+  tenés?" 10-question orientative quiz (static radios, no backend); `src/main.js` scores it
   into a level band and shows `#nivel-result` with a WhatsApp CTA prefilled with the result
-  and a cross-link to the FAQ page. **Redesigned 2026-12-29:** one question at a time
-  (`.quiz-step.is-active` once `.quiz-form.is-enhanced`; no-JS shows all 6), progress bar
-  “Pregunta X de 6 · %”, auto-advance on answer (`240 ms`), `Anterior`, submit only on step 6,
-  result card (mint→sky gradient, level, “Acertaste X de 6”, WhatsApp CTA, reset). Palette:
+  and a cross-link to the FAQ page. **Redesigned 2026-12-29; expanded to 10 questions 2026-12-30:**
+  one question at a time (`.quiz-step.is-active` once `.quiz-form.is-enhanced`; no-JS shows all
+  10), progress bar “Pregunta X de 10 · %”, auto-advance on answer (`240 ms`), `Anterior`,
+  submit only on step 10, result card (mint→sky gradient, level, “Acertaste X de 10”, WhatsApp
+  CTA, reset). Bands: ≥8 B2–C1, ≥5 B1–B2, ≥3 A2–B1, else A1–A2. Palette:
   mint `#B8E3D1` badge/number, progress gradient lilac→mint→sky, mint/sky blobs. Linked from
   the hero `Test de nivel` button, the floating test CTA and the FAQ CTA.
 - `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native
