@@ -86,4 +86,13 @@ npm run preview # preview production build
 - **Copy:** Spanish (Argentina), voseo, prices in ARS. Never invent prices, promos,
   teachers, credentials, testimonials, student counts or results. Keep docs/AGENTS.md in
   sync when site structure, workflow or embedded media changes.
+- **SEO/GEO metadata (2026-12-29):** every page has its own `<title>`, meta description,
+  canonical, Open Graph/Twitter tags (`public/images/og-image.jpg` 1200×630, generated from
+  the emblem + brand palette) and `theme-color`. JSON-LD (`application/ld+json`):
+  `index.html` = `EducationalOrganization` (`#organization`, with `sameAs` socials and the 6
+  services in `hasOfferCatalog`) + `WebSite` + `WebPage`; `preguntas-frecuentes/` =
+  `FAQPage` (must stay in sync with the visible 8 `<details>` Q&As) + `WebPage` +
+  `BreadcrumbList`; `test-de-nivel/` = `WebPage` + `BreadcrumbList`. `public/robots.txt`,
+  `public/sitemap.xml` (3 URLs) and `public/llms.txt` (factual summary for AI agents) are
+  copied to the site root on build. Update `lastmod` in `sitemap.xml` when pages change.
 - **Publishing:** never auto-publish; the owner approves and pushes/merges.
