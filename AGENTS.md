@@ -53,8 +53,12 @@ npm run preview # preview production build
   and a cross-link to the FAQ page. **Redesigned 2026-12-29; expanded to 10 questions 2026-12-30:**
   one question at a time (`.quiz-step.is-active` once `.quiz-form.is-enhanced`; no-JS shows all
   10), progress bar “Pregunta X de 10 · %”, auto-advance on answer (`240 ms`), `Anterior`,
-  submit only on step 10, result card (mint→sky gradient, level, “Acertaste X de 10”, WhatsApp
-  CTA, reset). Bands: ≥8 B2–C1, ≥5 B1–B2, ≥3 A2–B1, else A1–A2. Palette:
+  submit only on step 10, result card (lilac→sky gradient, level, “Acertaste X de 10 🎯”, WhatsApp
+  CTA, reset). **2026-12-30:** mint accents swapped to lilac (`#D6C6F5`); header block is 2
+  columns on ≥lg (text left, `public/images/ilustracion-niveles.svg` = copy of
+  `illustrations/generated/svg/19-general-niveles.svg` right, ~340px; stacked centered on
+  mobile ~176px); small emoji per question (👋 ☕ 🚌 🎬 🏙️ ✈️ ⏳ 📄 🍿 🎓, aria-hidden) + ✨ in
+  pill/lead + 🎉 result kicker. Bands: ≥8 B2–C1, ≥5 B1–B2, ≥3 A2–B1, else A1–A2. Palette:
   mint `#B8E3D1` badge/number, progress gradient lilac→mint→sky, mint/sky blobs. Linked from
   the hero `Test de nivel` button, the floating test CTA and the FAQ CTA.
 - `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native
@@ -103,7 +107,8 @@ npm run preview # preview production build
   above the WhatsApp FAB on mobile, **no layout space**; fades in while `#services` is in view and
   out when `#testimonials` is ~35% visible, IntersectionObserver in `src/main.js`, styles in
   `src/style.css`, `prefers-reduced-motion` safe), FAQ link in the contact aside (lg+) and
-  under the contact cards (mobile). The static `#test-cta` band was removed (owner).
+  under the contact cards (mobile). The static `#test-cta` band was removed (owner). Floating test pill is lilac `#d6c6f5` since 2026-12-30
+  (was mint by owner pick 1c).
 - **Hero video:** `#hero-video-facade` in `index.html` holds `data-video-id` and
   `data-video-title`; the iframe is only created on click (no third-party code on load) and
   uses `youtube-nocookie.com` with `autoplay=1&rel=0&playsinline=1&enablejsapi=1`.

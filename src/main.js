@@ -829,7 +829,7 @@ if (nivelForm) {
     if (!band) return;
 
     if (nivelResultLevel) nivelResultLevel.textContent = band.label;
-    if (nivelResultScore) nivelResultScore.textContent = 'Acertaste ' + correct + ' de ' + nivelSteps.length + ' respuestas.';
+    if (nivelResultScore) nivelResultScore.textContent = 'Acertaste ' + correct + ' de ' + nivelSteps.length + ' respuestas. 🎯';
     if (nivelWa) {
       const message = 'Hola! Hice el test de nivel y me dio ' + band.label + '. Quiero coordinar la nivelación gratis.';
       nivelWa.href = 'https://wa.me/5492233026937?text=' + encodeURIComponent(message);

@@ -2004,7 +2004,7 @@ html.hero-vt-active::view-transition-new(root) {
   max-width: calc(100vw - 2rem);
   padding: 0.4rem 0.4rem 0.4rem 1.25rem;
   border-radius: 9999px;
-  background: #b8e3d1;
+  background: #d6c6f5;
   color: #130d3b;
   box-shadow: 0 12px 30px rgb(19 13 59 / 0.28);
   opacity: 0;
@@ -2152,6 +2152,12 @@ html.hero-vt-active::view-transition-new(root) {
   color: #130d3b;
   font-size: 0.95rem;
   font-weight: 800;
+}
+
+.quiz-step__emoji {
+  flex: none;
+  font-size: 1.35rem;
+  line-height: 1.1;
 }
 
 .quiz-step__q {
