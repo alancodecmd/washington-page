@@ -88,12 +88,12 @@ npm run preview # preview production build
   Footer markup = the landing footer (`<footer class="contact-reveal">`: `.contact-meta` Horarios/Ubicación
   rows shown <1024px only + border-t `text-xs` row with © line left and `Desarrollo · Alan Alija`
   credit right; `i-clock`/`i-location` symbols in the sprite; container
-  `px-4 pb-3 pt-[clamp(0.75rem,1.5svh,1.5rem)] sm:px-6`). **test-de-nivel: light footer on the page
-  gradient (owner pick A, 2026-12-30)** — the pastel gradient lives on `body` (section is
-  transparent, keeps blobs/pattern), footer has no own background and uses light colors
-  (`text-indigo-950/70` labels/border `border-indigo-950/10`, values `text-indigo-950/80`, ©
-  `text-indigo-950/60`, credit `text-indigo-950`); preguntas-frecuentes still has the navy
-  `bg-indigo-950` footer bar (mirror pending owner OK). `body` is `flex min-h-screen flex-col`
+  `px-4 pb-3 pt-[clamp(0.75rem,1.5svh,1.5rem)] sm:px-6`). **Both internal pages: light footer on the page gradient
+  (owner pick A, 2026-12-30; mirrored to preguntas-frecuentes)** — the page gradient lives on
+  `body` (test-de-nivel: `from-amber-100/80 via-white to-violet-50/70`; FAQ: `from-[#fffdf7]
+  via-amber-50/70 to-violet-50/70`), section is transparent (keeps blobs/pattern), footer has no
+  own background and uses light colors (`text-indigo-950/70` labels/border `border-indigo-950/10`,
+  values `text-indigo-950/80`, © `text-indigo-950/60`, credit `text-indigo-950`). `body` is `flex min-h-screen flex-col`
   with `main`/section `flex-1` so the footer is flush at the bottom and the pastel section
   stretches to it.
   Contextual entries: floating `#float-test-cta` pill (Mint fresco `#B8E3D1` background
