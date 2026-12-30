@@ -1949,9 +1949,9 @@ html.hero-vt-active::view-transition-new(root) {
   max-width: calc(100vw - 2rem);
   padding: 0.4rem 0.4rem 0.4rem 1.25rem;
   border-radius: 9999px;
-  background: #1e1b4b;
-  color: #fff;
-  box-shadow: 0 12px 30px rgb(19 13 59 / 0.35);
+  background: #b8e3d1;
+  color: #130d3b;
+  box-shadow: 0 12px 30px rgb(19 13 59 / 0.28);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 1rem);
@@ -1972,21 +1972,23 @@ html.hero-vt-active::view-transition-new(root) {
   align-items: center;
   gap: 0.35rem;
   border-radius: 9999px;
-  background: #fcd34d;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1.5px rgb(19 13 59 / 0.14);
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
   font-weight: 800;
-  color: #1e1b4b;
+  color: #130d3b;
   white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 .float-test-cta__link:hover {
-  background: #fde68a;
+  background: #f8fafc;
+  box-shadow: inset 0 0 0 1.5px rgb(19 13 59 / 0.22);
   transform: translateY(-1px);
 }
 .float-test-cta__link:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 4px rgb(253 230 138 / 0.55);
+  box-shadow: inset 0 0 0 1.5px rgb(19 13 59 / 0.14), 0 0 0 4px rgb(19 13 59 / 0.22);
 }
 @media (max-width: 639px) {
   .float-test-cta {

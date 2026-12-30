@@ -73,8 +73,9 @@ npm run preview # preview production build
   as the previous buttons with smaller padding (`py-2.5` / `sm:py-3`), `max-width: 380px` CSS
   tweak keeps labels on one line. Internal pages (`test-de-nivel`, `preguntas-frecuentes`)
   header = logo + `Volver al inicio` + `Escribinos` (icon-only on `<sm`, has aria-label).
-  Contextual entries: floating `#float-test-cta` pill (fixed bottom-centre desktop / above
-  the WhatsApp FAB on mobile, **no layout space**; fades in while `#services` is in view and
+  Contextual entries: floating `#float-test-cta` pill (Mint fresco `#B8E3D1` background
+  + white button with navy text — owner picked 1c, 2026-12-29; fixed bottom-centre desktop /
+  above the WhatsApp FAB on mobile, **no layout space**; fades in while `#services` is in view and
   out when `#testimonials` is ~35% visible, IntersectionObserver in `src/main.js`, styles in
   `src/style.css`, `prefers-reduced-motion` safe), FAQ link in the contact aside (lg+) and
   under the contact cards (mobile). The static `#test-cta` band was removed (owner).
