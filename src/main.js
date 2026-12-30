@@ -760,6 +760,7 @@ if (nivelForm) {
   const nivelReset = document.getElementById('nivel-reset');
   const nivelSteps = Array.from(nivelForm.querySelectorAll('.quiz-step'));
   const nivelPrev = document.getElementById('nivel-prev');
+  const nivelNext = document.getElementById('nivel-next');
   const nivelSubmit = document.getElementById('nivel-submit');
   const nivelProgressText = nivelForm.querySelector('[data-quiz-progress-text]');
   const nivelProgressPercent = nivelForm.querySelector('[data-quiz-percent]');
@@ -786,6 +787,7 @@ if (nivelForm) {
     if (nivelProgressPercent) nivelProgressPercent.textContent = pct + '%';
     if (nivelProgressBar) nivelProgressBar.style.width = pct + '%';
     if (nivelPrev) nivelPrev.hidden = nivelCurrent === 0;
+    if (nivelNext) nivelNext.hidden = nivelCurrent === total - 1;
     if (nivelSubmit) nivelSubmit.hidden = nivelCurrent !== total - 1;
     if (focusAnswer) {
       const answer =
@@ -818,6 +820,16 @@ if (nivelForm) {
     nivelPrev?.addEventListener('click', () => {
       window.clearTimeout(nivelAdvanceTimer);
       goToNivelStep(nivelCurrent - 1, true);
+    });
+    nivelNext?.addEventListener('click', () => {
+      window.clearTimeout(nivelAdvanceTimer);
+      const step = nivelSteps[nivelCurrent];
+      const chosen = step && step.querySelector('input:checked');
+      if (!chosen) {
+        (step && step.querySelector('input'))?.focus({ preventScroll: true });
+        return;
+      }
+      goToNivelStep(nivelCurrent + 1, true);
     });
   }
 
