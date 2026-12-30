@@ -1920,7 +1920,18 @@ html.hero-vt-active::view-transition-new(root) {
   transform: rotate(45deg);
 }
 
-/* Header navigation (v2-next 2026-12-29) */
-[data-resources-toggle][aria-expanded="true"] svg {
-  transform: rotate(180deg);
+/* Hero actions: keep the 4 labels on one line on very narrow phones */
+@media (max-width: 380px) {
+  #hero-actions a {
+    gap: 0.25rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  #hero-actions svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
 }

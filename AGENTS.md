@@ -50,13 +50,12 @@ npm run preview # preview production build
 - `/test-de-nivel/` (separate page, `test-de-nivel/index.html`) — "¿Qué nivel de inglés
   tenés?" 6-question orientative quiz (static radios, no backend); `src/main.js` scores it
   into a level band and shows `#nivel-result` with a WhatsApp CTA prefilled with the result
-  and a cross-link to the FAQ page. Linked from the home "Recursos" menu / mobile menu, the
+  and a cross-link to the FAQ page. Linked from the hero `Test de nivel` button, the
   `#test-cta` band after Servicios and the FAQ CTA.
 - `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native
   `<details>` FAQ items (classes, levels, prices, free leveling, courses, group classes,
-  promos, how to start) + CTA linking to the level test and contact. Linked from the home
-  "Recursos" menu (desktop dropdown + mobile menu), the `#test-cta` band, the contact aside
-  and the level-test page.
+  promos, how to start) + CTA linking to the level test and contact. Linked from the hero
+  `Preguntas` button, the `#test-cta` band, the contact aside and the level-test page.
 - `#testimonials` — marquee of `.testimonial-card` items duplicated into a second group for
   seamless looping; mobile auto-scroll centers cards; keep copy verbatim from the brief/site
   and never invent testimonials.
@@ -66,16 +65,16 @@ npm run preview # preview production build
 
 ## Key implementation notes
 
-- **Header navigation (2026-12-29, trimmed):** home header = brand + desktop `Recursos`
-  dropdown (`Test de nivel` with "Gratis" badge, `Preguntas frecuentes`) + the 4 social icons
-  (LinkedIn, Facebook, Instagram, WhatsApp) next to it; below `lg` a hamburger toggles
-  `#mobile-menu` with the same two links. No section anchors and no text WhatsApp CTA in the
-  header (owner asked to remove them; WhatsApp stays in the floating button + Contacto,
-  IG/FB in Contacto). JS toggles in `src/main.js`
-  (outside-click/Escape close, aria-expanded/label); chevron rotation rule in `src/style.css`.
-  Internal pages (`test-de-nivel`, `preguntas-frecuentes`) header = logo + `Volver al inicio`
-  + `Escribinos` (icon-only on `<sm`, has aria-label). Contextual entries: `#test-cta` band
-  after Servicios, FAQ link in the contact aside (lg+) and under the contact cards (mobile).
+- **Header + hero CTAs (2026-12-29, final):** home header = brand + the 4 social icons
+  (LinkedIn, Facebook, Instagram, WhatsApp; smaller on `<sm`). No nav links, no Recursos
+  dropdown, no hamburger, no WhatsApp text CTA (owner's call). `#hero-actions` = 4 compact
+  outline buttons in a 2x2 grid: `Inscribite` (#contact), `Servicios` (#services),
+  `Test de nivel` (/test-de-nivel/), `Preguntas` (/preguntas-frecuentes/); same pill/style
+  as the previous buttons with smaller padding (`py-2.5` / `sm:py-3`), `max-width: 380px` CSS
+  tweak keeps labels on one line. Internal pages (`test-de-nivel`, `preguntas-frecuentes`)
+  header = logo + `Volver al inicio` + `Escribinos` (icon-only on `<sm`, has aria-label).
+  Contextual entries kept: `#test-cta` band after Servicios, FAQ link in the contact aside
+  (lg+) and under the contact cards (mobile).
 - **Hero video:** `#hero-video-facade` in `index.html` holds `data-video-id` and
   `data-video-title`; the iframe is only created on click (no third-party code on load) and
   uses `youtube-nocookie.com` with `autoplay=1&rel=0&playsinline=1&enablejsapi=1`.
