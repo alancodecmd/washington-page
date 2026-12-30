@@ -67,10 +67,11 @@ npm run preview # preview production build
 ## Key implementation notes
 
 - **Header navigation (2026-12-29, trimmed):** home header = brand + desktop `Recursos`
-  dropdown (`Test de nivel` with "Gratis" badge, `Preguntas frecuentes`) only; below `lg` a
-  hamburger toggles `#mobile-menu` with the same two links. No section anchors, no social
-  icons and no WhatsApp CTA in the header (owner asked to remove them; WhatsApp stays in the
-  floating button + Contacto, IG/FB in Contacto). JS toggles in `src/main.js`
+  dropdown (`Test de nivel` with "Gratis" badge, `Preguntas frecuentes`) + the 4 social icons
+  (LinkedIn, Facebook, Instagram, WhatsApp) next to it; below `lg` a hamburger toggles
+  `#mobile-menu` with the same two links. No section anchors and no text WhatsApp CTA in the
+  header (owner asked to remove them; WhatsApp stays in the floating button + Contacto,
+  IG/FB in Contacto). JS toggles in `src/main.js`
   (outside-click/Escape close, aria-expanded/label); chevron rotation rule in `src/style.css`.
   Internal pages (`test-de-nivel`, `preguntas-frecuentes`) header = logo + `Volver al inicio`
   + `Escribinos` (icon-only on `<sm`, has aria-label). Contextual entries: `#test-cta` band
