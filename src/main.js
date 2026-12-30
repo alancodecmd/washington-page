@@ -736,7 +736,8 @@ if (whatsappButton && contactSection && 'IntersectionObserver' in window) {
   contactFabObserver.observe(contactSection);
 }
 
-/* Test de nivel (v2-next): 6-question orientative quiz -> WhatsApp CTA. */
+/* Test de nivel (v2-next): 6-question orientative quiz -> WhatsApp CTA.
+   Enhanced: one question at a time with progress; no-JS shows all questions. */
 const nivelForm = document.getElementById('nivel-form');
 
 if (nivelForm) {
@@ -750,14 +751,71 @@ if (nivelForm) {
   };
   const nivelResult = document.getElementById('nivel-result');
   const nivelResultLevel = document.getElementById('nivel-result-level');
+  const nivelResultScore = document.getElementById('nivel-result-score');
   const nivelWa = document.getElementById('nivel-wa');
   const nivelReset = document.getElementById('nivel-reset');
+  const nivelSteps = Array.from(nivelForm.querySelectorAll('.quiz-step'));
+  const nivelPrev = document.getElementById('nivel-prev');
+  const nivelSubmit = document.getElementById('nivel-submit');
+  const nivelProgressText = nivelForm.querySelector('[data-quiz-progress-text]');
+  const nivelProgressPercent = nivelForm.querySelector('[data-quiz-percent]');
+  const nivelProgressBar = nivelForm.querySelector('[data-quiz-progress-bar]');
   const nivelBands = [
     { min: 6, label: 'B2–C1' },
     { min: 4, label: 'B1–B2' },
     { min: 2, label: 'A2–B1' },
     { min: 0, label: 'A1–A2' },
   ];
+  let nivelCurrent = 0;
+  let nivelAdvanceTimer = 0;
+
+  if (nivelSteps.length) nivelForm.classList.add('is-enhanced');
+
+  const renderNivelStep = (focusAnswer = false) => {
+    if (!nivelSteps.length) return;
+    nivelSteps.forEach((step, index) => {
+      step.classList.toggle('is-active', index === nivelCurrent);
+    });
+    const total = nivelSteps.length;
+    const pct = Math.round(((nivelCurrent + 1) / total) * 100);
+    if (nivelProgressText) nivelProgressText.textContent = 'Pregunta ' + (nivelCurrent + 1) + ' de ' + total;
+    if (nivelProgressPercent) nivelProgressPercent.textContent = pct + '%';
+    if (nivelProgressBar) nivelProgressBar.style.width = pct + '%';
+    if (nivelPrev) nivelPrev.hidden = nivelCurrent === 0;
+    if (nivelSubmit) nivelSubmit.hidden = nivelCurrent !== total - 1;
+    if (focusAnswer) {
+      const answer =
+        nivelSteps[nivelCurrent].querySelector('input:checked') ||
+        nivelSteps[nivelCurrent].querySelector('input');
+      answer?.focus({ preventScroll: true });
+    }
+  };
+
+  const goToNivelStep = (index, focusAnswer = false) => {
+    if (!nivelSteps.length) return;
+    nivelCurrent = Math.max(0, Math.min(index, nivelSteps.length - 1));
+    renderNivelStep(focusAnswer);
+  };
+
+  if (nivelSteps.length) {
+    renderNivelStep();
+    nivelForm.addEventListener('change', (event) => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
+      const step = input.closest('.quiz-step');
+      const index = nivelSteps.indexOf(step);
+      if (index < 0 || index >= nivelSteps.length - 1) return;
+      window.clearTimeout(nivelAdvanceTimer);
+      nivelAdvanceTimer = window.setTimeout(() => {
+        if (nivelSteps[nivelCurrent] !== step) return;
+        goToNivelStep(index + 1, true);
+      }, reduceMotion ? 0 : 240);
+    });
+    nivelPrev?.addEventListener('click', () => {
+      window.clearTimeout(nivelAdvanceTimer);
+      goToNivelStep(nivelCurrent - 1, true);
+    });
+  }
 
   nivelForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -767,10 +825,12 @@ if (nivelForm) {
     if (!band) return;
 
     if (nivelResultLevel) nivelResultLevel.textContent = band.label;
+    if (nivelResultScore) nivelResultScore.textContent = 'Acertaste ' + correct + ' de ' + nivelSteps.length + ' respuestas.';
     if (nivelWa) {
-      const message = `Hola! Hice el test de nivel y me dio ${band.label}. Quiero coordinar la nivelación gratis.`;
-      nivelWa.href = `https://wa.me/5492233026937?text=${encodeURIComponent(message)}`;
+      const message = 'Hola! Hice el test de nivel y me dio ' + band.label + '. Quiero coordinar la nivelación gratis.';
+      nivelWa.href = 'https://wa.me/5492233026937?text=' + encodeURIComponent(message);
     }
+    nivelForm.classList.add('hidden');
     if (nivelResult) {
       nivelResult.classList.remove('hidden');
       nivelResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
@@ -779,13 +839,15 @@ if (nivelForm) {
 
   if (nivelReset) {
     nivelReset.addEventListener('click', () => {
+      window.clearTimeout(nivelAdvanceTimer);
       nivelForm.reset();
+      nivelForm.classList.remove('hidden');
       if (nivelResult) nivelResult.classList.add('hidden');
+      goToNivelStep(0, false);
       nivelForm.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     });
   }
 }
-
 
 /* Floating test CTA: fades in while Servicios is in view, fades out on Testimonios. */
 const floatTestCta = document.getElementById('float-test-cta');

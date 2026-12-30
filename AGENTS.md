@@ -50,8 +50,12 @@ npm run preview # preview production build
 - `/test-de-nivel/` (separate page, `test-de-nivel/index.html`) — "¿Qué nivel de inglés
   tenés?" 6-question orientative quiz (static radios, no backend); `src/main.js` scores it
   into a level band and shows `#nivel-result` with a WhatsApp CTA prefilled with the result
-  and a cross-link to the FAQ page. Linked from the hero `Test de nivel` button, the
-  floating test CTA and the FAQ CTA.
+  and a cross-link to the FAQ page. **Redesigned 2026-12-29:** one question at a time
+  (`.quiz-step.is-active` once `.quiz-form.is-enhanced`; no-JS shows all 6), progress bar
+  “Pregunta X de 6 · %”, auto-advance on answer (`240 ms`), `Anterior`, submit only on step 6,
+  result card (mint→sky gradient, level, “Acertaste X de 6”, WhatsApp CTA, reset). Palette:
+  mint `#B8E3D1` badge/number, progress gradient lilac→mint→sky, mint/sky blobs. Linked from
+  the hero `Test de nivel` button, the floating test CTA and the FAQ CTA.
 - `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native
   `<details>` FAQ items (classes, levels, prices, free leveling, courses, group classes,
   promos, how to start) + CTA linking to the level test and contact. Linked from the hero
