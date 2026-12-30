@@ -785,3 +785,45 @@ if (nivelForm) {
     });
   }
 }
+
+
+/* Floating test CTA: fades in while Servicios is in view, fades out on Testimonios. */
+const floatTestCta = document.getElementById('float-test-cta');
+const floatServicesEl = document.getElementById('services');
+const floatTestimonialsEl = document.getElementById('testimonials');
+
+if (floatTestCta && floatServicesEl && floatTestimonialsEl && 'IntersectionObserver' in window) {
+  const floatTestLink = floatTestCta.querySelector('a');
+  let floatServicesInView = false;
+  let floatTestimonialsInView = false;
+
+  const updateFloatTestCta = () => {
+    const show = floatServicesInView && !floatTestimonialsInView;
+    floatTestCta.classList.toggle('is-visible', show);
+    floatTestCta.setAttribute('aria-hidden', String(!show));
+    if (floatTestLink) floatTestLink.tabIndex = show ? 0 : -1;
+  };
+
+  const servicesFloatObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        floatServicesInView = entry.isIntersecting;
+        updateFloatTestCta();
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  const testimonialsFloatObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        floatTestimonialsInView = entry.isIntersecting;
+        updateFloatTestCta();
+      });
+    },
+    { threshold: 0.35 }
+  );
+
+  servicesFloatObserver.observe(floatServicesEl);
+  testimonialsFloatObserver.observe(floatTestimonialsEl);
+}

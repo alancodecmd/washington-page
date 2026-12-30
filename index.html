@@ -574,35 +574,6 @@
       </div>
     </section>
 
-    <!-- Test de nivel CTA -->
-    <section id="test-cta" aria-labelledby="test-cta-title"
-      class="relative isolate overflow-hidden border-t border-amber-200/70 bg-gradient-to-r from-amber-100 via-amber-50 to-violet-50 px-4 py-10 sm:px-6">
-      <div aria-hidden="true"
-        class="school-pattern pointer-events-none absolute inset-0 -z-10 bg-[url('/images/school-pattern-light.svg')] bg-repeat opacity-10 mix-blend-multiply">
-      </div>
-      <div class="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
-        <div>
-          <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600">Test de nivel gratis</p>
-          <h2 id="test-cta-title" class="mt-1 text-2xl font-extrabold leading-tight tracking-tight text-indigo-950 sm:text-3xl">
-            ¿No sabés desde qué nivel arrancar?
-          </h2>
-          <p class="mt-2 max-w-2xl text-base leading-relaxed text-slate-700">
-            Respondé 6 preguntas rápidas y te damos un nivel orientativo. Después coordinamos tu nivelación gratis de 45 minutos.
-          </p>
-        </div>
-        <div class="flex shrink-0 flex-col items-center gap-3">
-          <a href="/test-de-nivel/"
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-950 px-6 py-3 text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-indigo-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/30">
-            Hacer el test de nivel
-            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-7 7 7-7 7" /></svg>
-          </a>
-          <a href="/preguntas-frecuentes/"
-            class="text-sm font-bold text-indigo-950 underline decoration-amber-400 decoration-2 underline-offset-4 transition hover:text-amber-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-950/20">
-            ¿Tenés dudas? Mirá las preguntas frecuentes
-          </a>
-        </div>
-      </div>
-    </section>
 
     <section id="testimonials"
       class="relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-gradient-to-b from-amber-100 via-amber-50 to-[#fffdf7] px-4 sm:px-6">
@@ -1169,6 +1140,16 @@
   </dialog>
 
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+  <div id="float-test-cta" class="float-test-cta" aria-hidden="true">
+    <p class="float-test-cta__text">
+      <span class="hidden sm:inline">¿No sabés desde qué nivel arrancar?</span>
+      <span class="sm:hidden">¿Sabés tu nivel?</span>
+    </p>
+    <a href="/test-de-nivel/" class="float-test-cta__link" tabindex="-1">
+      Test de nivel <span aria-hidden="true">→</span>
+    </a>
+  </div>
 
   <a href="https://api.whatsapp.com/send?phone=5492233026937&amp;text=Hola!%20Me%20interesa%20recibir%20más%20informacion%20sobre%20los%20cursos%20de%20inglés."
     class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Contacto por WhatsApp">

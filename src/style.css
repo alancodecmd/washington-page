@@ -1935,3 +1935,88 @@ html.hero-vt-active::view-transition-new(root) {
     height: 0.95rem;
   }
 }
+
+
+/* Floating test CTA (v2-next 2026-12-29): no layout space, fades in on scroll */
+.float-test-cta {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+  border-radius: 9999px;
+  background: #1e1b4b;
+  color: #fff;
+  box-shadow: 0 12px 30px rgb(19 13 59 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.float-test-cta.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.float-test-cta__text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.float-test-cta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  background: #fcd34d;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #1e1b4b;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.float-test-cta__link:hover {
+  background: #fde68a;
+  transform: translateY(-1px);
+}
+.float-test-cta__link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(253 230 138 / 0.55);
+}
+@media (max-width: 639px) {
+  .float-test-cta {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 6rem;
+    justify-content: space-between;
+    transform: translateY(0.75rem);
+  }
+  .float-test-cta.is-visible {
+    transform: translateY(0);
+  }
+  .float-test-cta__text {
+    font-size: 0.8rem;
+  }
+  .float-test-cta__link {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-test-cta,
+  .float-test-cta.is-visible {
+    transition: opacity 0.15s linear;
+    transform: translate(-50%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 639px) {
+  .float-test-cta,
+  .float-test-cta.is-visible {
+    transform: none;
+  }
+}

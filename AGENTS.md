@@ -51,11 +51,11 @@ npm run preview # preview production build
   tenés?" 6-question orientative quiz (static radios, no backend); `src/main.js` scores it
   into a level band and shows `#nivel-result` with a WhatsApp CTA prefilled with the result
   and a cross-link to the FAQ page. Linked from the hero `Test de nivel` button, the
-  `#test-cta` band after Servicios and the FAQ CTA.
+  floating test CTA and the FAQ CTA.
 - `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native
   `<details>` FAQ items (classes, levels, prices, free leveling, courses, group classes,
   promos, how to start) + CTA linking to the level test and contact. Linked from the hero
-  `Preguntas` button, the `#test-cta` band, the contact aside and the level-test page.
+  `Preguntas` button, the contact aside and the level-test page.
 - `#testimonials` — marquee of `.testimonial-card` items duplicated into a second group for
   seamless looping; mobile auto-scroll centers cards; keep copy verbatim from the brief/site
   and never invent testimonials.
@@ -73,8 +73,11 @@ npm run preview # preview production build
   as the previous buttons with smaller padding (`py-2.5` / `sm:py-3`), `max-width: 380px` CSS
   tweak keeps labels on one line. Internal pages (`test-de-nivel`, `preguntas-frecuentes`)
   header = logo + `Volver al inicio` + `Escribinos` (icon-only on `<sm`, has aria-label).
-  Contextual entries kept: `#test-cta` band after Servicios, FAQ link in the contact aside
-  (lg+) and under the contact cards (mobile).
+  Contextual entries: floating `#float-test-cta` pill (fixed bottom-centre desktop / above
+  the WhatsApp FAB on mobile, **no layout space**; fades in while `#services` is in view and
+  out when `#testimonials` is ~35% visible, IntersectionObserver in `src/main.js`, styles in
+  `src/style.css`, `prefers-reduced-motion` safe), FAQ link in the contact aside (lg+) and
+  under the contact cards (mobile). The static `#test-cta` band was removed (owner).
 - **Hero video:** `#hero-video-facade` in `index.html` holds `data-video-id` and
   `data-video-title`; the iframe is only created on click (no third-party code on load) and
   uses `youtube-nocookie.com` with `autoplay=1&rel=0&playsinline=1&enablejsapi=1`.
