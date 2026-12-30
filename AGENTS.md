@@ -54,11 +54,13 @@ npm run preview # preview production build
   one question at a time (`.quiz-step.is-active` once `.quiz-form.is-enhanced`; no-JS shows all
   10), progress bar “Pregunta X de 10 · %”, auto-advance on answer (`240 ms`), `Anterior`,
   submit only on step 10, result card (lilac→sky gradient, level, “Acertaste X de 10 🎯”, WhatsApp
-  CTA, reset). **2026-12-30:** mint accents swapped to lilac (`#D6C6F5`); header block is 2
-  columns on ≥lg (text left, `public/images/ilustracion-niveles.svg` = copy of
-  `illustrations/generated/svg/19-general-niveles.svg` right, ~340px; stacked centered on
-  mobile ~176px); small emoji per question (👋 ☕ 🚌 🎬 🏙️ ✈️ ⏳ 📄 🍿 🎓, aria-hidden) + ✨ in
-  pill/lead + 🎉 result kicker. Bands: ≥8 B2–C1, ≥5 B1–B2, ≥3 A2–B1, else A1–A2. Palette:
+  CTA, reset). **2026-12-30:** mint accents swapped to lilac (`#D6C6F5`); the quiz stays a compact
+  centered column (`max-w-2xl` inside the `max-w-7xl` section; centered header, one question at a
+  time); small emoji per question (👋 ☕ 🚌 🎬 🏙️ ✈️ ⏳ 📄 🍿 🎓, aria-hidden) + ✨ in pill/lead +
+  🎉 result kicker + 🎯 score. Result card shows the steps illustration with the character
+  standing on the band's upper step: `public/images/ilustracion-nivel-{a1a2,a2b1,b1b2,b2c1}.svg`
+  (copies of illustrations scenes 29–32: stand on A2/B1/B2/C1; band.img in `main.js` swaps
+  `#nivel-result-img`). Bands: ≥8 B2–C1, ≥5 B1–B2, ≥3 A2–B1, else A1–A2. Palette:
   mint `#B8E3D1` badge/number, progress gradient lilac→mint→sky, mint/sky blobs. Linked from
   the hero `Test de nivel` button, the floating test CTA and the FAQ CTA.
 - `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native

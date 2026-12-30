@@ -2272,6 +2272,13 @@ html.hero-vt-active::view-transition-new(root) {
   text-transform: uppercase;
 }
 
+.quiz-result__illu {
+  display: block;
+  width: auto;
+  height: 10.5rem;
+  margin: 0.75rem auto 0.1rem;
+}
+
 .quiz-result__level {
   margin-top: 1rem;
   font-size: 3.5rem;

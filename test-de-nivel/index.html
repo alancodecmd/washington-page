@@ -109,24 +109,19 @@
       <div aria-hidden="true" class="pointer-events-none absolute -right-24 bottom-10 -z-10 h-72 w-72 rounded-full bg-[#B7DDF2]/50 blur-3xl"></div>
 
       <div class="relative z-10 mx-auto w-full max-w-7xl">
-        <header class="text-center lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-center lg:gap-10 lg:text-left">
-          <div>
-            <p class="inline-flex items-center gap-2 rounded-full bg-[#D6C6F5] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-indigo-950">
-              Test rápido · 10 preguntas ✨
-            </p>
-            <h1 id="test-nivel-title"
-              class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-balance text-indigo-950 sm:text-4xl lg:mt-5 lg:text-5xl">
-              ¿Qué nivel de inglés tenés?
-            </h1>
-            <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-700 lg:mx-0">
-              Respondé 10 preguntas y te damos un resultado orientativo ✨ El nivel exacto lo vemos juntos en la
-              nivelación gratis de 45 minutos.
-            </p>
-          </div>
-          <div class="mt-6 flex justify-center lg:mt-0 lg:justify-end">
-            <img src="/images/ilustracion-niveles.svg" alt="" width="600" height="600"
-              class="h-44 w-auto sm:h-56 lg:h-auto lg:max-h-[340px]" decoding="async" />
-          </div>
+        <div class="mx-auto w-full max-w-2xl">
+        <header class="text-center">
+          <p class="inline-flex items-center gap-2 rounded-full bg-[#D6C6F5] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-indigo-950">
+            Test rápido · 10 preguntas ✨
+          </p>
+          <h1 id="test-nivel-title"
+            class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-balance text-indigo-950 sm:text-4xl">
+            ¿Qué nivel de inglés tenés?
+          </h1>
+          <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-700">
+            Respondé 10 preguntas y te damos un resultado orientativo ✨ El nivel exacto lo vemos juntos en la
+            nivelación gratis de 45 minutos.
+          </p>
         </header>
 
         <form id="nivel-form" class="quiz-form mt-8 rounded-3xl bg-white/90 p-5 shadow-xl ring-1 ring-indigo-950/10 backdrop-blur-md sm:p-8">
@@ -283,6 +278,8 @@
 
         <div id="nivel-result" class="quiz-result hidden" role="status" aria-live="polite">
           <p class="quiz-result__kicker">🎉 Tu resultado orientativo</p>
+          <img id="nivel-result-img" src="/images/ilustracion-nivel-a1a2.svg" alt="" width="600" height="600"
+            class="quiz-result__illu" decoding="async" />
           <p id="nivel-result-level" class="quiz-result__level">B1–B2</p>
           <p id="nivel-result-score" class="quiz-result__score"></p>
           <p class="quiz-result__note">
@@ -299,6 +296,7 @@
         <p class="mt-6 text-center text-sm text-slate-600">
           ¿Tenés otras dudas? Mirá las <a href="/preguntas-frecuentes/" class="font-semibold text-indigo-800 underline underline-offset-4 hover:text-indigo-950">preguntas frecuentes</a>.
         </p>
+        </div>
       </div>
     </section>
   </main>

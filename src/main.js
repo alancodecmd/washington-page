@@ -765,10 +765,10 @@ if (nivelForm) {
   const nivelProgressPercent = nivelForm.querySelector('[data-quiz-percent]');
   const nivelProgressBar = nivelForm.querySelector('[data-quiz-progress-bar]');
   const nivelBands = [
-    { min: 8, label: 'B2–C1' },
-    { min: 5, label: 'B1–B2' },
-    { min: 3, label: 'A2–B1' },
-    { min: 0, label: 'A1–A2' },
+    { min: 8, label: 'B2–C1', img: '/images/ilustracion-nivel-b2c1.svg' },
+    { min: 5, label: 'B1–B2', img: '/images/ilustracion-nivel-b1b2.svg' },
+    { min: 3, label: 'A2–B1', img: '/images/ilustracion-nivel-a2b1.svg' },
+    { min: 0, label: 'A1–A2', img: '/images/ilustracion-nivel-a1a2.svg' },
   ];
   let nivelCurrent = 0;
   let nivelAdvanceTimer = 0;
@@ -829,6 +829,8 @@ if (nivelForm) {
     if (!band) return;
 
     if (nivelResultLevel) nivelResultLevel.textContent = band.label;
+    const nivelResultImg = document.getElementById('nivel-result-img');
+    if (nivelResultImg && band.img) nivelResultImg.src = band.img;
     if (nivelResultScore) nivelResultScore.textContent = 'Acertaste ' + correct + ' de ' + nivelSteps.length + ' respuestas. 🎯';
     if (nivelWa) {
       const message = 'Hola! Hice el test de nivel y me dio ' + band.label + '. Quiero coordinar la nivelación gratis.';

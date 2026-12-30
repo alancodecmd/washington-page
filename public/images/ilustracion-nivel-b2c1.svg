@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><defs>
+  <filter id="rim" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+    <feFlood flood-color="#FFB13B" result="c"/>
+    <feComposite in="c" in2="d" operator="in" result="rim"/>
+    <feMerge><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+      <g filter="url(#rim)"><rect x="78" y="504" width="76" height="66" rx="10" fill="#B7DDF2"/><text x="115" y="548" text-anchor="middle" font-family="Poppins, DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="30" fill="#130D3B">A1</text><rect x="152" y="438" width="76" height="132" rx="10" fill="#B8E3D1"/><text x="189" y="482" text-anchor="middle" font-family="Poppins, DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="30" fill="#130D3B">A2</text><rect x="226" y="372" width="76" height="198" rx="10" fill="#D6C6F5"/><text x="263" y="416" text-anchor="middle" font-family="Poppins, DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="30" fill="#130D3B">B1</text><rect x="300" y="306" width="76" height="264" rx="10" fill="#FFD6BF"/><text x="337" y="350" text-anchor="middle" font-family="Poppins, DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="30" fill="#130D3B">B2</text><rect x="374" y="240" width="76" height="330" rx="10" fill="#F6BB39"/><text x="411" y="284" text-anchor="middle" font-family="Poppins, DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="30" fill="#130D3B">C1</text><rect x="448" y="174" width="76" height="396" rx="10" fill="#FF914D"/><text x="485" y="218" text-anchor="middle" font-family="Poppins, DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="30" fill="#130D3B">C2</text></g>
+      <g filter="url(#rim)">
+        <rect x="524" y="132" width="8" height="96" rx="4" fill="#130D3B"/>
+        <path d="M 532 136 L 561 149 L 532 165 Z" fill="#F0785A"/>
+      </g>
+      <g transform="translate(411,240) scale(0.5,0.5)" filter="url(#rim)">
+    <path d="M -24 -152 L -24 -22" stroke="#130D3B" stroke-width="36" stroke-linecap="round"/><path d="M 24 -152 L 24 -22" stroke="#130D3B" stroke-width="36" stroke-linecap="round"/>
+    <ellipse cx="-28" cy="-8" rx="32" ry="17" fill="#F6BB39"/><ellipse cx="28" cy="-8" rx="32" ry="17" fill="#F6BB39"/>
+    
+    <path d="M -50 -300 Q 0 -314 50 -300 L 44 -150 Q 0 -138 -44 -150 Z" fill="#FFF9EE"/>
+    <path d="M -46 -292 L -92 -312" stroke="#FFF9EE" stroke-width="36" stroke-linecap="round" fill="none"/><path d="M -92 -312 L -106 -378" stroke="#F2C29B" stroke-width="25" stroke-linecap="round" fill="none"/><circle cx="-106" cy="-378" r="15" fill="#F2C29B"/>
+    <path d="M 46 -292 L 92 -312" stroke="#FFF9EE" stroke-width="36" stroke-linecap="round" fill="none"/><path d="M 92 -312 L 106 -378" stroke="#F2C29B" stroke-width="25" stroke-linecap="round" fill="none"/><circle cx="106" cy="-378" r="15" fill="#F2C29B"/>
+    <circle cx="0" cy="-356" r="46" fill="#F2C29B"/><ellipse cx="-28" cy="-340" rx="8" ry="5" fill="#FF8A65" opacity=".35"/><ellipse cx="28" cy="-340" rx="8" ry="5" fill="#FF8A65" opacity=".35"/><circle cx="-16" cy="-357" r="4.8" fill="#130D3B"/><circle cx="16" cy="-357" r="4.8" fill="#130D3B"/><path d="M -13 -338 Q 0 -326 13 -338" fill="none" stroke="#130D3B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M -46 -354 C -50 -406 50 -406 46 -354 L 40 -368 C 26 -386 -4 -390 -26 -380 C -36 -374 -42 -364 -46 -354 Z" fill="#2B2233"/>
+    
+  </g>
+      <polygon points="470.0,37.0 475.6,50.4 490.0,51.5 479.0,60.9 482.3,75.0 470.0,67.5 457.7,75.0 461.0,60.9 450.0,51.5 464.4,50.4" fill="#F6BB39"/>
+      <path transform="translate(160,96) scale(0.625)" d="M24 0C26.2 14 34 21.8 48 24 34 26.2 26.2 34 24 48 21.8 34 14 26.2 0 24 14 21.8 21.8 14 24 0Z" fill="#F6BB39"/>
+      <path transform="translate(430,180) scale(0.4583333333333333)" d="M24 0C26.2 14 34 21.8 48 24 34 26.2 26.2 34 24 48 21.8 34 14 26.2 0 24 14 21.8 21.8 14 24 0Z" fill="#B8E3D1"/>
+    </svg>
