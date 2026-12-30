@@ -58,8 +58,12 @@ npm run preview # preview production build
   the hero `Test de nivel` button, the floating test CTA and the FAQ CTA.
 - `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native
   `<details>` FAQ items (classes, levels, prices, free leveling, courses, group classes,
-  promos, how to start) + CTA linking to the level test and contact. Linked from the hero
-  `Preguntas` button, the contact aside and the level-test page.
+  promos, how to start) + CTA linking to the level test and contact. **Redesigned 2026-12-30
+  (v2-next):** mint kicker pill + lead, pastel blobs, numbered accordion cards (`.faq-num`
+  mint badge → navy when open, `.faq-icon` circle plus rotates to ×, open card white with
+  shadow, answer indented 3rem on ≥520px), pastel mint→lilac→sky CTA card (navy "Hacer el
+  test de nivel" + white WhatsApp button). Q&A copy unchanged (JSON-LD FAQPage stays in sync).
+  Linked from the hero `Preguntas` button, the contact aside and the level-test page.
 - `#testimonials` — marquee of `.testimonial-card` items duplicated into a second group for
   seamless looping; mobile auto-scroll centers cards; keep copy verbatim from the brief/site
   and never invent testimonials.

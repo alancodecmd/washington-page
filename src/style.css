@@ -1912,12 +1912,67 @@ html.hero-vt-active::view-transition-new(root) {
   display: none;
 }
 
-.faq-item .faq-icon {
-  transition: transform 0.25s ease;
+/* FAQ page redesign (v2-next 2026-12-30): numbered accordion + pastel CTA */
+.faq-item {
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-item[open] {
+  background: #fff;
+  box-shadow: 0 14px 30px rgb(19 13 59 / 0.10);
+}
+
+.faq-num {
+  display: inline-flex;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #b8e3d1;
+  color: #130d3b;
+  font-size: 0.85rem;
+  font-weight: 800;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.faq-item[open] .faq-num {
+  background: #130d3b;
+  color: #fff;
+}
+
+.faq-icon {
+  display: inline-flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgb(19 13 59 / 0.06);
+  color: #130d3b;
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: transform 0.25s ease, background-color 0.2s ease;
+}
+
+.faq-summary:hover .faq-icon {
+  background: rgb(19 13 59 / 0.12);
 }
 
 .faq-item[open] .faq-icon {
   transform: rotate(45deg);
+  background: #b8e3d1;
+}
+
+.faq-answer {
+  padding-left: 3rem;
+}
+
+@media (max-width: 520px) {
+  .faq-answer {
+    padding-left: 0;
+  }
 }
 
 /* Hero actions: keep the 4 labels on one line on very narrow phones */
