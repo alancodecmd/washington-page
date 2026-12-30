@@ -80,8 +80,11 @@ npm run preview # preview production build
   outline buttons in a 2x2 grid: `Inscribite` (#contact), `Servicios` (#services),
   `Test de nivel` (/test-de-nivel/), `Preguntas` (/preguntas-frecuentes/); same pill/style
   as the previous buttons with smaller padding (`py-2.5` / `sm:py-3`), `max-width: 380px` CSS
-  tweak keeps labels on one line. Internal pages (`test-de-nivel`, `preguntas-frecuentes`)
-  header = logo + `Volver al inicio` (the WhatsApp "Escribinos" button was removed from the internal-page header on 2026-12-30).
+  tweak keeps labels on one line. Internal pages (`test-de-nivel`, `preguntas-frecuentes`) use
+  the SAME widths/sizes as the landing page (2026-12-30): header container `max-w-7xl px-4 sm:px-6`,
+  row `p-3 lg:p-4`, logo `h-12`, title `text-base sm:text-lg md:text-xl`, content container
+  `max-w-7xl`, footer `max-w-7xl`; header right = only `Volver al inicio` (WhatsApp "Escribinos"
+  button removed 2026-12-30).
   Contextual entries: floating `#float-test-cta` pill (Mint fresco `#B8E3D1` background
   + white button with navy text — owner picked 1c, 2026-12-29; fixed bottom-centre desktop /
   above the WhatsApp FAB on mobile, **no layout space**; fades in while `#services` is in view and
