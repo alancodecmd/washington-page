@@ -760,7 +760,6 @@ if (nivelForm) {
   const nivelReset = document.getElementById('nivel-reset');
   const nivelSteps = Array.from(nivelForm.querySelectorAll('.quiz-step'));
   const nivelPrev = document.getElementById('nivel-prev');
-  const nivelNext = document.getElementById('nivel-next');
   const nivelSubmit = document.getElementById('nivel-submit');
   const nivelProgressText = nivelForm.querySelector('[data-quiz-progress-text]');
   const nivelProgressPercent = nivelForm.querySelector('[data-quiz-percent]');
@@ -787,7 +786,6 @@ if (nivelForm) {
     if (nivelProgressPercent) nivelProgressPercent.textContent = pct + '%';
     if (nivelProgressBar) nivelProgressBar.style.width = pct + '%';
     if (nivelPrev) nivelPrev.hidden = nivelCurrent === 0;
-    if (nivelNext) nivelNext.hidden = nivelCurrent === total - 1;
     if (nivelSubmit) nivelSubmit.hidden = nivelCurrent !== total - 1;
     if (focusAnswer) {
       const answer =
@@ -805,31 +803,37 @@ if (nivelForm) {
 
   if (nivelSteps.length) {
     renderNivelStep();
-    nivelForm.addEventListener('change', (event) => {
-      const input = event.target;
-      if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
+    const nivelStepInput = (event) => {
+      const el = event.target;
+      if (!(el instanceof Element)) return null;
+      if (el instanceof HTMLInputElement && el.type === 'radio') return el;
+      const label = el.closest('label');
+      return label ? label.querySelector('input[type="radio"]') : null;
+    };
+    const scheduleNivelAdvance = (input) => {
+      if (!input) return;
       const step = input.closest('.quiz-step');
       const index = nivelSteps.indexOf(step);
       if (index < 0 || index >= nivelSteps.length - 1) return;
       window.clearTimeout(nivelAdvanceTimer);
       nivelAdvanceTimer = window.setTimeout(() => {
         if (nivelSteps[nivelCurrent] !== step) return;
+        if (!input.checked) return;
         goToNivelStep(index + 1, true);
       }, reduceMotion ? 0 : 240);
+    };
+    nivelForm.addEventListener('change', (event) => {
+      const input = nivelStepInput(event);
+      if (input && input.checked) scheduleNivelAdvance(input);
+    });
+    // Clicking the already-selected option also advances (e.g. after going back with Anterior).
+    nivelForm.addEventListener('click', (event) => {
+      const input = nivelStepInput(event);
+      if (input) scheduleNivelAdvance(input);
     });
     nivelPrev?.addEventListener('click', () => {
       window.clearTimeout(nivelAdvanceTimer);
       goToNivelStep(nivelCurrent - 1, true);
-    });
-    nivelNext?.addEventListener('click', () => {
-      window.clearTimeout(nivelAdvanceTimer);
-      const step = nivelSteps[nivelCurrent];
-      const chosen = step && step.querySelector('input:checked');
-      if (!chosen) {
-        (step && step.querySelector('input'))?.focus({ preventScroll: true });
-        return;
-      }
-      goToNivelStep(nivelCurrent + 1, true);
     });
   }
 
