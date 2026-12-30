@@ -1919,3 +1919,8 @@ html.hero-vt-active::view-transition-new(root) {
 .faq-item[open] .faq-icon {
   transform: rotate(45deg);
 }
+
+/* Header navigation (v2-next 2026-12-29) */
+[data-resources-toggle][aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
