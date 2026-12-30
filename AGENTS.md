@@ -82,10 +82,13 @@ npm run preview # preview production build
   as the previous buttons with smaller padding (`py-2.5` / `sm:py-3`), `max-width: 380px` CSS
   tweak keeps labels on one line. Internal pages (`test-de-nivel`, `preguntas-frecuentes`) use
   the landing header shell (2026-12-30): `#hero-header` / `#hero-header-row` + brand (logo `h-12`,
-  title `text-base sm:text-lg md:text-xl`), but the right side is a `← Volver al inicio` link
-  (`Inicio` on `<sm`) instead of the 4 social icons; no promo banner. Content + footer containers
-  use the landing `max-w-7xl` (+ `px-4 sm:px-6` gutters). Footer = landing-style navy bar in
-  `text-xs text-indigo-300`: © line left; right = `Desarrollo · Alan Alija` credit with logo mark.
+  title `text-base sm:text-lg md:text-xl`; the whole brand is a `<a href="/">` back to the landing),
+  right side = `← Volver al inicio` link (`Inicio` on `<sm`) instead of the 4 social icons; no promo
+  banner. Content + footer containers use the landing `max-w-7xl` (+ `px-4 sm:px-6` gutters).
+  Footer = the landing footer verbatim (`<footer class="contact-reveal">`: `.contact-meta`
+  Horarios/Ubicación rows shown <1024px only + border-t `text-xs text-indigo-300` row with
+  © line left and `Desarrollo · Alan Alija` credit right; `i-clock`/`i-location` symbols in the
+  sprite), on `bg-indigo-950` with `px-4 pb-3 pt-[clamp(0.75rem,1.5svh,1.5rem)] sm:px-6`.
   `body` is `flex min-h-screen flex-col` with `main`/section `flex-1` so the footer is flush at
   the bottom and the pastel section stretches to it.
   Contextual entries: floating `#float-test-cta` pill (Mint fresco `#B8E3D1` background

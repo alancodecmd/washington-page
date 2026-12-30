@@ -808,7 +808,7 @@ html.hero-vt-active::view-transition-new(root) {
     height: 2.5rem;
   }
 
-  #hero-header-row > div:first-child > div {
+  #hero-header-row > :first-child > div {
     font-size: 1rem;
   }
 
@@ -878,7 +878,7 @@ html.hero-vt-active::view-transition-new(root) {
     height: 2rem;
   }
 
-  #hero-header-row > div:first-child > div {
+  #hero-header-row > :first-child > div {
     font-size: 0.875rem;
   }
 
