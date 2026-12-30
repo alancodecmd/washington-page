@@ -81,7 +81,7 @@ npm run preview # preview production build
   `Test de nivel` (/test-de-nivel/), `Preguntas` (/preguntas-frecuentes/); same pill/style
   as the previous buttons with smaller padding (`py-2.5` / `sm:py-3`), `max-width: 380px` CSS
   tweak keeps labels on one line. Internal pages (`test-de-nivel`, `preguntas-frecuentes`)
-  header = logo + `Volver al inicio` + `Escribinos` (icon-only on `<sm`, has aria-label).
+  header = logo + `Volver al inicio` (the WhatsApp "Escribinos" button was removed from the internal-page header on 2026-12-30).
   Contextual entries: floating `#float-test-cta` pill (Mint fresco `#B8E3D1` background
   + white button with navy text — owner picked 1c, 2026-12-29; fixed bottom-centre desktop /
   above the WhatsApp FAB on mobile, **no layout space**; fades in while `#services` is in view and
