@@ -87,7 +87,9 @@ npm run preview # preview production build
   banner. Content + footer containers use the landing `max-w-7xl` (+ `px-4 sm:px-6` gutters).
   Footer markup = the landing footer (`<footer class="contact-reveal">`: `.contact-meta` Horarios/Ubicación
   rows shown <1024px only + border-t `text-xs` row with © line left and `Desarrollo · Alan Alija`
-  credit right; `i-clock`/`i-location` symbols in the sprite; container
+  credit right; `.page-internal` body class + `@media (min-width:1024px) { .page-internal .contact-meta { display:flex } }`
+  keeps the Horarios/Ubicación rows visible on desktop on internal pages (landing keeps them hidden ≥1024px);
+  `i-clock`/`i-location` symbols in the sprite; container
   `px-4 pb-3 pt-[clamp(0.75rem,1.5svh,1.5rem)] sm:px-6`). **Both internal pages: light footer on the page gradient
   (owner pick A, 2026-12-30; mirrored to preguntas-frecuentes)** — the page gradient lives on
   `body` (test-de-nivel: `from-amber-100/80 via-white to-violet-50/70`; FAQ: `from-[#fffdf7]

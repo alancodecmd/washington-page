@@ -2355,3 +2355,10 @@ html.hero-vt-active::view-transition-new(root) {
   }
 }
 
+
+/* Internal pages (test-de-nivel, preguntas-frecuentes): keep the footer meta rows visible on desktop too. */
+@media (min-width: 1024px) {
+  .page-internal .contact-meta {
+    display: flex;
+  }
+}
