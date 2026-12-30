@@ -80,15 +80,14 @@ npm run preview # preview production build
   outline buttons in a 2x2 grid: `Inscribite` (#contact), `Servicios` (#services),
   `Test de nivel` (/test-de-nivel/), `Preguntas` (/preguntas-frecuentes/); same pill/style
   as the previous buttons with smaller padding (`py-2.5` / `sm:py-3`), `max-width: 380px` CSS
-  tweak keeps labels on one line. Internal pages (`test-de-nivel`, `preguntas-frecuentes`) reuse
-  the LANDING header markup verbatim (2026-12-30): `#hero-header` + `#hero-header-row` + brand +
-  4 social icons (`i-linkedin`/`i-facebook`/`i-instagram`/`i-whatsapp` symbols copied into each
-  page's sprite); no back/Escribinos link in the header (the footer keeps `Volver al inicio`);
-  no promo banner on internal pages. Content + footer containers use the landing `max-w-7xl`
-  (+ `px-4 sm:px-6` gutters). Footer (2026-12-30) = landing-style navy bar in `text-xs text-indigo-300`:
-  © line left; right = `Volver al inicio` link + `Desarrollo · Alan Alija` credit with logo mark
-  (no buttons); `body` is `flex min-h-screen flex-col` with `main`/section `flex-1` so the
-  footer is flush at the bottom and the pastel section stretches to it.
+  tweak keeps labels on one line. Internal pages (`test-de-nivel`, `preguntas-frecuentes`) use
+  the landing header shell (2026-12-30): `#hero-header` / `#hero-header-row` + brand (logo `h-12`,
+  title `text-base sm:text-lg md:text-xl`), but the right side is a `← Volver al inicio` link
+  (`Inicio` on `<sm`) instead of the 4 social icons; no promo banner. Content + footer containers
+  use the landing `max-w-7xl` (+ `px-4 sm:px-6` gutters). Footer = landing-style navy bar in
+  `text-xs text-indigo-300`: © line left; right = `Desarrollo · Alan Alija` credit with logo mark.
+  `body` is `flex min-h-screen flex-col` with `main`/section `flex-1` so the footer is flush at
+  the bottom and the pastel section stretches to it.
   Contextual entries: floating `#float-test-cta` pill (Mint fresco `#B8E3D1` background
   + white button with navy text — owner picked 1c, 2026-12-29; fixed bottom-centre desktop /
   above the WhatsApp FAB on mobile, **no layout space**; fades in while `#services` is in view and
