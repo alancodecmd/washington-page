@@ -85,12 +85,17 @@ npm run preview # preview production build
   title `text-base sm:text-lg md:text-xl`; the whole brand is a `<a href="/">` back to the landing),
   right side = `← Volver al inicio` link (`Inicio` on `<sm`) instead of the 4 social icons; no promo
   banner. Content + footer containers use the landing `max-w-7xl` (+ `px-4 sm:px-6` gutters).
-  Footer = the landing footer verbatim (`<footer class="contact-reveal">`: `.contact-meta`
-  Horarios/Ubicación rows shown <1024px only + border-t `text-xs text-indigo-300` row with
-  © line left and `Desarrollo · Alan Alija` credit right; `i-clock`/`i-location` symbols in the
-  sprite), on `bg-indigo-950` with `px-4 pb-3 pt-[clamp(0.75rem,1.5svh,1.5rem)] sm:px-6`.
-  `body` is `flex min-h-screen flex-col` with `main`/section `flex-1` so the footer is flush at
-  the bottom and the pastel section stretches to it.
+  Footer markup = the landing footer (`<footer class="contact-reveal">`: `.contact-meta` Horarios/Ubicación
+  rows shown <1024px only + border-t `text-xs` row with © line left and `Desarrollo · Alan Alija`
+  credit right; `i-clock`/`i-location` symbols in the sprite; container
+  `px-4 pb-3 pt-[clamp(0.75rem,1.5svh,1.5rem)] sm:px-6`). **test-de-nivel: light footer on the page
+  gradient (owner pick A, 2026-12-30)** — the pastel gradient lives on `body` (section is
+  transparent, keeps blobs/pattern), footer has no own background and uses light colors
+  (`text-indigo-950/70` labels/border `border-indigo-950/10`, values `text-indigo-950/80`, ©
+  `text-indigo-950/60`, credit `text-indigo-950`); preguntas-frecuentes still has the navy
+  `bg-indigo-950` footer bar (mirror pending owner OK). `body` is `flex min-h-screen flex-col`
+  with `main`/section `flex-1` so the footer is flush at the bottom and the pastel section
+  stretches to it.
   Contextual entries: floating `#float-test-cta` pill (Mint fresco `#B8E3D1` background
   + white button with navy text — owner picked 1c, 2026-12-29; fixed bottom-centre desktop /
   above the WhatsApp FAB on mobile, **no layout space**; fades in while `#services` is in view and
