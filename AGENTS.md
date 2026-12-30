@@ -56,8 +56,11 @@ npm run preview # preview production build
   submit only on step 10, result card (lilac→sky gradient, level, “Acertaste X de 10 🎯”, WhatsApp
   CTA, reset). **2026-12-30:** mint accents swapped to lilac (`#D6C6F5`); the quiz stays a compact
   centered column (`max-w-2xl` inside the `max-w-7xl` section; centered header, one question at a
-  time); small emoji per question (👋 ☕ 🚌 🎬 🏙️ ✈️ ⏳ 📄 🍿 🎓, aria-hidden) + ✨ in pill/lead +
-  🎉 result kicker + 🎯 score. Result card shows the steps illustration with the character
+  time); small emoji per question (👋 ☕ 🚌 🎬 🏙️ ✈️ ⏳ 📄 🍿 🎓, aria-hidden) + 🎉 result kicker +
+  🎯 score (no ✨ in pill/lead since 2026-12-30). Navigation (2026-12-30): only `← Anterior`
+  (ghost); auto-advance on selecting an option and also on clicking the already-selected
+  option, so after going back you can re-advance keeping the same answer — no Siguiente
+  button. Result card shows the steps illustration with the character
   standing on the band's upper step: `public/images/ilustracion-nivel-{a1a2,a2b1,b1b2,b2c1}.svg`
   (copies of illustrations scenes 29–32: stand on A2/B1/B2/C1; band.img in `main.js` swaps
   `#nivel-result-img`). Bands: ≥8 B2–C1, ≥5 B1–B2, ≥3 A2–B1, else A1–A2. Palette:
