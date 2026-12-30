@@ -1930,7 +1930,7 @@ html.hero-vt-active::view-transition-new(root) {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: #b8e3d1;
+  background: #d6c6f5;
   color: #130d3b;
   font-size: 0.85rem;
   font-weight: 800;
@@ -1962,7 +1962,7 @@ html.hero-vt-active::view-transition-new(root) {
 
 .faq-item[open] .faq-icon {
   transform: rotate(45deg);
-  background: #b8e3d1;
+  background: #d6c6f5;
 }
 
 .faq-answer {
@@ -2130,7 +2130,7 @@ html.hero-vt-active::view-transition-new(root) {
   height: 100%;
   width: 10%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #d6c6f5, #b8e3d1, #b7ddf2);
+  background: linear-gradient(90deg, #d6c6f5, #b7ddf2);
   transition: width 0.3s ease;
 }
 
@@ -2148,7 +2148,7 @@ html.hero-vt-active::view-transition-new(root) {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: #b8e3d1;
+  background: #d6c6f5;
   color: #130d3b;
   font-size: 0.95rem;
   font-weight: 800;
@@ -2250,7 +2250,7 @@ html.hero-vt-active::view-transition-new(root) {
   border: 1px solid rgb(19 13 59 / 0.08);
   padding: 2rem 1.5rem;
   text-align: center;
-  background: linear-gradient(135deg, #b8e3d1 0%, #b7ddf2 100%);
+  background: linear-gradient(135deg, #d6c6f5 0%, #b7ddf2 100%);
   box-shadow: 0 20px 45px rgb(19 13 59 / 0.18);
 }
 
