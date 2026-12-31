@@ -638,10 +638,16 @@ html.hero-vt-active::view-transition-new(root) {
   }
 }
 
+/* Landing content sections share one vertical rhythm (hero/contact stay full-screen bookends). */
+:root {
+  --section-pad: clamp(2.5rem, 5svh, 3.5rem);
+  --section-head-gap: clamp(1rem, 2.5svh, 1.75rem);
+}
+
 /* Services: fluid sizing so the section and cards scale with the viewport. */
 #services {
-  padding-top: clamp(2.5rem, 8svh, 4rem);
-  padding-bottom: clamp(1.5rem, 5svh, 5rem);
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
   padding-inline: clamp(1rem, 3vw, 1.5rem);
 }
 
@@ -654,7 +660,7 @@ html.hero-vt-active::view-transition-new(root) {
 }
 
 #services-header {
-  margin-bottom: clamp(0.75rem, 2.5svh, 2rem);
+  margin-bottom: var(--section-head-gap);
 }
 
 #services .grid {
@@ -936,12 +942,12 @@ html.hero-vt-active::view-transition-new(root) {
 
 /* Testimonials: warm section with a seamless, pausable marquee. */
 #testimonials {
-  padding-top: clamp(2.5rem, 8svh, 4rem);
-  padding-bottom: clamp(2.5rem, 8svh, 4rem);
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
 }
 
 #testimonials-header {
-  margin-bottom: clamp(1.25rem, 3svh, 2.5rem);
+  margin-bottom: var(--section-head-gap);
 }
 
 .testimonial-underline,
