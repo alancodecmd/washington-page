@@ -1930,7 +1930,7 @@ html.hero-vt-active::view-transition-new(root) {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: #b8e3d1;
+  background: #fcd34d;
   color: #130d3b;
   font-size: 0.85rem;
   font-weight: 800;
@@ -1962,7 +1962,7 @@ html.hero-vt-active::view-transition-new(root) {
 
 .faq-item[open] .faq-icon {
   transform: rotate(45deg);
-  background: #b8e3d1;
+  background: #fcd34d;
 }
 
 .faq-answer {

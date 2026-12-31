@@ -73,8 +73,9 @@ npm run preview # preview production build
   cards (`.faq-num` Mint fresco `#B8E3D1` badge → navy when open, `.faq-icon` circle plus
   rotates to × and turns mint when open, open card white with shadow, answer indented 3rem on
   ≥520px), CTA card lilac→sky (`#D6C6F5 → #B7DDF2`, matching the level-test result card —
-  owner 2026-12-31: the test is lilac; mint accents stay; navy "Hacer el test de nivel" +
-  white WhatsApp button); H1 uses the amber underline (`service-underline`) with a ❓ emoji at the
+  owner 2026-12-31: the test is lilac; accents in sticky-bar amber `#FCD34D` (pill/numbers/open
+  icon/blob/bottom tint); both CTA buttons start white — "Hacer el test de nivel" turns navy on
+  hover — plus white WhatsApp button); H1 uses the amber underline (`service-underline`) with a ❓ emoji at the
   top-right (`.faq-title-emoji`, graduation cap hidden). Q&A copy unchanged (JSON-LD FAQPage stays in sync) except
   2026-12-31: group classes presented as an always-available modality ("clases 1 a 1 y grupales") in
   Q1, Q6, page lead, meta description, JSON-LD and llms.txt (per brand brief § group classes).
