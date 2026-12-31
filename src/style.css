@@ -2341,6 +2341,16 @@ html.hero-vt-active::view-transition-new(root) {
   font-weight: 800;
   box-shadow: 0 12px 24px rgb(19 13 59 / 0.25);
   transition: transform 0.2s ease, background-color 0.2s ease;
+  animation: nivel-wa-bob 1.8s ease-in-out 0.1s infinite both;
+}
+
+/* Gentle double bob matching the character hop timing (uses translate so hover's transform still works). */
+@keyframes nivel-wa-bob {
+  0%, 100% { translate: 0 0; }
+  15% { translate: 0 -5px; }
+  30% { translate: 0 0; }
+  42% { translate: 0 -2.5px; }
+  54% { translate: 0 0; }
 }
 
 .quiz-result__wa svg {
@@ -2390,6 +2400,10 @@ html.hero-vt-active::view-transition-new(root) {
   .quiz-nav__btn,
   .quiz-result__wa {
     transition: none;
+  }
+
+  .quiz-result__wa {
+    animation: none;
   }
 }
 
