@@ -1960,8 +1960,8 @@ html.hero-vt-active::view-transition-new(root) {
 }
 
 .faq-item[open] .faq-num {
-  background: #130d3b;
-  color: #fff;
+  background: #f6bb39;
+  color: #130d3b;
 }
 
 .faq-icon {

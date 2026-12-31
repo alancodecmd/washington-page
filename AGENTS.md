@@ -70,7 +70,8 @@ npm run preview # preview production build
   `<details>` FAQ items (classes, levels, prices, free leveling, courses, group classes,
   promos, how to start) + CTA linking to the level test and contact. **Redesigned 2026-12-30
   (v2-next):** mint kicker pill + lead, mint left blob + sky right blob, numbered accordion
-  cards (`.faq-num` Mint fresco `#B8E3D1` badge → navy when open, `.faq-icon` circle plus
+  cards (`.faq-num` sticky-bar amber `#FCD34D` badge → deeper `#F6BB39` + navy text when open
+  (2026-12-31, owner: don't darken it), `.faq-icon` circle plus
   rotates to × and turns mint when open, open card white with shadow, answer indented 3rem on
   ≥520px), CTA card lilac→sky (`#D6C6F5 → #B7DDF2`, matching the level-test result card —
   owner 2026-12-31: the test is lilac; accents in sticky-bar amber `#FCD34D` (pill/numbers/open
