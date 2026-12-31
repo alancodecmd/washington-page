@@ -2268,8 +2268,9 @@ html.hero-vt-active::view-transition-new(root) {
   transform-origin: center;
 }
 
-/* FAQ title swaps the generic graduation cap for a question mark emoji. */
-.faq-title-mark::before {
+/* FAQ and level-test titles use their own emoji markers instead of the graduation cap. */
+.faq-title-mark::before,
+.test-title-underline::before {
   display: none;
 }
 
