@@ -894,18 +894,21 @@ if (nivelForm) {
   }
 }
 
-/* Floating test CTA: fades in while Servicios is in view, fades out on Testimonios. */
+/* Floating test CTA: fades in while Servicios is in view, stays through Testimonios,
+   and fades out once Contacto comes into view. */
 const floatTestCta = document.getElementById('float-test-cta');
 const floatServicesEl = document.getElementById('services');
 const floatTestimonialsEl = document.getElementById('testimonials');
+const floatContactEl = document.getElementById('contact');
 
-if (floatTestCta && floatServicesEl && floatTestimonialsEl && 'IntersectionObserver' in window) {
+if (floatTestCta && floatServicesEl && floatTestimonialsEl && floatContactEl && 'IntersectionObserver' in window) {
   const floatTestLink = floatTestCta.querySelector('a');
   let floatServicesInView = false;
   let floatTestimonialsInView = false;
+  let floatContactInView = false;
 
   const updateFloatTestCta = () => {
-    const show = floatServicesInView && !floatTestimonialsInView;
+    const show = (floatServicesInView || floatTestimonialsInView) && !floatContactInView;
     floatTestCta.classList.toggle('is-visible', show);
     floatTestCta.setAttribute('aria-hidden', String(!show));
     if (floatTestLink) floatTestLink.tabIndex = show ? 0 : -1;
@@ -928,9 +931,20 @@ if (floatTestCta && floatServicesEl && floatTestimonialsEl && 'IntersectionObser
         updateFloatTestCta();
       });
     },
+    { threshold: 0.1 }
+  );
+
+  const contactFloatObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        floatContactInView = entry.isIntersecting;
+        updateFloatTestCta();
+      });
+    },
     { threshold: 0.35 }
   );
 
   servicesFloatObserver.observe(floatServicesEl);
   testimonialsFloatObserver.observe(floatTestimonialsEl);
+  contactFloatObserver.observe(floatContactEl);
 }
