@@ -2250,6 +2250,19 @@ html.hero-vt-active::view-transition-new(root) {
   color: #64748b;
 }
 
+/* Small clipboard emoji at the top-right of the level-test title (like the section markers). */
+.test-nivel-emoji {
+  display: inline-block;
+  margin-left: 0.12em;
+  font-size: 0.72em;
+  line-height: 1;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.34em;
+  transform: rotate(8deg);
+  transform-origin: center;
+}
+
 .quiz-result {
   margin-top: 1.5rem;
   border-radius: 2rem;
