@@ -47,8 +47,8 @@ npm run preview # preview production build
 - `#services` — six `.service-card` cards; `data-service`, `data-title`, `data-desc`,
   `data-img`, `data-alt` populate `#service-dialog`; CTA opens WhatsApp with a prefilled
   message mentioning the service.
-- `/test-de-nivel/` (separate page, `test-de-nivel/index.html`) — "¿Qué nivel de inglés
-  tenés?" 10-question orientative quiz (static radios, no backend); `src/main.js` scores it
+- `/test-de-nivel/` (separate page, `test-de-nivel/index.html`) — "¿Cuál es tu nivel?"
+  10-question orientative quiz (static radios, no backend); `src/main.js` scores it
   into a level band and shows `#nivel-result` with a WhatsApp CTA prefilled with the result
   and a cross-link to the FAQ page. **Redesigned 2026-12-29; expanded to 10 questions 2026-12-30:**
   one question at a time (`.quiz-step.is-active` once `.quiz-form.is-enhanced`; no-JS shows all

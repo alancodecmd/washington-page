@@ -2268,14 +2268,6 @@ html.hero-vt-active::view-transition-new(root) {
   transform-origin: center;
 }
 
-/* Keep the level-test title on one line on phones: fluid size so the whole phrase
-   fits instead of wrapping "tenés?" onto a second line. */
-@media (max-width: 639px) {
-  #test-nivel-title {
-    font-size: clamp(1.25rem, 6.3vw, 1.875rem);
-  }
-}
-
 /* FAQ and level-test titles use their own emoji markers instead of the graduation cap. */
 .faq-title-mark::before,
 .test-title-underline::before {
