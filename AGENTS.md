@@ -72,7 +72,9 @@ npm run preview # preview production build
   (v2-next):** mint kicker pill + lead, pastel blobs, numbered accordion cards (`.faq-num`
   mint badge → navy when open, `.faq-icon` circle plus rotates to ×, open card white with
   shadow, answer indented 3rem on ≥520px), pastel mint→lilac→sky CTA card (navy "Hacer el
-  test de nivel" + white WhatsApp button). Q&A copy unchanged (JSON-LD FAQPage stays in sync).
+  test de nivel" + white WhatsApp button). Q&A copy unchanged (JSON-LD FAQPage stays in sync) except
+  2026-12-31: group classes presented as an always-available modality ("clases 1 a 1 y grupales") in
+  Q1, Q6, page lead, meta description, JSON-LD and llms.txt (per brand brief § group classes).
   Linked from the hero `Preguntas` button, the contact aside and the level-test page.
 - `#testimonials` — marquee of `.testimonial-card` items duplicated into a second group for
   seamless looping; mobile auto-scroll centers cards; keep copy verbatim from the brief/site
