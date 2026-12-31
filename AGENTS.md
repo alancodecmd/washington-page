@@ -69,10 +69,13 @@ npm run preview # preview production build
 - `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native
   `<details>` FAQ items (classes, levels, prices, free leveling, courses, group classes,
   promos, how to start) + CTA linking to the level test and contact. **Redesigned 2026-12-30
-  (v2-next):** mint kicker pill + lead, pastel blobs, numbered accordion cards (`.faq-num`
-  mint badge → navy when open, `.faq-icon` circle plus rotates to ×, open card white with
-  shadow, answer indented 3rem on ≥520px), pastel mint→lilac→sky CTA card (navy "Hacer el
-  test de nivel" + white WhatsApp button). Q&A copy unchanged (JSON-LD FAQPage stays in sync) except
+  (v2-next):** mint kicker pill + lead, mint left blob + sky right blob, numbered accordion
+  cards (`.faq-num` Mint fresco `#B8E3D1` badge → navy when open, `.faq-icon` circle plus
+  rotates to × and turns mint when open, open card white with shadow, answer indented 3rem on
+  ≥520px), CTA card in the Instagram orange gradient (`#FFC24A → #FF914D → #FF7A3D`, owner
+  combo 2026-12-31: mint accents + orange IG CTA; navy "Hacer el test de nivel" + white
+  WhatsApp button); H1 uses the amber underline (`service-underline`) with a ❓ emoji at the
+  top-right (`.faq-title-emoji`, graduation cap hidden). Q&A copy unchanged (JSON-LD FAQPage stays in sync) except
   2026-12-31: group classes presented as an always-available modality ("clases 1 a 1 y grupales") in
   Q1, Q6, page lead, meta description, JSON-LD and llms.txt (per brand brief § group classes).
   Linked from the hero `Preguntas` button, the contact aside and the level-test page.
