@@ -2320,6 +2320,7 @@ html.hero-vt-active::view-transition-new(root) {
 }
 
 .quiz-result__wa svg {
+  fill: currentColor;
   color: #25d366;
 }
 
