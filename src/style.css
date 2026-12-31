@@ -2038,6 +2038,25 @@ html.hero-vt-active::view-transition-new(root) {
 }
 
 /* Hero actions: keep the 4 labels on one line on very narrow phones */
+/* Tablet hero (single column below 1024px): the 4 buttons spread in one row under the video. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #hero-actions {
+    gap: 0.65rem;
+  }
+
+  #hero-actions a {
+    gap: 0.3rem;
+    padding: 0.55rem 0.55rem;
+    font-size: clamp(0.8rem, 1.55vw, 0.95rem);
+    white-space: nowrap;
+  }
+
+  #hero-actions svg {
+    height: 0.95rem;
+    width: 0.95rem;
+  }
+}
+
 @media (max-width: 380px) {
   #hero-actions a {
     gap: 0.25rem;
