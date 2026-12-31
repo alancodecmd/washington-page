@@ -2268,6 +2268,27 @@ html.hero-vt-active::view-transition-new(root) {
   transform-origin: center;
 }
 
+/* On narrow screens the level-test emoji sits at the top-right of the underlined
+   phrase ("nivel de inglés") instead of after "tenés?", so it never lands on the
+   amber bar when the title wraps into two lines. */
+.test-nivel-emoji--word {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .test-nivel-emoji--word {
+    display: block;
+  }
+
+  .test-nivel-emoji--end {
+    display: none;
+  }
+
+  .test-nivel-emoji--word {
+    left: calc(100% - 0.32em);
+  }
+}
+
 /* FAQ and level-test titles use their own emoji markers instead of the graduation cap. */
 .faq-title-mark::before,
 .test-title-underline::before {
