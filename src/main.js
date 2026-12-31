@@ -835,6 +835,21 @@ if (nivelForm) {
       window.clearTimeout(nivelAdvanceTimer);
       goToNivelStep(nivelCurrent - 1, true);
     });
+    // The browser's native "required" bubble uses the browser UI language (often English).
+    // Override it with our own Rioplatense Spanish message.
+    const nivelRequiredMessage = 'Elegí una opción para ver tu resultado.';
+    nivelForm.addEventListener('invalid', (event) => {
+      const el = event.target;
+      if (el instanceof HTMLInputElement && el.type === 'radio') {
+        el.setCustomValidity(nivelRequiredMessage);
+      }
+    }, true);
+    const clearNivelValidity = (target) => {
+      const step = target instanceof Element ? target.closest('.quiz-step') : null;
+      step?.querySelectorAll('input[type="radio"]').forEach((radio) => radio.setCustomValidity(''));
+    };
+    nivelForm.addEventListener('change', (event) => clearNivelValidity(event.target));
+    nivelForm.addEventListener('click', (event) => clearNivelValidity(event.target));
   }
 
   nivelForm.addEventListener('submit', (event) => {
@@ -863,6 +878,7 @@ if (nivelForm) {
     nivelReset.addEventListener('click', () => {
       window.clearTimeout(nivelAdvanceTimer);
       nivelForm.reset();
+      nivelForm.querySelectorAll('input[type="radio"]').forEach((radio) => radio.setCustomValidity(''));
       nivelForm.classList.remove('hidden');
       if (nivelResult) nivelResult.classList.add('hidden');
       goToNivelStep(0, false);
