@@ -846,7 +846,7 @@ if (nivelForm) {
 
     if (nivelResultLevel) nivelResultLevel.textContent = band.label;
     const nivelResultImg = document.getElementById('nivel-result-img');
-    if (nivelResultImg && band.img) nivelResultImg.src = band.img;
+    if (nivelResultImg && band.img) nivelResultImg.src = band.img + '?r=' + Date.now();
     if (nivelResultScore) nivelResultScore.textContent = 'Acertaste ' + correct + ' de ' + nivelSteps.length + ' respuestas. 🎯';
     if (nivelWa) {
       const message = 'Hola! Hice el test de nivel y me dio ' + band.label + '. Quiero coordinar la nivelación gratis.';
