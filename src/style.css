@@ -1965,6 +1965,46 @@ html.hero-vt-active::view-transition-new(root) {
   background: #fcd34d;
 }
 
+/* FAQ CTA "Hacer el test de nivel": white at rest; on hover an animated lilac→sky
+   gradient (the card's own colours) flows behind the label. */
+.faq-cta-test {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+}
+
+.faq-cta-test::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #d6c6f5 0%, #b7ddf2 33%, #d6c6f5 66%, #b7ddf2 100%);
+  background-size: 220% 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.faq-cta-test:hover::before,
+.faq-cta-test:focus-visible::before {
+  opacity: 1;
+  animation: faq-cta-flow 3s linear infinite;
+}
+
+@keyframes faq-cta-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-cta-test:hover::before,
+  .faq-cta-test:focus-visible::before {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
+
 .faq-answer {
   padding-left: 3rem;
 }
