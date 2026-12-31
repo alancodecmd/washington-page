@@ -19,7 +19,7 @@
           42% { transform: translateY(-16px); }
           54% { transform: translateY(0); }
         }
-        .nivel-person { animation: nivel-person-hop 1.8s ease-in-out 0.1s both; }
+        .nivel-person { animation: nivel-person-hop 1.8s ease-in-out 0.1s infinite both; }
         @media (prefers-reduced-motion: reduce) { .nivel-person { animation: none; } }
       </style>
       <g class="nivel-person"><g transform="translate(337,306) scale(0.5,0.5)" filter="url(#rim)">
