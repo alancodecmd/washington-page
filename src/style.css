@@ -1204,6 +1204,7 @@ html.hero-vt-active::view-transition-new(root) {
   flex-direction: column;
   gap: clamp(1.5rem, 4vw, 2.5rem);
   width: 100%;
+  margin-bottom: 1.5rem;
 }
 
 /* Contact: each channel sits in its own tile, scaling with the viewport. */
