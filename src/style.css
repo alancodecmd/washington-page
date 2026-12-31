@@ -2256,7 +2256,8 @@ html.hero-vt-active::view-transition-new(root) {
   display: inline-block;
 }
 
-.test-nivel-emoji {
+.test-nivel-emoji,
+.faq-title-emoji {
   position: absolute;
   top: -0.62em;
   left: calc(100% - 0.1em);
@@ -2265,6 +2266,11 @@ html.hero-vt-active::view-transition-new(root) {
   pointer-events: none;
   transform: rotate(8deg);
   transform-origin: center;
+}
+
+/* FAQ title swaps the generic graduation cap for a question mark emoji. */
+.faq-title-mark::before {
+  display: none;
 }
 
 .quiz-result {
