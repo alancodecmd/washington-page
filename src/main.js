@@ -861,7 +861,11 @@ if (nivelForm) {
 
     if (nivelResultLevel) nivelResultLevel.textContent = band.label;
     const nivelResultImg = document.getElementById('nivel-result-img');
-    if (nivelResultImg && band.img) nivelResultImg.src = band.img + '?r=' + Date.now();
+    if (nivelResult) nivelResult.classList.remove('is-celebrating');
+    if (nivelResultImg && band.img) {
+      nivelResultImg.onload = () => nivelResult?.classList.add('is-celebrating');
+      nivelResultImg.src = band.img + '?r=' + Date.now();
+    }
     if (nivelResultScore) nivelResultScore.textContent = 'Acertaste ' + correct + ' de ' + nivelSteps.length + ' respuestas. 🎯';
     if (nivelWa) {
       const message = 'Hola! Hice el test de nivel y me dio ' + band.label + '. Quiero coordinar la nivelación gratis.';
@@ -880,7 +884,10 @@ if (nivelForm) {
       nivelForm.reset();
       nivelForm.querySelectorAll('input[type="radio"]').forEach((radio) => radio.setCustomValidity(''));
       nivelForm.classList.remove('hidden');
-      if (nivelResult) nivelResult.classList.add('hidden');
+      if (nivelResult) {
+        nivelResult.classList.add('hidden');
+        nivelResult.classList.remove('is-celebrating');
+      }
       goToNivelStep(0, false);
       nivelForm.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     });

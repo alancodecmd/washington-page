@@ -2341,6 +2341,10 @@ html.hero-vt-active::view-transition-new(root) {
   font-weight: 800;
   box-shadow: 0 12px 24px rgb(19 13 59 / 0.25);
   transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Starts once the result illustration has loaded, so the CTA bobs in sync with the character hop. */
+.quiz-result.is-celebrating .quiz-result__wa {
   animation: nivel-wa-bob 1.8s ease-in-out 0.1s infinite both;
 }
 
