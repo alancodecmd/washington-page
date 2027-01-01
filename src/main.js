@@ -948,3 +948,17 @@ if (floatTestCta && floatServicesEl && floatTestimonialsEl && floatContactEl && 
   testimonialsFloatObserver.observe(floatTestimonialsEl);
   contactFloatObserver.observe(floatContactEl);
 }
+
+/* FAQ cards: clicking anywhere on the card toggles the answer (not only the
+   summary row). Links/controls inside answers keep working and text selection
+   doesn't collapse the card. Summary clicks are left to the native toggle. */
+document.querySelectorAll('.faq-item').forEach((item) => {
+  item.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest('summary')) return;
+    if (target.closest('a, button, input, textarea, select, label')) return;
+    if (window.getSelection?.().toString()) return;
+    item.open = !item.open;
+  });
+});

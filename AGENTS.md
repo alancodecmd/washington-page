@@ -68,7 +68,11 @@ npm run preview # preview production build
   the hero `Test de nivel` button, the floating test CTA and the FAQ CTA.
 - `/preguntas-frecuentes/` (separate page, `preguntas-frecuentes/index.html`) — 8 native
   `<details>` FAQ items (classes, levels, prices, free leveling, courses, group classes,
-  promos, how to start) + CTA linking to the level test and contact. **Redesigned 2026-12-30
+  promos, how to start) + CTA linking to the level test and contact. **2027-01-01:**
+  the whole card is clickable — `main.js` toggles `open` on any click inside `.faq-item`
+  (padding and answer included; summary clicks stay native; links/controls inside answers
+  and text selection are ignored). The open/close indicator is a chevron SVG arrow
+  (`.faq-arrow`) that rotates 180° when open, instead of a plus/×. **Redesigned 2026-12-30
   (v2-next):** mint kicker pill + lead, mint left blob + sky right blob, numbered accordion
   cards (`.faq-num` sticky-bar amber `#FCD34D` badge → deeper `#F6BB39` + navy text when open
   (2026-12-31, owner: don't darken it), `.faq-icon` circle plus
