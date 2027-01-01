@@ -366,9 +366,20 @@ html.hero-vt-active::view-transition-new(root) {
   animation: btn-shake 6s ease-in-out 1s infinite;
 }
 
-.btn-shake-alt {
+/* Hero CTAs nudge one after another: 1 -> 2 -> 3 -> 4, 1.5 s apart in the 6 s cycle. */
+.btn-shake-2 {
+  position: relative;
+  animation: btn-shake 6s ease-in-out 2.5s infinite;
+}
+
+.btn-shake-3 {
   position: relative;
   animation: btn-shake 6s ease-in-out 4s infinite;
+}
+
+.btn-shake-4 {
+  position: relative;
+  animation: btn-shake 6s ease-in-out 5.5s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -376,7 +387,7 @@ html.hero-vt-active::view-transition-new(root) {
     scroll-behavior: auto;
   }
 
-  .btn-shake, .btn-shake-alt {
+  .btn-shake, .btn-shake-2, .btn-shake-3, .btn-shake-4 {
     animation: none;
   }
 

@@ -100,7 +100,9 @@ npm run preview # preview production build
   tweak keeps labels on one line. **2026-12-31 (owner pick "brand-first"):** the 4 buttons are
   now filled sticky-bar yellow `#FCD34D` with navy `#130D3B` text/border `#F6BB39`, hover
   `#F6BB39`; the rotating hero word (`#rotating-word`) is brand navy `#130D3B` instead of
-  indigo-950. Indigo-950 stays on the rest of the site for now. Internal pages (`test-de-nivel`, `preguntas-frecuentes`) use
+  indigo-950. **2027-01-01:** the periodic `btn-shake` nudge runs on all 4 hero buttons in
+  order (`btn-shake` 1 s, `btn-shake-2` 2.5 s, `btn-shake-3` 4 s, `btn-shake-4` 5.5 s delays
+  in the 6 s cycle = 1.5 s apart; all disabled under `prefers-reduced-motion`). Indigo-950 stays on the rest of the site for now. Internal pages (`test-de-nivel`, `preguntas-frecuentes`) use
   the landing header shell (2026-12-30): `#hero-header` / `#hero-header-row` + brand (logo `h-12`,
   title `text-base sm:text-lg md:text-xl`; the whole brand is a `<a href="/">` back to the landing),
   right side = `← Volver al inicio` link (`Inicio` on `<sm`) instead of the 4 social icons; no promo
