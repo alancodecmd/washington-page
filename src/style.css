@@ -564,6 +564,9 @@ html.hero-vt-active::view-transition-new(root) {
 
 /* Services: cards render immediately; keep only the hover transitions. */
 .service-card {
+  /* Cards are buttons: keep their labels from being text-selected. */
+  -webkit-user-select: none;
+  user-select: none;
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -2524,7 +2527,8 @@ html.hero-vt-active::view-transition-new(root) {
 /* Text selection off site-wide (2026-12-30, like nacho): no caret/selection highlight
    or long-press callout on text; contact values stay selectable so phone/email can be
    copied by hand (copy buttons keep working regardless). */
-body {
+body,
+dialog {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;

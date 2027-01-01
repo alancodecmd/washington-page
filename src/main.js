@@ -714,27 +714,10 @@ if (contactRevealItems.length) {
   }
 }
 
-/* Contact: tuck the floating WhatsApp button away while the section that
-   already offers WhatsApp is on screen, so it never covers the footer credit. */
+/* Contact: the floating WhatsApp button steps aside while the section that
+   already offers WhatsApp is on screen. It is driven by the same observer as
+   the floating test CTA (see below) so both disappear/appear together. */
 const whatsappButton = document.querySelector('.whatsapp-button');
-const contactSection = document.getElementById('contact');
-
-if (whatsappButton && contactSection && 'IntersectionObserver' in window) {
-  const setWhatsappHidden = (hidden) => {
-    whatsappButton.classList.toggle('is-hidden', hidden);
-    whatsappButton.tabIndex = hidden ? -1 : 0;
-    whatsappButton.setAttribute('aria-hidden', String(hidden));
-  };
-
-  const contactFabObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => setWhatsappHidden(entry.isIntersecting));
-    },
-    { threshold: 0.15 }
-  );
-
-  contactFabObserver.observe(contactSection);
-}
 
 /* Test de nivel (v2-next): 10-question orientative quiz -> WhatsApp CTA.
    Enhanced: one question at a time with progress; no-JS shows all questions. */
@@ -907,11 +890,19 @@ if (floatTestCta && floatServicesEl && floatTestimonialsEl && floatContactEl && 
   let floatTestimonialsInView = false;
   let floatContactInView = false;
 
+  const setWhatsappHidden = (hidden) => {
+    if (!whatsappButton) return;
+    whatsappButton.classList.toggle('is-hidden', hidden);
+    whatsappButton.tabIndex = hidden ? -1 : 0;
+    whatsappButton.setAttribute('aria-hidden', String(hidden));
+  };
+
   const updateFloatTestCta = () => {
     const show = (floatServicesInView || floatTestimonialsInView) && !floatContactInView;
     floatTestCta.classList.toggle('is-visible', show);
     floatTestCta.setAttribute('aria-hidden', String(!show));
     if (floatTestLink) floatTestLink.tabIndex = show ? 0 : -1;
+    setWhatsappHidden(floatContactInView);
   };
 
   const servicesFloatObserver = new IntersectionObserver(

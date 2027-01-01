@@ -90,7 +90,8 @@ npm run preview # preview production build
   seamless looping; mobile auto-scroll centers cards; keep copy verbatim from the brief/site
   and never invent testimonials.
 - `#contact` — contact cards with copy buttons, rotating city/capital and GMT-3, privacy
-  dialog, footer credit, floating WhatsApp button (auto-hidden while contact is visible).
+  dialog, footer credit, floating WhatsApp button (auto-hidden while contact is visible;
+  shares the floating test CTA contact observer so both fade out/in together).
 - `#service-dialog`, `#privacy-dialog`, `#copy-toast` — native `<dialog>` modals and toast.
 
 ## Key implementation notes
@@ -130,7 +131,8 @@ npm run preview # preview production build
   out when `#testimonials` is ~35% visible, IntersectionObserver in `src/main.js`, styles in
   `src/style.css`, `prefers-reduced-motion` safe), FAQ link in the contact aside (lg+) and
   under the contact cards (mobile). The static `#test-cta` band was removed (owner). Floating test pill is lilac `#d6c6f5` since 2026-12-30
-  (was mint by owner pick 1c).
+  (was mint by owner pick 1c). The floating WhatsApp FAB is updated by the same contact
+  observer, so it disappears/reappears together with the test pill at Contacto.
 - **Hero video:** `#hero-video-facade` in `index.html` holds `data-video-id` and
   `data-video-title`; the iframe is only created on click (no third-party code on load) and
   uses `youtube-nocookie.com` with `autoplay=1&rel=0&playsinline=1&enablejsapi=1`.
@@ -139,6 +141,9 @@ npm run preview # preview production build
   facade image and should be regenerated from the YouTube `maxresdefault` thumbnail
   (1280×720) whenever the video changes. Update `data-video-id`, title and `aria-label`.
   Current video: `G4EdZgDvpbE` ("Mensaje de Bienvenida").
+- **Text selection:** disabled site-wide (`body, dialog { user-select: none }`), including
+  service cards and dialogs; `.service-card` repeats it explicitly. Inputs/textarea and
+  contact values stay selectable so phone/email can be copied by hand.
 - **WhatsApp:** all CTAs use `https://wa.me/5492233026937?text=...` with URL-encoded
   Rioplatense Spanish messages (header/contact links prefilled "Hola! Quiero información
   sobre las clases de inglés." on `v2-next` 2026-12-25). Phone/email/address live in the brief — don't edit from
