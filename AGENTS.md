@@ -157,6 +157,10 @@ npm run preview # preview production build
   facade image and should be regenerated from the YouTube `maxresdefault` thumbnail
   (1280×720) whenever the video changes. Update `data-video-id`, title and `aria-label`.
   Current video: `G4EdZgDvpbE` ("Mensaje de Bienvenida").
+- **Mobile header (2027-01-01):** on <480px the header uses fixed-px logo (36px) and social
+  icons (20px) and a smaller brand font (`#hero-header-row` media block in `style.css`), and the
+  brand no longer ellipsizes (`truncate` overridden to wrap) so "Mr. Washington" stays readable
+  even with larger system fonts; ≤380px shrinks logo to 32px and icons to 18px.
 - **Text selection:** disabled site-wide (`body, dialog { user-select: none }`), including
   service cards and dialogs; `.service-card` repeats it explicitly. Inputs/textarea and
   contact values stay selectable so phone/email can be copied by hand.

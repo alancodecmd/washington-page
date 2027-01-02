@@ -2109,6 +2109,19 @@ html.hero-vt-active::view-transition-new(root) {
 }
 
 @media (max-width: 380px) {
+  #hero-logo {
+    height: 32px;
+  }
+
+  #hero-header-row > :first-child > div {
+    font-size: 0.875rem;
+  }
+
+  #hero-social-nav {
+    gap: 6px;
+    font-size: 18px;
+  }
+
   #hero-actions a {
     gap: 0.25rem;
     padding-left: 0.5rem;
@@ -2573,4 +2586,42 @@ textarea,
   -webkit-user-select: text;
   user-select: text;
   -webkit-touch-callout: default;
+}
+
+/* Compact header on small phones: leaves room so "Mr. Washington" never
+   truncates with ellipsis (even with larger system fonts). */
+@media (max-width: 479px) {
+  #hero-header-row {
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  #hero-header-row > :first-child {
+    gap: 0.5rem;
+  }
+
+  /* Fixed px icons/logo so larger system fonts don't eat the brand space. */
+  #hero-logo {
+    height: 36px;
+  }
+
+  #hero-header-row > :first-child > div {
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    line-height: 1.15;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  #hero-social-nav {
+    gap: 8px;
+    font-size: 20px;
+  }
+
+  #hero-header-row > a.shrink-0 {
+    gap: 0.375rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.8125rem;
+  }
 }
