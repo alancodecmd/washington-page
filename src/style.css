@@ -2625,3 +2625,100 @@ textarea,
     font-size: 0.8125rem;
   }
 }
+
+/* Cookie consent banner + footer "Cookies" button */
+.cookie-banner {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 1200;
+  padding: 0.75rem;
+  pointer-events: none;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner__box {
+  pointer-events: auto;
+  max-width: 56rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  color: #1e1b4b;
+  border: 1px solid rgba(30, 27, 75, 0.12);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 18px 40px -12px rgba(19, 13, 59, 0.35);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.cookie-banner__title {
+  font-weight: 800;
+  margin-bottom: 0.15rem;
+}
+
+.cookie-banner__text {
+  color: #475569;
+  max-width: 42rem;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.cookie-banner__btn {
+  border-radius: 9999px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: 2px solid #1e1b4b;
+}
+
+.cookie-banner__btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.45);
+}
+
+.cookie-banner__btn--ghost {
+  background: transparent;
+  color: #1e1b4b;
+}
+
+.cookie-banner__btn--ghost:hover {
+  background: #1e1b4b;
+  color: #fff;
+}
+
+.cookie-banner__btn--primary {
+  background: #FCD34D;
+  border-color: #F6BB39;
+  color: #130D3B;
+}
+
+.cookie-banner__btn--primary:hover {
+  background: #F6BB39;
+}
+
+.cookie-settings-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.cookie-settings-btn:hover {
+  color: #FBBF24;
+}

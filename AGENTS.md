@@ -200,3 +200,14 @@ npm run preview # preview production build
   `Course` + `WebPage` + `BreadcrumbList`. `public/robots.txt`, `public/sitemap.xml` (9 URLs: home, FAQ, test, 6 courses) and
   `public/llms.txt` (factual summary for AI agents) are copied to the site root on build. Update `lastmod` in `sitemap.xml` when pages change; add new pages to `sitemap.xml`, `llms.txt`, `vite.config.js` and the home dialog `data-url`.
 - **Publishing:** never auto-publish; the owner approves and pushes/merges.
+- **Analytics & cookies (2027-01-02):** GA4 property `G-L0TXVHSMN8` (stream
+  mrwashingtonenglish.com.ar) + GTM container `GTM-NTLRNCHS` (Google account
+  mrwashingtonenglish@gmail.com): `GA4 - Base` tag (all pages) and GA4 event tags
+  `whatsapp_click`, `test_click`, `email_click` (custom events). Every page carries
+  `<meta name="google-tag-manager" content="GTM-NTLRNCHS" />` + `<script src="/js/consent.js"
+  defer></script>` in `<head>` and the `#cookie-banner` block before `</body>`. `public/js/consent.js`
+  sets Consent Mode v2 (all denied by default; on accept `analytics_storage: granted`, ads stay
+  denied), loads GTM only after accept, reloads on withdraw, and pushes the click events
+  (`whatsapp_click` / `test_click` / `email_click` — no personal data). Footer has a "Cookies"
+  button (`[data-cookie-settings]`) to reopen the banner; `index.html` privacy dialog mentions
+  analytics. Style: `.cookie-banner*` / `.cookie-settings-btn` in `src/style.css`.
