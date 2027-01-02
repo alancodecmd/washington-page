@@ -353,6 +353,28 @@ html.hero-vt-active::view-transition-new(root) {
   animation: breath 2s ease-in-out infinite;
 }
 
+/* Rotating promo banner: all items stack in one grid cell so the bar height never changes. */
+.banner-rotator {
+  display: inline-grid;
+  justify-items: center;
+  vertical-align: top;
+}
+
+.banner-item {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(0.35em);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.banner-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
 /* Transform-only nudge: keeps the periodic wiggle off the layout path. */
 @keyframes btn-shake {
   0%, 8%, 100% { transform: translateX(0); }
@@ -393,6 +415,11 @@ html.hero-vt-active::view-transition-new(root) {
 
   .banner-breath {
     animation: none;
+  }
+
+  .banner-item {
+    transition: none;
+    transform: none;
   }
 }
 

@@ -965,3 +965,25 @@ document.querySelectorAll('.faq-item').forEach((item) => {
     item.open = !item.open;
   });
 });
+
+/* Promo banner: rotate the five promotions (content from brand/brief.md).
+   Items live stacked in the HTML; only the active one is visible. Pauses on
+   hover and when the tab is hidden; reduced motion keeps the first promo. */
+const promoRotator = document.getElementById('promo-rotator');
+if (promoRotator) {
+  const promoItems = Array.from(promoRotator.querySelectorAll('.banner-item'));
+  if (promoItems.length > 1 && !reduceMotion) {
+    let promoIndex = 0;
+    let promoPaused = false;
+    promoRotator.addEventListener('mouseenter', () => { promoPaused = true; });
+    promoRotator.addEventListener('mouseleave', () => { promoPaused = false; });
+    window.setInterval(() => {
+      if (promoPaused || document.hidden) return;
+      promoItems[promoIndex].classList.remove('is-active');
+      promoItems[promoIndex].setAttribute('aria-hidden', 'true');
+      promoIndex = (promoIndex + 1) % promoItems.length;
+      promoItems[promoIndex].classList.add('is-active');
+      promoItems[promoIndex].removeAttribute('aria-hidden');
+    }, 4000);
+  }
+}

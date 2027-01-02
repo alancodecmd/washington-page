@@ -50,7 +50,14 @@ npm run preview # preview production build
 
 ## Site map
 
-- `#promo-banner` — fixed top promo strip (text changes with current promotion; source: brief).
+- `#promo-banner` — fixed top promo strip (source: brief). **2027-01-01:** rotates
+  all five promos (`#promo-rotator`, `.banner-item` stacked in one grid cell so the
+  bar height never changes): Nivelación gratis · 45 min 📚 / 5% OFF en tu primer abono 🎉 /
+  2x1 amigos y familia 🤝 / 5% extra por recomendación 🎁 / 20% OFF para jubilados 🎓 —
+  one line on mobile and desktop (the old desktop-only "Escribinos y arrancamos" suffix was
+  dropped), 4 s per promo, cross-fade, pauses on hover and when the tab is hidden, first
+  promo stays in static HTML, inactive items `aria-hidden="true"` with `aria-live="off"`,
+  reduced motion keeps the first promo static.
 - `#hero` — blurred background, header/logo/nav, `#hero-card` with rotating headline,
   rotating phrase, `#hero-video` facade, description, CTAs.
 - `#services` — six `.service-card` cards; `data-service`, `data-title`, `data-desc`,
