@@ -52,7 +52,7 @@ npm run preview # preview production build
 
 - `#promo-banner` — fixed top promo strip (source: brief). **2027-01-01:** rotates
   all five promos (`#promo-rotator`, `.banner-item` stacked in one grid cell so the
-  bar height never changes): Nivelación gratis · 45 min 🎁 / 5% OFF en tu primer abono 🏷️ /
+  bar height never changes): Nivelación gratis de 45 min 🎁 / 5% OFF en tu primer abono 🏷️ /
   2x1 amigos y familia 👫 / 5% extra por recomendación 🗣️ / 20% OFF para jubilados 🧓 —
   one line on mobile and desktop (the old desktop-only "Escribinos y arrancamos" suffix was
   dropped), 4 s per promo, cross-fade, pauses on hover and when the tab is hidden, first
