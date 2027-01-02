@@ -20,7 +20,8 @@ that conflicts with the brief, the owner wins; update the brief.
     headline + `Empezá hoy` pill (WhatsApp prefilled for the course + "Hacer el test de nivel"
     using the `.faq-cta-test` hover style + ¿Dudas? FAQ link), JSON-LD `Course` (AggregateOffer
     ARS 15.000–20.000/h) + `WebPage` + `BreadcrumbList`, plus an "Otros cursos" chip nav linking the
-    other 5 course pages. The home service dialog shows a "Ver el curso completo" link when the
+    other 5 course pages. Course pages are content-height (no `flex-1`/`mt-auto`; section
+    `pt-14 pb-6 sm:pt-20 sm:pb-8`) so the footer sits right under the chips with no empty gap. The home service dialog shows a "Ver el curso completo" link when the
     card has `data-url`. FAQ Q5 links the six course pages (visible text unchanged, FAQPage
     schema still matches).
 - `src/main.js` — all interactivity (video facade, rotating copy/city, service dialog,
