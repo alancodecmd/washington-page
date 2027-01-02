@@ -420,6 +420,7 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
   const dialogTitle = document.getElementById('service-dialog-title');
   const dialogDesc = document.getElementById('service-dialog-desc');
   const dialogCta = document.getElementById('service-dialog-cta');
+  const dialogLink = document.getElementById('service-dialog-link');
   const dialogCancel = document.getElementById('service-dialog-cancel');
 
   let serviceImageRequest = 0;
@@ -464,6 +465,17 @@ if (serviceDialog && typeof serviceDialog.showModal === 'function') {
     if (dialogDesc) dialogDesc.textContent = card.dataset.desc || '';
     if (dialogCta) {
       dialogCta.href = `https://wa.me/5492233026937?text=${encodeURIComponent(`Hola! Me interesa inscribirme en ${service}.`)}`;
+    }
+    if (dialogLink) {
+      const url = card.dataset.url;
+      if (url) {
+        dialogLink.href = url;
+        dialogLink.classList.remove('hidden');
+        dialogLink.classList.add('inline-flex');
+      } else {
+        dialogLink.classList.add('hidden');
+        dialogLink.classList.remove('inline-flex');
+      }
     }
 
     serviceDialog.showModal();
