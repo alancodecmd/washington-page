@@ -23,7 +23,16 @@ that conflicts with the brief, the owner wins; update the brief.
     other 5 course pages. Course pages are content-height (no `flex-1`/`mt-auto`; section
     `pt-14 pb-6 sm:pt-20 sm:pb-8`) so the footer sits right under the chips with no empty gap. The home service dialog shows a "Ver el curso completo" link when the
     card has `data-url`. FAQ Q5 links the six course pages (visible text unchanged, FAQPage
-    schema still matches).
+    schema still matches). **2027-01-02 (owner call):** course pages are just the 4 cards →
+    CTA card → "Otros cursos" — a per-course FAQ block and a "Frases que vas a practicar" block
+    were tried and removed: the cards already say everything, so don't add FAQ/phrase sections
+    that repeat them.
+  - `404.html` — branded not-found page (added 2027-01-02, Vite input `notFound` → `dist/404.html`,
+    served by GitHub Pages for unknown paths): internal-page shell, `meta robots noindex, follow`,
+    kicker "Error 404", H1 "Esta página no existe" (amber underline + 🧭), buttons Volver al inicio
+    / Hacer el test de nivel / WhatsApp, chips to FAQ + 6 courses, standard internal footer.
+    No canonical, no JSON-LD, not in `sitemap.xml`. In `npm run dev` unknown paths serve the
+    home page, so preview it at `/404.html` directly.
 - `src/main.js` — all interactivity (video facade, rotating copy/city, service dialog,
   testimonial marquee, copy-to-clipboard, privacy dialog, reveal observers, WhatsApp FAB,
   level-test quiz). Shared by all pages; page-specific blocks are null-guarded.
@@ -187,6 +196,7 @@ npm run preview # preview production build
   `index.html` = `EducationalOrganization` (`#organization`, with `sameAs` socials and the 6
   services in `hasOfferCatalog`) + `WebSite` + `WebPage`; `preguntas-frecuentes/` =
   `FAQPage` (must stay in sync with the visible 8 `<details>` Q&As) + `WebPage` +
-  `BreadcrumbList`; `test-de-nivel/` = `WebPage` + `BreadcrumbList`. `public/robots.txt`, `public/sitemap.xml` (9 URLs: home, FAQ, test, 6 courses) and
+  `BreadcrumbList`; `test-de-nivel/` = `WebPage` + `BreadcrumbList`; each course page =
+  `Course` + `WebPage` + `BreadcrumbList`. `public/robots.txt`, `public/sitemap.xml` (9 URLs: home, FAQ, test, 6 courses) and
   `public/llms.txt` (factual summary for AI agents) are copied to the site root on build. Update `lastmod` in `sitemap.xml` when pages change; add new pages to `sitemap.xml`, `llms.txt`, `vite.config.js` and the home dialog `data-url`.
 - **Publishing:** never auto-publish; the owner approves and pushes/merges.

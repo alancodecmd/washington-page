@@ -16,6 +16,7 @@ export default defineConfig({
         inglesParaViajeros: resolve(import.meta.dirname, 'ingles-para-viajeros/index.html'),
         ingresoUniversitario: resolve(import.meta.dirname, 'ingreso-universitario/index.html'),
         preparacionDeExamenes: resolve(import.meta.dirname, 'preparacion-de-examenes/index.html'),
+        notFound: resolve(import.meta.dirname, '404.html'),
       },
     },
   },
