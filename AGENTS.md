@@ -205,9 +205,8 @@ npm run preview # preview production build
   mrwashingtonenglish@gmail.com): `GA4 - Base` tag (all pages) and GA4 event tags
   `whatsapp_click`, `test_click`, `email_click` (custom events). Every page carries
   `<meta name="google-tag-manager" content="GTM-NTLRNCHS" />` + `<script src="/js/consent.js"
-  defer></script>` in `<head>` and the `#cookie-banner` block before `</body>`. `public/js/consent.js`
-  sets Consent Mode v2 (all denied by default; on accept `analytics_storage: granted`, ads stay
-  denied), loads GTM only after accept, reloads on withdraw, and pushes the click events
-  (`whatsapp_click` / `test_click` / `email_click` — no personal data). Footer has a "Cookies"
-  button (`[data-cookie-settings]`) to reopen the banner; `index.html` privacy dialog mentions
-  analytics. Style: `.cookie-banner*` / `.cookie-settings-btn` in `src/style.css`.
+  defer></script>` in `<head>`. `public/js/consent.js` sets Consent Mode v2 (ads denied;
+  `analytics_storage: granted`) and loads GTM on page view — no cookie banner (notice in the
+  `index.html` privacy dialog; opt-out token `localStorage["mrw-cookie-consent"]="denied"` skips
+  GTM). It pushes the click events (`whatsapp_click` / `test_click` / `email_click` — no personal
+  data).
