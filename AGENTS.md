@@ -12,6 +12,15 @@ that conflicts with the brief, the owner wins; update the brief.
     icon sprite).
   - `test-de-nivel/index.html` — dedicated `/test-de-nivel/` level-test page (quiz + result).
   - `preguntas-frecuentes/index.html` — dedicated `/preguntas-frecuentes/` FAQ page.
+  - Six course landing pages (same internal-page shell, one per service, added 2027-01-01):
+    `ingles-para-negocios/`, `ingles-general/`, `conversacion/`, `ingles-para-viajeros/`,
+    `ingreso-universitario/`, `preparacion-de-examenes/` — kicker "Curso online", H1 with
+    amber underline + emoji, lead from the service card, 4 cards (¿Para quién es?, Qué
+    trabajamos, Cómo son las clases, Precios por hora + promos), CTA card with its own course
+    headline + `Empezá hoy` pill (WhatsApp prefilled for the course + "Hacer el test de nivel"
+    using the `.faq-cta-test` hover style + ¿Dudas? FAQ link), JSON-LD `Course` (AggregateOffer
+    ARS 15.000–20.000/h) + `WebPage` + `BreadcrumbList`. The home service dialog shows a
+    "Ver el curso completo" link when the card has `data-url`.
 - `src/main.js` — all interactivity (video facade, rotating copy/city, service dialog,
   testimonial marquee, copy-to-clipboard, privacy dialog, reveal observers, WhatsApp FAB,
   level-test quiz). Shared by all pages; page-specific blocks are null-guarded.
@@ -164,7 +173,6 @@ npm run preview # preview production build
   `index.html` = `EducationalOrganization` (`#organization`, with `sameAs` socials and the 6
   services in `hasOfferCatalog`) + `WebSite` + `WebPage`; `preguntas-frecuentes/` =
   `FAQPage` (must stay in sync with the visible 8 `<details>` Q&As) + `WebPage` +
-  `BreadcrumbList`; `test-de-nivel/` = `WebPage` + `BreadcrumbList`. `public/robots.txt`,
-  `public/sitemap.xml` (3 URLs) and `public/llms.txt` (factual summary for AI agents) are
-  copied to the site root on build. Update `lastmod` in `sitemap.xml` when pages change.
+  `BreadcrumbList`; `test-de-nivel/` = `WebPage` + `BreadcrumbList`. `public/robots.txt`, `public/sitemap.xml` (9 URLs: home, FAQ, test, 6 courses) and
+  `public/llms.txt` (factual summary for AI agents) are copied to the site root on build. Update `lastmod` in `sitemap.xml` when pages change; add new pages to `sitemap.xml`, `llms.txt`, `vite.config.js` and the home dialog `data-url`.
 - **Publishing:** never auto-publish; the owner approves and pushes/merges.
