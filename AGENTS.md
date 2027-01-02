@@ -19,8 +19,10 @@ that conflicts with the brief, the owner wins; update the brief.
     trabajamos, Cómo son las clases, Precios por hora + promos), CTA card with its own course
     headline + `Empezá hoy` pill (WhatsApp prefilled for the course + "Hacer el test de nivel"
     using the `.faq-cta-test` hover style + ¿Dudas? FAQ link), JSON-LD `Course` (AggregateOffer
-    ARS 15.000–20.000/h) + `WebPage` + `BreadcrumbList`. The home service dialog shows a
-    "Ver el curso completo" link when the card has `data-url`.
+    ARS 15.000–20.000/h) + `WebPage` + `BreadcrumbList`, plus an "Otros cursos" chip nav linking the
+    other 5 course pages. The home service dialog shows a "Ver el curso completo" link when the
+    card has `data-url`. FAQ Q5 links the six course pages (visible text unchanged, FAQPage
+    schema still matches).
 - `src/main.js` — all interactivity (video facade, rotating copy/city, service dialog,
   testimonial marquee, copy-to-clipboard, privacy dialog, reveal observers, WhatsApp FAB,
   level-test quiz). Shared by all pages; page-specific blocks are null-guarded.
